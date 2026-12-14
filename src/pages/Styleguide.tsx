@@ -238,7 +238,7 @@ export function Styleguide() {
           <div className="grid gap-6 rounded-[18px] border border-line bg-shell p-6 sm:grid-cols-2 lg:grid-cols-3">
             <Input label="Default" placeholder="Yacht name" />
             <Input label="Hover" placeholder="Yacht name" data-force="hover" />
-            <Input label="Focus" placeholder="Yacht name" data-force="focus" className="border-sea shadow-[0_0_0_3px_rgb(23_73_124_/_0.16)]" />
+            <Input label="Focus" placeholder="Yacht name" data-force="focus" className="border-sea shadow-[0_0_0_3px_rgb(157_0_19_/_0.16)]" />
             <Input label="Filled, with hint" defaultValue="Albatross III" hint="As it appears on the IRC certificate." />
             <Input label="Error" defaultValue="FRA-19" error="Use a sail number like FRA 1924." />
             <Input label="Disabled" defaultValue="HC-1924" disabled />

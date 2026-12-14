@@ -4,7 +4,7 @@ import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttribu
 import { cx } from '../lib/cx'
 
 const control =
-  'w-full rounded-[10px] border bg-shell px-4 text-[15px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-(--duration-fast) hov:border-ink-2/50 focus:border-sea focus:shadow-[0_0_0_3px_rgb(23_73_124_/_0.16)] focus:outline-none disabled:cursor-not-allowed disabled:bg-sand disabled:text-faint'
+  'w-full rounded-[10px] border bg-shell px-4 text-[15px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-(--duration-fast) hov:border-ink-2/50 focus:border-sea focus:shadow-[0_0_0_3px_rgb(157_0_19_/_0.16)] focus:outline-none disabled:cursor-not-allowed disabled:bg-sand disabled:text-faint'
 
 function controlClass(error?: string) {
   return cx(control, error ? 'border-danger' : 'border-line-strong')

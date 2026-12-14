@@ -75,7 +75,7 @@ export function TopCarousel() {
 
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_34_64/0.62)_0%,rgb(10_34_64/0.12)_42%,rgb(10_34_64/0.86)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(49_0_8/0.62)_0%,rgb(49_0_8/0.12)_42%,rgb(49_0_8/0.86)_100%)]"
         />
 
         <Container wide className="relative flex h-full flex-col justify-between pt-[110px] pb-8 md:pt-[136px] md:pb-12">

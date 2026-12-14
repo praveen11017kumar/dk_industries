@@ -639,10 +639,10 @@ export const cta = {
 // Documentation for /styleguide. Keep in step with the @theme block in styles.css.
 export const styleguide = {
   colours: [
-    { group: 'Sea', items: [['abyss', '#0a2240'], ['navy', '#0f3460'], ['sea', '#17497c'], ['sea-2', '#1f5c96'], ['swell', '#2f73b1']] },
-    { group: 'On the sea', items: [['foam', '#ffffff'], ['mist', '#d4dfeb'], ['haze', '#a9bdd3']] },
+    { group: 'Brand', items: [['abyss', '#310008'], ['navy', '#67000f'], ['sea', '#9d0013'], ['sea-2', '#b51c31'], ['swell', '#d13b4d']] },
+    { group: 'On the sea', items: [['foam', '#ffffff'], ['mist', '#ebdde0'], ['haze', '#d3b7bc']] },
     { group: 'Shore', items: [['sand', '#f5f1e9'], ['sand-2', '#ebe4d6'], ['shell', '#ffffff'], ['line', '#ddd5c5'], ['line-strong', '#c3b8a3']] },
-    { group: 'Ink', items: [['ink', '#0d2136'], ['ink-2', '#243a52'], ['muted', '#4f5f71'], ['faint', '#7a8593']] },
+    { group: 'Ink', items: [['ink', '#26171a'], ['ink-2', '#49363a'], ['muted', '#66575a'], ['faint', '#897c7e']] },
     { group: 'Brass and status', items: [['brass', '#c9a46a'], ['brass-ink', '#7a5a2b'], ['success', '#2f6b4f'], ['danger', '#a33a2e'], ['danger-light', '#ffb4a6']] },
   ] as const,
   type: [

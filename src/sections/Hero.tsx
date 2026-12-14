@@ -29,7 +29,7 @@ export function Hero() {
   return (
     <section aria-label="Spring regatta" className="on-sea relative isolate flex min-h-[720px] flex-col overflow-hidden text-foam md:h-svh md:max-h-[1000px] md:min-h-[780px]">
       <Seascape />
-
+      <h1>test</h1>
       {/* The course: dashed line from the start (left) round to the finish (right). */}
       <CourseArc className="absolute top-[53%] left-[11%] hidden h-[33%] w-[78%] text-foam/45 md:block" />
 
@@ -45,7 +45,7 @@ export function Hero() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1.8, delay: 0.35, ease }}
             >
-              <img src={images.yacht} alt="" className="block w-full animate-bob drop-shadow-[0_22px_18px_rgb(4_18_36/0.55)]" />
+              <img src={images.yacht} alt="" className="block w-full animate-bob drop-shadow-[0_22px_18px_rgb(28_0_6/0.55)]" />
             </motion.span>
           </span>
           <Line i={2} />
