@@ -16,7 +16,7 @@ export function News() {
   const list = articles.filter((a) => filter === 'All' || a.category === filter)
   return (
     <>
-      <PageHero eyebrow="Products" title={{ sans: 'From the', serif: 'quay' }} lead="Race reports, marina works and the occasional story from the bar." />
+      <PageHero eyebrow="Products" title={{ sans: 'Our Products of ', serif: 'Lime' }} lead="A versatile range of high-purity limestone derivatives—including limestone powder, quicklime, hydrated lime, and PCC—designed for industrial, construction, and environmental use." />
       <section className="py-20 lg:py-28" aria-label="Articles">
         <Container>
           <Segmented label="Filter products" options={filters} value={filter} onChange={setFilter} />

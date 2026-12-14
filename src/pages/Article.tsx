@@ -7,7 +7,6 @@ import { Container } from '../components/Container'
 import { PageHero } from '../components/PageHero'
 import { Photo } from '../components/Photo'
 import { articles } from '../content'
-import { longDate } from '../lib/format'
 import { useTitle } from '../lib/useTitle'
 import { NotFound } from './NotFound'
 
@@ -20,7 +19,7 @@ export function Article() {
   return (
     <>
       <PageHero
-        eyebrow={`${article.category}, ${longDate(article.date)}`}
+        eyebrow={`${article.category}`}
         title={{ sans: article.title }}
         lead={article.excerpt}
         crumbs={[
@@ -32,7 +31,6 @@ export function Article() {
         <Container>
           <Photo name={article.image} alt="" className="aspect-[21/9] rounded-[22px]" eager />
           <div className="mx-auto mt-14 max-w-[680px]">
-            <p className="text-[14px] text-muted">{article.readMins} minute read</p>
             <div className="mt-6 space-y-6 text-[19px] leading-[1.7] text-ink-2 first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-[72px] first-letter:leading-[0.8] first-letter:text-sea">
               {article.body.map((p) => (
                 <p key={p}>{p}</p>

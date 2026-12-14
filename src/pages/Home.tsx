@@ -150,7 +150,7 @@ export function Home() {
           <SectionHeading
             id="products-title"
             eyebrow="Products"
-            title={{ sans: 'From the', serif: 'quay' }}
+            title={{ sans: 'Our Products of', serif: 'Lime' }}
             action={
               <ButtonLink to="/products" variant="line" iconRight={<ArrowRight aria-hidden className="size-4" />}>
                 All products

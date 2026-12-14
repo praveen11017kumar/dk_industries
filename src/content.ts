@@ -405,10 +405,8 @@ export type Article = {
   slug: string
   title: string
   subtitle?: string
-  date: string
   category: 'Lime Stone' | 'Quick Lime' | 'Hydrated Lime' | 'Precipitated calcium Carbonate(PCC)'
   image: ImageKey
-  readMins: number
   excerpt: string
   body: string[]
 }
@@ -418,97 +416,76 @@ export const articles: Article[] = [
     slug: 'lime-stone',
     title: 'Lime Stone',
     subtitle: 'Crushed Lime Stone | Calcium Carbonate',
-    date: '2026-10-30',
     category: 'Lime Stone',
     image: 'lime_stone',
-    readMins: 4,
-    excerpt: 'Three points behind going into the offshore race, the mini maxi found a private breeze under the cliffs.',
+    excerpt: 'Durable, easily carved calcite sedimentary rock that resists exposure well and is widely available for blocks and detailed stonework.',
     body: [
-      'Going into the final day, Albatross III sat three points behind Meridian with a long offshore leg to come. The forecast promised a dying easterly and a lottery at the lighthouse.',
-      'Her navigator chose the inshore route under the cliffs, where the breeze bends around the headland. By the turning mark she had a two-mile lead and never gave it back.',
-      'The prize-giving on the quay ran until the last launch left at midnight. Full results are on the racing page.',
-    ],
+      'Limestone is a sedimentary rock composed largely of the mineral calcite. It is less resistant than most igneous rocks, but more resistant than most other sedimentary rocks. Limestone is readily available and relatively easy to cut into blocks or more elaborate carving. It is also long-lasting and stands up well to exposure.',
+      ],
   },
   {
     slug: 'lime-stone-powder',
     title: 'Lime Stone Powder',
-    date: '2026-10-14',
     category: 'Lime Stone',
     image: 'lime_stone_powder',
-    readMins: 3,
-    excerpt: 'Forty berths for yachts from 12 to 24 metres, with shore power, water and fibre on every finger.',
+    excerpt: 'Fine powder made by crushing and grinding calcium carbonate (CaCO₃) limestone for versatile industrial and commercial use.',
     body: [
-      'The new pontoon on the eastern side of the harbour opened this month after two winters of work. It adds forty berths for yachts from 12 to 24 metres.',
-      'Every berth has 63-amp shore power, metered water and a fibre connection. Owners on the berth list have been contacted in order.',
+      'Limestone Powder is a fine, white powder derived from the crushing and grinding of limestone, a sedimentary rock composed primarily of calcium carbonate (CaCO₃). This versatile material is widely used in various industries due to its chemical properties and abundance.',
     ],
   },
   {
     slug: 'quick-lime',
     title: 'Quick Lime ',
     subtitle: 'Calcined Lime | Unslacked Lime | Burnt Lime',
-    date: '2026-09-22',
     category: 'Quick Lime',
     image: 'quick_lime',
-    readMins: 5,
-    excerpt: 'A hundred years after the first Sunday race, the club plans a season to match.',
+    excerpt: 'Versatile material used in iron and steel, paper and pulp, mining, and water/flue gas treatment, supplied in various fractions of reactive shaft furnace-burnt and hard-burnt rotary kiln lime.',
     body: [
-      'The committee has published the calendar for the centenary season, which runs from the New Year pursuit to the autumn cup.',
-      'Highlights include a reunion of every yacht that has won the spring regatta, a book of the club’s history and a gala on the lawn in July.',
+      'Quicklime has a wide range of uses, including in the production of iron and steel, paper and pulp production, treatment of water and flue gases and in the mining industry. For the iron and steel industry, we also supply different fractions of both reactive shaft furnace-burnt and hard-burnt rotary kiln lime.',
     ],
   },
   {
     slug: 'quick-lime-lumps',
     title: 'Quick Lime Lumps',
     subtitle: 'Calcined Lime | Unslacked Lime | Burnt Lime | Calcium Oxide',
-    date: '2026-07-26',
     category: 'Quick Lime',
     image: 'quick_lime_lumps',
-    readMins: 4,
-    excerpt: 'Two hours becalmed off the cape, then thirty knots for the run home.',
+    excerpt: 'A widely used white, caustic, alkaline crystalline solid—specifically referring to the single compound calcium oxide, rather than the broader category of calcium-containing lime materials.',
     body: [
-      'The fleet started in a pleasant sunset breeze and parked off Cap Lumière for two hours as it died completely.',
-      'At three in the morning a squall line arrived from the west. The run home was fast, wet and, according to most crews, the best sailing of the year.',
+      'Calcium oxide (CaO), commonly known as quicklime or burnt lime, is a widely used chemical compound. It is a white, caustic, alkaline, crystalline solid at room temperature. The broadly used term “lime” connotes calcium-containing inorganic materials, in which carbonates, oxides and hydroxides of calcium, silicon, magnesium, aluminium, and iron predominate. By contrast, quicklime specifically applies to the single chemical compound calcium oxide.',
     ],
   },
   {
     slug: 'quick-lime-powder',
     title: 'Quick Lime Powder',
     subtitle: 'Calcined Lime | Unslacked Lime | Burnt Lime | Calcium Oxide',
-    date: '2026-09-02',
     category: 'Quick Lime',
     image: 'quick_lime_powder',
-    readMins: 3,
-    excerpt: 'One hundred and twelve children learned to sail at the club this summer, and six went on to race.',
+    excerpt: 'A widely used white, caustic, alkaline crystalline solid—specifically referring to the single compound calcium oxide, rather than the broader category of calcium-containing lime materials.',
     body: [
-      'The summer camp ran for nine weeks this year, with a waiting list from the first week of July.',
-      'Six juniors raced in the autumn cup as crew on members’ yachts, the most the club has ever entered.',
+      'Calcium oxide (CaO), commonly known as quicklime or burnt lime, is a widely used chemical compound. It is a white, caustic, alkaline, crystalline solid at room temperature. The broadly used term “lime” connotes calcium-containing inorganic materials, in which carbonates, oxides and hydroxides of calcium, silicon, magnesium, aluminium, and iron predominate. By contrast, quicklime specifically applies to the single chemical compound calcium oxide.',
     ],
   },
   {
     slug: 'hydrated-lime',
     title: 'Hydrated Lime',
     subtitle: 'Slaked Lime | Calcium Hydroxide',
-    date: '2026-04-18',
     category: 'Hydrated Lime',
     image: 'hydrated_lime',
-    readMins: 2,
-    excerpt: 'New awnings, new lanterns and the same view over the harbour.',
+    excerpt: 'A dry, colorless crystalline powder produced by slaking quicklime with water, widely used in mortars, plasters, cements, paints, rubber, petrochemicals, and leather tanning.',
     body: [
-      'The terrace has new teak decking, canvas awnings and brass lanterns made by a workshop in the old town.',
-      'Breakfast is served from 8:00 and the bar stays open until 23:30 through the season.',
+      'Hydrated lime (calcium hydroxide) is a dry, colorless crystalline powder manufactured by treating calcium oxide (quicklime) with water, in a process called “slaking.” Also known as slack lime, builders lime or pickling lime, hydrated lime is used in the production of mortars, plasters, cements, paints, hard rubber products, petrochemicals, and in the tanning of leather.',
     ],
   },
   {
     slug: 'precipitated-calcium-carbonate-pcc',
     title: 'Precipitated Calcium Carbonate (PCC)',
-    date: '2026-04-20',
     category: 'Precipitated calcium Carbonate(PCC)',
     image: 'pcc_lime',
-    readMins: 1,
-    excerpt: 'New awnings, new lanterns and the same view over the harbour.',
+    excerpt: 'Pure white, ultra-fine crystalline powder with uniform particle size and high dispersibility, made by calcining high-purity limestone, slaking, carbonating, filtering, and drying.',
     body: [
-      'The terrace has new teak decking, canvas awnings and brass lanterns made by a workshop in the old town.',
-      'Breakfast is served from 8:00 and the bar stays open until 23:30 through the season.',
+      'Precipitated Calcium Carbonate (PCC) is white ultra fine crystalline powder having consistent Particle Size Distribution and Excellent dispersibility.',
+      'Process: High Purity lime stone is calcined in Lime Kiln to produce quick lime which is slaked and further carbonated to produce PCC slurry. This slurry is filtered and dried to produce pure white PCC Powder.',
     ],
   },
 ]
