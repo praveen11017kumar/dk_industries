@@ -3,8 +3,7 @@
 // your own photography: every page reads images through `images` below.
 
 export const images = {
-  sea: '/images/sea.webp',
-  yacht: '/images/yacht.webp',
+  quarry: '/images/quarry.png',
   marina: '/images/marina.webp',
   regatta: '/images/regatta.webp',
   clubhouse: '/images/clubhouse.webp',
@@ -48,15 +47,10 @@ export const navActions = {
 
 export const hero = {
   lines: [
-    { sans: 'Spring', serif: 'regatta.' },
-    { sans: 'Three-day race' },
-    { sans: 'for', serif: 'classic yachts' },
-    { sans: 'and fast crews' },
+    "India's Leading Lime",
+    'Manufacturer & Exporter',
   ],
-  location: 'Baie des Pins, Riviera',
-  dates: '14 – 16, May',
   cta: { label: 'Enter the race', to: '/racing/enter?race=spring-regatta' },
-  srHeadline: 'Spring regatta. A three-day race for classic yachts and fast crews.',
 }
 
 export const heroSlides = [
@@ -656,8 +650,7 @@ export const styleguide = {
   ] as const,
   motion: [
     { name: 'fade-up', token: '--animate-fade-up', cls: 'animate-fade-up', note: '800 ms, ease-out-soft. Page titles.' },
-    { name: 'sail-in', token: '--animate-sail-in', cls: 'animate-sail-in', note: '1.6 s. The hero yacht arriving.' },
-    { name: 'bob', token: '--animate-bob', cls: 'animate-bob', note: '7 s loop. The yacht at rest.' },
-    { name: 'course', token: '--animate-course', cls: 'animate-course', note: '2.4 s. The dashed course drawing.' },
+    { name: 'sail-in', token: '--animate-sail-in', cls: 'animate-sail-in', note: '1.6 s. Enters from the side.' },
+    { name: 'bob', token: '--animate-bob', cls: 'animate-bob', note: '7 s loop. Gentle motion.' },
   ],
 }

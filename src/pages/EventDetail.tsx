@@ -1,4 +1,4 @@
-import { CalendarDays, Clock, MapPin, Ticket } from 'lucide-react'
+import { Clock, Ticket } from 'lucide-react'
 import { useState } from 'react'
 import { useParams } from 'react-router'
 
@@ -60,18 +60,12 @@ function EventView({ slug }: { slug: string }) {
         </div>
         <aside className="h-fit rounded-[20px] border border-line bg-shell p-7 lg:sticky lg:top-28">
           <ul className="flex flex-col gap-3.5 text-[15px] text-ink-2">
-            <li className="flex gap-3">
-              <CalendarDays aria-hidden strokeWidth={1.5} className="size-5 text-sea" />
-              {longDate(event.date)}
-            </li>
+            <li>{longDate(event.date)}</li>
             <li className="flex gap-3">
               <Clock aria-hidden strokeWidth={1.5} className="size-5 text-sea" />
               {event.time}
             </li>
-            <li className="flex gap-3">
-              <MapPin aria-hidden strokeWidth={1.5} className="size-5 text-sea" />
-              {event.place}
-            </li>
+            <li>{event.place}</li>
             <li className="flex gap-3">
               <Ticket aria-hidden strokeWidth={1.5} className="size-5 text-sea" />
               {money(event.price)}

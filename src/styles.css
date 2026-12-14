@@ -57,10 +57,7 @@
   --shadow-card: 0 1px 2px rgb(38 23 26 / 0.05), 0 18px 40px -28px rgb(38 23 26 / 0.35);
   --shadow-float: 0 2px 8px rgb(49 0 8 / 0.12), 0 32px 70px -30px rgb(49 0 8 / 0.55);
   --shadow-button: 0 1px 2px rgb(49 0 8 / 0.18), 0 6px 18px -8px rgb(49 0 8 / 0.45);
-  --shadow-yacht: 0 30px 40px rgb(28 0 6 / 0.45);
-
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-fast: 160ms;
   --duration-base: 300ms;
   --duration-slow: 800ms;
@@ -69,7 +66,6 @@
   --animate-bob: bob 7s ease-in-out infinite;
   --animate-sail-in: sail-in 1.6s var(--ease-out-soft) both;
   --animate-fade-up: fade-up var(--duration-slow) var(--ease-out-soft) both;
-  --animate-course: course 2.4s var(--ease-in-out-soft) both;
   --animate-shimmer: shimmer 1.4s linear infinite;
 
   @keyframes swell {
@@ -87,10 +83,6 @@
   @keyframes fade-up {
     from { opacity: 0; transform: translate3d(0, 22px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-  @keyframes course {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0 0 0 0); }
   }
   @keyframes shimmer {
     from { background-position: -200% 0; }

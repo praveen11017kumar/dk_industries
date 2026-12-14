@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, MapPin, Sailboat } from 'lucide-react'
+import { ArrowRight, Sailboat } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 
 import { Accordion } from '../components/Accordion'
@@ -11,7 +11,6 @@ import { EmptyState } from '../components/EmptyState'
 import { EventCard } from '../components/EventCard'
 import { Checkbox, Input, Select, Textarea } from '../components/Field'
 import { Headline } from '../components/Headline'
-import { InfoChip } from '../components/InfoChip'
 import { Monogram } from '../components/Logo'
 import { Modal } from '../components/Modal'
 import { PageHero } from '../components/PageHero'
@@ -187,13 +186,7 @@ export function Styleguide() {
               <li key={m.name} className="on-sea relative overflow-hidden rounded-[18px] p-5 text-foam">
                 <Seascape vignette={false} />
                 <div className="relative grid h-28 place-items-center">
-                  {m.name === 'course' ? (
-                    <svg key={replay} viewBox="0 0 200 60" className={cx('w-full text-foam/70', m.cls)} aria-hidden>
-                      <path d="M4 4 C 30 56, 170 56, 196 4" fill="none" stroke="currentColor" strokeDasharray="6 5" />
-                    </svg>
-                  ) : (
-                    <img key={replay} src={images.yacht} alt="" className={cx('w-40', m.cls)} />
-                  )}
+                  <Sailboat key={replay} aria-hidden className={cx('size-16', m.cls)} />
                 </div>
                 <p className="relative mt-3 text-[14px] font-medium">{m.name}</p>
                 <p className="relative text-[13px] text-mist">
@@ -339,13 +332,6 @@ export function Styleguide() {
               <Label>Accordion</Label>
               <Accordion items={membershipFaq.slice(0, 3)} />
             </div>
-            <div className="on-sea relative overflow-hidden rounded-[18px] p-6 lg:col-span-2">
-              <Seascape vignette={false} />
-              <div className="relative flex flex-wrap justify-between gap-4">
-                <InfoChip icon={MapPin}>Baie des Pins, Riviera</InfoChip>
-                <InfoChip icon={CalendarDays}>14 – 16, May</InfoChip>
-              </div>
-            </div>
           </div>
         </Block>
 
@@ -390,9 +376,8 @@ export function Styleguide() {
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {Object.entries(images).map(([k, src]) => (
               <li key={k}>
-                <div className={cx('aspect-[4/3] overflow-hidden rounded-[14px]', k === 'yacht' ? 'on-sea relative' : 'bg-sand-2')}>
-                  {k === 'yacht' && <Seascape vignette={false} />}
-                  <img src={src} alt="" loading="lazy" className={cx('relative size-full', k === 'yacht' ? 'object-contain p-4' : 'object-cover')} />
+                <div className="aspect-[4/3] overflow-hidden rounded-[14px] bg-sand-2">
+                  <img src={src} alt="" loading="lazy" className="size-full object-cover" />
                 </div>
                 <p className="mt-2 text-[13px] text-muted">{k}</p>
               </li>

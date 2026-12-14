@@ -17,7 +17,7 @@ bun run build
 | What | Where |
 | --- | --- |
 | Every string, all seed data (races, events, news, tiers, rates) | `src/content.ts` |
-| Photography | `public/images/*.webp`, all read through the `images` map in `src/content.ts`. They are generated placeholders: swap in your own photos with the same names, or point the map at new files. `yacht.webp` is a transparent cut-out. |
+| Photography | `public/images/`, all read through the `images` map in `src/content.ts`. They are generated placeholders: swap in your own photos with the same names, or point the map at new files. |
 | Colour, type, radius, shadow and motion tokens | `@theme` in `src/styles.css` |
 | Live style guide (tokens and every component state) | `/styleguide`, linked from the footer |
 | Components | `src/components/` |

@@ -1,4 +1,4 @@
-import { CalendarDays, Flag, Ruler } from 'lucide-react'
+import { Flag, Ruler } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 
@@ -125,10 +125,7 @@ export function RaceEntry() {
                 <h2 className="mt-4 text-[24px] font-medium tracking-[-0.025em] text-ink">{race.name}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{race.summary}</p>
                 <ul className="mt-6 flex flex-col gap-3 border-t border-line pt-6 text-[15px] text-ink-2">
-                  <li className="flex gap-3">
-                    <CalendarDays aria-hidden strokeWidth={1.5} className="size-5 text-sea" />
-                    {race.dates}
-                  </li>
+                  <li>{race.dates}</li>
                   <li className="flex gap-3">
                     <Ruler aria-hidden strokeWidth={1.5} className="size-5 text-sea" />
                     {race.course}, {race.distance}
