@@ -8,7 +8,7 @@ import { Segmented } from '../components/Segmented'
 import { articles } from '../content'
 import { useTitle } from '../lib/useTitle'
 
-const filters = ['All', 'Racing', 'Club', 'Marina', 'Juniors'] as const
+const filters = ['All', 'Lime Stone', 'Quick Lime', 'Hydrated Lime', 'Precipitated calcium Carbonate(PCC)'] as const
 
 export function News() {
   useTitle('Products')

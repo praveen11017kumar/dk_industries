@@ -6,6 +6,13 @@ export const images = {
   quarry: '/images/quarry.png',
   marina: '/images/marina.webp',
   regatta: '/images/regatta.webp',
+  lime_stone: '/images/lime_stone.png',
+  lime_stone_powder: '/images/lime_stone_powder.png',
+  quick_lime: '/images/quick_lime.png',
+  quick_lime_powder: '/images/quick_lime_powder.png',
+  quick_lime_lumps: '/images/quick_lime_lumps.png',
+  hydrated_lime: '/images/hydrated_lime.png',
+  pcc_lime: '/images/pcc_lime.png',
   rock_quarry: '/images/rock_quarry.png',
   gala: '/images/gala.webp',
   deck: '/images/deck.webp',
@@ -397,8 +404,9 @@ export const events: ClubEvent[] = [
 export type Article = {
   slug: string
   title: string
+  subtitle?: string
   date: string
-  category: 'Racing' | 'Club' | 'Marina' | 'Juniors'
+  category: 'Lime Stone' | 'Quick Lime' | 'Hydrated Lime' | 'Precipitated calcium Carbonate(PCC)'
   image: ImageKey
   readMins: number
   excerpt: string
@@ -407,11 +415,12 @@ export type Article = {
 
 export const articles: Article[] = [
   {
-    slug: 'albatross-takes-spring-regatta',
-    title: 'Albatross III takes the spring regatta on the final leg',
+    slug: 'lime-stone',
+    title: 'Lime Stone',
+    subtitle: 'Crushed Lime Stone | Calcium Carbonate',
     date: '2026-10-30',
-    category: 'Racing',
-    image: 'regatta',
+    category: 'Lime Stone',
+    image: 'lime_stone',
     readMins: 4,
     excerpt: 'Three points behind going into the offshore race, the mini maxi found a private breeze under the cliffs.',
     body: [
@@ -421,11 +430,11 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'new-pontoon-d-opens',
-    title: 'Pontoon D opens with forty new berths',
+    slug: 'lime-stone-powder',
+    title: 'Lime Stone Powder',
     date: '2026-10-14',
-    category: 'Marina',
-    image: 'berth',
+    category: 'Lime Stone',
+    image: 'lime_stone_powder',
     readMins: 3,
     excerpt: 'Forty berths for yachts from 12 to 24 metres, with shore power, water and fibre on every finger.',
     body: [
@@ -434,11 +443,12 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'centenary-season-announced',
-    title: 'Our centenary season, announced',
+    slug: 'quick-lime',
+    title: 'Quick Lime ',
+    subtitle: 'Calcined Lime | Unslacked Lime | Burnt Lime',
     date: '2026-09-22',
-    category: 'Club',
-    image: 'rock_quarry',
+    category: 'Quick Lime',
+    image: 'quick_lime',
     readMins: 5,
     excerpt: 'A hundred years after the first Sunday race, the club plans a season to match.',
     body: [
@@ -447,24 +457,12 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'junior-academy-record-year',
-    title: 'Junior academy has its busiest year',
-    date: '2026-09-02',
-    category: 'Juniors',
-    image: 'sailing',
-    readMins: 3,
-    excerpt: 'One hundred and twelve children learned to sail at the club this summer, and six went on to race.',
-    body: [
-      'The summer camp ran for nine weeks this year, with a waiting list from the first week of July.',
-      'Six juniors raced in the autumn cup as crew on members’ yachts, the most the club has ever entered.',
-    ],
-  },
-  {
-    slug: 'night-race-report',
-    title: 'Lighthouse night race: a calm, then a gale',
+    slug: 'quick-lime-lumps',
+    title: 'Quick Lime Lumps',
+    subtitle: 'Calcined Lime | Unslacked Lime | Burnt Lime | Calcium Oxide',
     date: '2026-07-26',
-    category: 'Racing',
-    image: 'crew',
+    category: 'Quick Lime',
+    image: 'quick_lime_lumps',
     readMins: 4,
     excerpt: 'Two hours becalmed off the cape, then thirty knots for the run home.',
     body: [
@@ -473,12 +471,40 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: 'terrace-reopens',
-    title: 'The terrace reopens after its winter refit',
+    slug: 'quick-lime-powder',
+    title: 'Quick Lime Powder',
+    subtitle: 'Calcined Lime | Unslacked Lime | Burnt Lime | Calcium Oxide',
+    date: '2026-09-02',
+    category: 'Quick Lime',
+    image: 'quick_lime_powder',
+    readMins: 3,
+    excerpt: 'One hundred and twelve children learned to sail at the club this summer, and six went on to race.',
+    body: [
+      'The summer camp ran for nine weeks this year, with a waiting list from the first week of July.',
+      'Six juniors raced in the autumn cup as crew on members’ yachts, the most the club has ever entered.',
+    ],
+  },
+  {
+    slug: 'hydrated-lime',
+    title: 'Hydrated Lime',
+    subtitle: 'Slaked Lime | Calcium Hydroxide',
     date: '2026-04-18',
-    category: 'Club',
-    image: 'gala',
+    category: 'Hydrated Lime',
+    image: 'hydrated_lime',
     readMins: 2,
+    excerpt: 'New awnings, new lanterns and the same view over the harbour.',
+    body: [
+      'The terrace has new teak decking, canvas awnings and brass lanterns made by a workshop in the old town.',
+      'Breakfast is served from 8:00 and the bar stays open until 23:30 through the season.',
+    ],
+  },
+  {
+    slug: 'precipitated-calcium-carbonate-pcc',
+    title: 'Precipitated Calcium Carbonate (PCC)',
+    date: '2026-04-20',
+    category: 'Precipitated calcium Carbonate(PCC)',
+    image: 'pcc_lime',
+    readMins: 1,
     excerpt: 'New awnings, new lanterns and the same view over the harbour.',
     body: [
       'The terrace has new teak decking, canvas awnings and brass lanterns made by a workshop in the old town.',
