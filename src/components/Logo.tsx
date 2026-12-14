@@ -14,9 +14,8 @@ export function Monogram({ className }: { className?: string }) {
 
 export function Logo({ className, onClick }: { className?: string; onClick?: () => void }) {
   return (
-    <Link to="/" onClick={onClick} className={cx('inline-flex items-center justify-center rounded-md px-2 text-foam', className)}>
-      <Monogram className="text-[52px] translate-y-[3px]" />
-      <span className="sr-only">{site.name}, home</span>
+    <Link to="/" onClick={onClick} aria-label={`${site.name}, home`} className={cx('inline-flex items-center justify-center rounded-md', className)}>
+      <img src="/images/ki_logo.webp" alt="" className="h-14 w-auto object-contain brightness-0 invert" />
     </Link>
   )
 }

@@ -41,35 +41,35 @@ export function Nav() {
 
   return (
     <header className="on-sea fixed inset-x-0 top-0 z-50">
-      <div className={cx('bg-sea transition-[background-color,box-shadow,backdrop-filter] duration-(--duration-base)', scrolled && 'shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl')}>
-        <Container wide className="flex h-[76px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+      <div className={cx('relative bg-sea transition-[background-color,box-shadow,backdrop-filter] duration-(--duration-base)', scrolled && 'shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl')}>
+        <div className="absolute inset-y-0 left-2 flex items-center sm:left-5 lg:left-9">
+          <Logo />
+        </div>
+        <div className="absolute inset-y-0 right-5 flex items-center gap-3 sm:right-8 lg:right-12">
+          <div className="hidden lg:block">
+            <ButtonLink to={navActions.portal.to} variant="outline" size="sm">
+              {member ? 'My portal' : navActions.portal.label}
+            </ButtonLink>
+          </div>
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(true)}
+            className="grid size-11 place-items-center rounded-[10px] border border-white/30 text-foam hov:bg-white/10 lg:hidden"
+          >
+            <Menu aria-hidden className="size-5" />
+          </button>
+        </div>
+        <Container wide className="grid h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <nav aria-label="Main" className="col-start-2 hidden items-center justify-center gap-8 lg:flex">
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} className={linkClass}>
                 {n.label}
               </NavLink>
             ))}
           </nav>
-          <div className="justify-self-start lg:justify-self-center">
-            <Logo />
-          </div>
-          <div className="flex items-center justify-end gap-3">
-            <div className="hidden lg:block">
-              <ButtonLink to={navActions.portal.to} variant="outline" size="sm">
-                {member ? 'My portal' : navActions.portal.label}
-              </ButtonLink>
-            </div>
-            <button
-              type="button"
-              aria-label="Open menu"
-              aria-expanded={open}
-              aria-controls="site-menu"
-              onClick={() => setOpen(true)}
-              className="grid size-11 place-items-center rounded-[10px] border border-white/30 text-foam hov:bg-white/10 lg:hidden"
-            >
-              <Menu aria-hidden className="size-5" />
-            </button>
-          </div>
         </Container>
       </div>
 
@@ -88,7 +88,7 @@ export function Nav() {
             transition={{ duration: 0.25 }}
           >
             <Container className="flex h-[96px] shrink-0 items-center justify-between">
-              <Logo onClick={close} />
+              <Logo className="-ml-3" onClick={close} />
               <button type="button" aria-label="Close menu" onClick={close} className="grid size-11 place-items-center rounded-[10px] border border-white/30 hov:bg-white/10">
                 <X aria-hidden className="size-5" />
               </button>
