@@ -13,7 +13,7 @@ export function ArticleCard({ article, large }: { article: Article; large?: bool
         {article.category}, {longDate(article.date)}
       </p>
       <h3 className={cx('mt-1.5 leading-tight font-medium tracking-[-0.025em] text-ink', large ? 'text-[28px]' : 'text-[21px]')}>
-        <Link to={`/news/${article.slug}`} className="stretched rounded-[4px] after:absolute after:inset-0 hov:text-sea">
+        <Link to={`/products/${article.slug}`} className="stretched rounded-[4px] after:absolute after:inset-0 hov:text-sea">
           {article.title}
         </Link>
       </h3>

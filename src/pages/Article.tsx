@@ -25,7 +25,7 @@ export function Article() {
         lead={article.excerpt}
         crumbs={[
           { label: 'Home', to: '/' },
-          { label: 'News', to: '/news' },
+          { label: 'Products', to: '/products' },
         ]}
       />
       <article className="py-16 lg:py-24">
@@ -38,8 +38,8 @@ export function Article() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <ButtonLink to="/news" variant="line" className="mt-12" icon={<ArrowLeft aria-hidden className="size-4" />}>
-              All news
+            <ButtonLink to="/products" variant="line" className="mt-12" icon={<ArrowLeft aria-hidden className="size-4" />}>
+              All products
             </ButtonLink>
           </div>
         </Container>

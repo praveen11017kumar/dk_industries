@@ -38,7 +38,7 @@ export const nav = [
   { label: 'Membership', to: '/membership' },
   { label: 'Racing', to: '/racing' },
   { label: 'Events', to: '/events' },
-  { label: 'News', to: '/news' },
+  { label: 'Products', to: '/products' },
 ] as const
 
 export const navActions = {
@@ -599,7 +599,7 @@ export const footer = {
       title: 'Ashore',
       links: [
         { label: 'Events', to: '/events' },
-        { label: 'News', to: '/news' },
+        { label: 'Products', to: '/products' },
         { label: 'Contact', to: '/contact' },
         { label: 'Style guide', to: '/styleguide' },
       ],

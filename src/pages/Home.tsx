@@ -145,15 +145,15 @@ export function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="news-title" className="border-t border-line bg-shell py-24 lg:py-32">
+      <section aria-labelledby="products-title" className="border-t border-line bg-shell py-24 lg:py-32">
         <Container>
           <SectionHeading
-            id="news-title"
-            eyebrow="News"
+            id="products-title"
+            eyebrow="Products"
             title={{ sans: 'From the', serif: 'quay' }}
             action={
-              <ButtonLink to="/news" variant="line" iconRight={<ArrowRight aria-hidden className="size-4" />}>
-                All news
+              <ButtonLink to="/products" variant="line" iconRight={<ArrowRight aria-hidden className="size-4" />}>
+                All products
               </ButtonLink>
             }
           />

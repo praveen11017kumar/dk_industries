@@ -11,15 +11,15 @@ import { useTitle } from '../lib/useTitle'
 const filters = ['All', 'Racing', 'Club', 'Marina', 'Juniors'] as const
 
 export function News() {
-  useTitle('News')
+  useTitle('Products')
   const [filter, setFilter] = useState<(typeof filters)[number]>('All')
   const list = articles.filter((a) => filter === 'All' || a.category === filter)
   return (
     <>
-      <PageHero eyebrow="News" title={{ sans: 'From the', serif: 'quay' }} lead="Race reports, marina works and the occasional story from the bar." />
+      <PageHero eyebrow="Products" title={{ sans: 'From the', serif: 'quay' }} lead="Race reports, marina works and the occasional story from the bar." />
       <section className="py-20 lg:py-28" aria-label="Articles">
         <Container>
-          <Segmented label="Filter news" options={filters} value={filter} onChange={setFilter} />
+          <Segmented label="Filter products" options={filters} value={filter} onChange={setFilter} />
           <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {list.map((a, i) => (
               <Reveal key={a.slug} delay={(i % 3) * 0.06} className={i === 0 && filter === 'All' ? 'md:col-span-2' : undefined}>
