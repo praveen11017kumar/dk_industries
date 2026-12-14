@@ -6,7 +6,7 @@ export const images = {
   quarry: '/images/quarry.png',
   marina: '/images/marina.webp',
   regatta: '/images/regatta.webp',
-  clubhouse: '/images/clubhouse.webp',
+  rock_quarry: '/images/rock_quarry.png',
   gala: '/images/gala.webp',
   deck: '/images/deck.webp',
   sailing: '/images/sailing.webp',
@@ -70,7 +70,7 @@ export const heroSlides = [
     to: '/racing',
   },
   {
-    image: 'clubhouse' as ImageKey,
+    image: 'rock_quarry' as ImageKey,
     eyebrow: 'The clubhouse',
     title: { sans: 'A century of', serif: 'Sundays' },
     body: 'A dining room, a lounge with a fire, the chart room and a terrace over the water.',
@@ -331,7 +331,7 @@ export const events: ClubEvent[] = [
     time: '18:30',
     place: 'The lounge',
     category: 'Social',
-    image: 'clubhouse',
+    image: 'rock_quarry',
     price: 0,
     capacity: 60,
     booked: 21,
@@ -438,7 +438,7 @@ export const articles: Article[] = [
     title: 'Our centenary season, announced',
     date: '2026-09-22',
     category: 'Club',
-    image: 'clubhouse',
+    image: 'rock_quarry',
     readMins: 5,
     excerpt: 'A hundred years after the first Sunday race, the club plans a season to match.',
     body: [
@@ -488,7 +488,7 @@ export const articles: Article[] = [
 ]
 
 export const clubLife = [
-  { title: 'The clubhouse', body: 'A dining room, a lounge with a fire, the chart room and a terrace over the water.', image: 'clubhouse' as ImageKey, to: '/about' },
+  { title: 'The clubhouse', body: 'A dining room, a lounge with a fire, the chart room and a terrace over the water.', image: 'rock_quarry' as ImageKey, to: '/about' },
   { title: 'The marina', body: '320 berths up to 60 metres, a harbour launch on call and a yard for winter work.', image: 'marina' as ImageKey, to: '/marina' },
   { title: 'Sailing school', body: 'Courses from first lessons to offshore skipper, and a junior academy every summer.', image: 'sailing' as ImageKey, to: '/events' },
 ]

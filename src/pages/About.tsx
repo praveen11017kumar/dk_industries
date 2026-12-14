@@ -42,7 +42,7 @@ export function About() {
         <Container>
           <SectionHeading id="facilities-title" eyebrow="The clubhouse" title={{ sans: 'Rooms for', serif: 'every hour' }} body="Built in 1931 on the old customs quay, and still the centre of club life." />
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-            <Photo name="clubhouse" alt="The clubhouse terrace at dusk, set for dinner above the harbour" className="aspect-[16/11] rounded-[22px]" />
+            <Photo name="rock_quarry" alt="The clubhouse terrace at dusk, set for dinner above the harbour" className="aspect-[16/11] rounded-[22px]" />
             <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
               {about.facilities.map((f) => (
                 <div key={f.title} className="border-t border-line-strong pt-5">
