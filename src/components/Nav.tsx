@@ -42,7 +42,7 @@ export function Nav() {
   return (
     <header className="on-sea fixed inset-x-0 top-0 z-50">
       <div className={cx('bg-sea transition-[background-color,box-shadow,backdrop-filter] duration-(--duration-base)', scrolled && 'shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl')}>
-        <Container wide className={cx('flex items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] transition-[height] duration-(--duration-base)', scrolled ? 'h-[76px]' : 'h-[96px] lg:h-[112px]')}>
+        <Container wide className="flex h-[76px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} className={linkClass}>
