@@ -1,6 +1,5 @@
-import { Anchor, CalendarHeart, FileText, LogOut, Sailboat } from 'lucide-react'
+import { Anchor, CalendarHeart, LogOut, Sailboat } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { Link } from 'react-router'
 
 import { Alert } from '../components/Alert'
 import { Badge } from '../components/Badge'
@@ -14,12 +13,12 @@ import { PageHero } from '../components/PageHero'
 import { useToast } from '../components/Toast'
 import { events, portal, races } from '../content'
 import { longDate } from '../lib/format'
-import { update, useStore, type Member, type State } from '../lib/store'
+import { update, useStore, type Member } from '../lib/store'
 import { useForm } from '../lib/useForm'
 import { useTitle } from '../lib/useTitle'
 import { validateSignIn } from '../shared/validation'
 
-type ListKey = 'entries' | 'rsvps' | 'berths' | 'applications'
+type ListKey = 'entries' | 'rsvps' | 'berths'
 
 export function Portal() {
   useTitle('Members portal')
@@ -52,19 +51,12 @@ function SignIn() {
           <Button type="submit" variant="ink" size="lg" loading={form.status === 'submitting'}>
             Sign in
           </Button>
-          <p className="text-[14px] text-muted">
-            Not a member yet?{' '}
-            <Link to="/membership/apply" className="rounded-[4px] font-medium text-sea underline underline-offset-4">
-              Apply to join
-            </Link>
-          </p>
         </form>
         <ul className="grid h-fit gap-6 sm:grid-cols-2">
           {[
             { icon: Sailboat, t: 'Race entries', b: 'See every entry, its status and the race office’s notes.' },
             { icon: CalendarHeart, t: 'Bookings', b: 'Dinners, courses and the gala, with guests.' },
             { icon: Anchor, t: 'Berths', b: 'Requests for visitor, seasonal and annual berths.' },
-            { icon: FileText, t: 'Applications', b: 'Track a membership application through the committee.' },
           ].map(({ icon: Icon, t, b }) => (
             <li key={t} className="border-t border-line-strong pt-5">
               <Icon aria-hidden strokeWidth={1.5} className="size-6 text-sea" />
@@ -109,7 +101,7 @@ function Row({ title, meta, badge, onCancel }: { title: string; meta: string; ba
 
 function Dashboard({ member }: { member: Member }) {
   const toast = useToast()
-  const { entries, rsvps, berths, applications } = useStore((s) => s) as State
+  const { entries, rsvps, berths } = useStore((s) => s)
   const [pending, setPending] = useState<{ key: ListKey; reference: string; label: string } | null>(null)
   const first = member.name.split(' ')[0]
   const display = first.charAt(0).toUpperCase() + first.slice(1)
@@ -193,21 +185,6 @@ function Dashboard({ member }: { member: Member }) {
             )}
           </Section>
 
-          {applications.length > 0 && (
-            <Section title="Applications" count={applications.length}>
-              <ul className="flex flex-col gap-3">
-                {applications.map((a) => (
-                  <Row
-                    key={a.reference}
-                    title={`${a.tier} membership for ${a.name}`}
-                    meta={`Sent ${longDate(a.createdAt.slice(0, 10))}. Ref ${a.reference}`}
-                    badge={<Badge tone="brass">With the committee</Badge>}
-                    onCancel={() => setPending({ key: 'applications', reference: a.reference, label: 'Application' })}
-                  />
-                ))}
-              </ul>
-            </Section>
-          )}
         </div>
 
         <aside className="flex h-fit flex-col gap-6 lg:sticky lg:top-28">

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
 import { About } from './pages/About'
-import { Apply } from './pages/Apply'
 import { Article } from './pages/Article'
 import { Contact } from './pages/Contact'
 import { EventDetail } from './pages/EventDetail'
@@ -20,7 +19,6 @@ export const routes: { path: string; element: ReactNode }[] = [
   { path: '/', element: <Home /> },
   { path: '/about', element: <About /> },
   { path: '/membership', element: <Membership /> },
-  { path: '/membership/apply', element: <Apply /> },
   { path: '/racing', element: <Racing /> },
   { path: '/racing/enter', element: <RaceEntry /> },
   { path: '/events', element: <Events /> },

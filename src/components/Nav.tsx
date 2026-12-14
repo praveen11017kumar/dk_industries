@@ -59,11 +59,6 @@ export function Nav() {
                 {member ? 'My portal' : navActions.portal.label}
               </ButtonLink>
             </div>
-            <div className="hidden sm:block">
-              <ButtonLink to={navActions.join.to} variant="glass" size="sm">
-                {navActions.join.label}
-              </ButtonLink>
-            </div>
             <button
               type="button"
               aria-label="Open menu"
@@ -109,9 +104,6 @@ export function Nav() {
                 ))}
               </nav>
               <div className="mt-auto flex flex-col gap-3 pt-10">
-                <ButtonLink to={navActions.join.to} variant="solid" size="lg">
-                  {navActions.join.label}
-                </ButtonLink>
                 <ButtonLink to={navActions.portal.to} variant="outline" size="lg">
                   {member ? 'My portal' : navActions.portal.label}
                 </ButtonLink>

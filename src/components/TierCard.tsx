@@ -4,7 +4,6 @@ import type { Tier } from '../content'
 import { cx } from '../lib/cx'
 import { money } from '../lib/format'
 import { Badge } from './Badge'
-import { ButtonLink } from './Button'
 
 export function TierCard({ tier }: { tier: Tier }) {
   const f = tier.featured
@@ -28,9 +27,6 @@ export function TierCard({ tier }: { tier: Tier }) {
           </li>
         ))}
       </ul>
-      <ButtonLink to={`/membership/apply?tier=${tier.id}`} variant={f ? 'solid' : 'ink'} size="lg" className="mt-10">
-        Apply for {tier.name}
-      </ButtonLink>
     </article>
   )
 }

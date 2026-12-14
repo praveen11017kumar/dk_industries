@@ -106,7 +106,7 @@ export function Home() {
             id="tiers-title"
             eyebrow="Membership"
             title={{ sans: 'Join the', serif: 'club' }}
-            body="Three ways to belong, with or without a yacht. Every application is read by the committee."
+            body="Three ways to belong, with or without a yacht. Find the membership that suits your time on the water."
             action={
               <ButtonLink to="/membership" variant="line" iconRight={<ArrowRight aria-hidden className="size-4" />}>
                 How membership works

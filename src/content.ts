@@ -44,7 +44,6 @@ export const nav = [
 
 export const navActions = {
   portal: { label: 'Members portal', to: '/portal' },
-  join: { label: 'Become a member', to: '/membership/apply' },
 }
 
 export const hero = {
@@ -276,22 +275,11 @@ export const tiers: Tier[] = [
   },
 ]
 
-export const membershipSteps = [
-  { title: 'Apply', body: 'Tell us about yourself and your sailing. It takes about ten minutes.' },
-  { title: 'Proposer and seconder', body: 'Two members support your application. We can introduce you if you know no one yet.' },
-  { title: 'Meet the committee', body: 'A short, friendly conversation over coffee in the lounge, usually within a month.' },
-  { title: 'Welcome aboard', body: 'Your burgee, member number and a first evening at the new members’ dinner.' },
-]
-
 export const membershipFaq = [
   { q: 'Do I need to own a yacht?', a: 'No. About a third of our members race as crew or sail the club’s own fleet. Crew membership is designed for them.' },
-  { q: 'How long does an application take?', a: 'Most applications are decided within six weeks. The committee meets on the first Tuesday of each month.' },
-  { q: 'What if I don’t know any members?', a: 'Tick the box on the application form. The membership secretary will invite you to a new members’ evening and introduce you.' },
   { q: 'Is there a waiting list for berths?', a: 'For yachts over 24 metres, usually one to two seasons. Owner members move up the list ahead of visitors.' },
   { q: 'Can I pay in instalments?', a: 'Yes. Annual fees can be paid quarterly by direct debit. The entrance fee is paid once, on election.' },
 ]
-
-export const experienceLevels = ['New to sailing', 'Day sailor', 'Coastal skipper', 'Offshore and racing', 'Professional'] as const
 
 export type ClubEvent = {
   slug: string
@@ -568,14 +556,14 @@ export const contact = {
   faq: [
     {
       q: 'How quickly will I hear back?',
-      a: 'Every message is answered within one working day. Applications and berth requests that need the committee can take longer, and we will tell you when they do.',
+      a: 'Every message is answered within one working day. Membership enquiries and berth requests that need the committee can take longer, and we will tell you when they do.',
     },
     {
       q: 'Who should I call about a berth tonight?',
       a: 'The harbour office, on +33 4 93 00 19 24 or VHF channel 9. It is staffed from 7:00 to 20:00 daily; outside those hours the night watch answers on the same channel.',
     },
     {
-      q: 'Can I visit the club before applying?',
+      q: 'Can I visit the club?',
       a: 'Yes. The membership secretary runs a tour most Friday afternoons, and prospective members are welcome at the new members’ evening. Write to members@harbourline.club and we will send the next dates.',
     },
     {
@@ -603,7 +591,6 @@ export const footer = {
       links: [
         { label: 'About club', to: '/about' },
         { label: 'Membership', to: '/membership' },
-        { label: 'Apply', to: '/membership/apply' },
         { label: 'Members portal', to: '/portal' },
       ],
     },
@@ -631,8 +618,8 @@ export const footer = {
 
 export const cta = {
   title: { sans: 'Your berth', serif: 'is waiting' },
-  body: 'Apply for membership this winter and race with us in the centenary season.',
-  primary: { label: 'Become a member', to: '/membership/apply' },
+  body: 'Talk with the club about membership, racing and life on the bay.',
+  primary: { label: 'Contact the club', to: '/contact' },
   secondary: { label: 'Visit the marina', to: '/marina' },
 }
 

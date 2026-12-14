@@ -1,8 +1,8 @@
 # Harbourline Club: yacht club and marina site
 
 A members' yacht club site: an open-water hero with the yacht crossing the
-headline, race calendar and entries, membership application, events with
-booking, news, marina berths, contact and a members portal. Vite + React 19 +
+headline, race calendar and entries, membership tiers, events with booking,
+news, marina berths, contact and a members portal. Vite + React 19 +
 Tailwind 4 + `motion`, served by a Hono Worker.
 
 ```sh
@@ -27,19 +27,19 @@ bun run build
 
 ## Pages
 
-`/` home, `/about`, `/membership`, `/membership/apply` (four-step application,
-draft saved as you type), `/racing` (calendar, filters, results),
+`/` home, `/about`, `/membership` (tiers, fees and membership information),
+`/racing` (calendar, filters, results),
 `/racing/enter`, `/events`, `/events/:slug` (booking), `/news`, `/news/:slug`,
 `/marina` (rates, live estimate, berth request), `/portal` (demo sign-in, your
 entries, bookings and requests, with cancel), `/contact`, `/styleguide` and a 404.
 
 ## Data
 
-There is no database. Forms post JSON to the Worker (`/api/applications`,
-`/api/race-entries`, `/api/rsvps`, `/api/berths`, `/api/contact`,
+There is no database. Forms post JSON to the Worker (`/api/race-entries`,
+`/api/rsvps`, `/api/berths`, `/api/contact`,
 `/api/newsletter`, `/api/portal/sign-in`), which validates them with the same
 rules as the page and returns `201` with a reference, `422` with field errors
-or `400` for a body that isn't JSON. The visitor's entries, bookings, draft and
-portal session are kept in `localStorage` under `harbourline:v1`. Connect the
+or `400` for a body that isn't JSON. The visitor's entries, bookings, berth
+requests and portal session are kept in `localStorage` under `harbourline:v1`. Connect the
 handlers to email, a CRM or D1 to keep them for real. The portal sign-in is a
 demo: any email with a number like `HC-1924` works.

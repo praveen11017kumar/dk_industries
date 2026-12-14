@@ -1,7 +1,6 @@
 import { Hono, type Context } from 'hono'
 
 import {
-  validateApplication,
   validateBerth,
   validateContact,
   validateNewsletter,
@@ -40,7 +39,6 @@ function route<T>(path: string, validate: (input: Record<string, unknown>) => Re
 
 app.get('/api/health', (c) => c.json({ ok: true }))
 
-route('/api/applications', validateApplication, 'APP')
 route('/api/race-entries', validateRaceEntry, 'ENT', (v) => ({ waitlist: v.waitlist }))
 route('/api/rsvps', validateRsvp, 'RSV')
 route('/api/berths', validateBerth, 'BTH')

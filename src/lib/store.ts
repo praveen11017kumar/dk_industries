@@ -5,7 +5,6 @@ import { useSyncExternalStore } from 'react'
 export type Entry = { reference: string; race: string; yachtName: string; sailNumber: string; raceClass: string; waitlist: boolean; createdAt: string }
 export type Rsvp = { reference: string; event: string; guests: number; createdAt: string }
 export type BerthRequest = { reference: string; yachtName: string; loa: number; arrival: string; nights: number; type: string; createdAt: string }
-export type Application = { reference: string; tier: string; name: string; createdAt: string }
 export type Member = { email: string; number: string; name: string }
 
 export type State = {
@@ -13,18 +12,20 @@ export type State = {
   entries: Entry[]
   rsvps: Rsvp[]
   berths: BerthRequest[]
-  applications: Application[]
   newsletter: boolean
-  draft: Record<string, unknown> | null
 }
 
 const KEY = 'harbourline:v1'
-const empty: State = { member: null, entries: [], rsvps: [], berths: [], applications: [], newsletter: false, draft: null }
+const empty: State = { member: null, entries: [], rsvps: [], berths: [], newsletter: false }
 
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? { ...empty, ...JSON.parse(raw) } : empty
+    if (!raw) return empty
+    const saved = JSON.parse(raw) as Partial<State> & { applications?: unknown; draft?: unknown }
+    delete saved.applications
+    delete saved.draft
+    return { ...empty, ...saved }
   } catch {
     return empty
   }

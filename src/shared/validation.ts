@@ -1,6 +1,6 @@
 // Validators shared by the forms (instant feedback) and the Worker (the
 // source of truth). Each returns the cleaned value or a map of field errors.
-import { events, experienceLevels, marina, raceClasses, races, tiers, contact } from '../content'
+import { contact, events, marina, raceClasses, races } from '../content'
 
 export type FieldErrors = Record<string, string>
 export type Result<T> = { ok: true; value: T } | { ok: false; fields: FieldErrors }
@@ -21,38 +21,6 @@ function email(errors: FieldErrors, value: string) {
 }
 function done<T>(errors: FieldErrors, value: T): Result<T> {
   return Object.keys(errors).length ? { ok: false, fields: errors } : { ok: true, value }
-}
-
-export function validateApplication(input: Input) {
-  const e: FieldErrors = {}
-  const v = {
-    tier: str(input.tier),
-    firstName: str(input.firstName),
-    lastName: str(input.lastName),
-    email: str(input.email),
-    phone: str(input.phone),
-    experience: str(input.experience),
-    yachtName: str(input.yachtName),
-    yachtLength: str(input.yachtLength),
-    proposer: str(input.proposer),
-    needsIntroduction: input.needsIntroduction === true,
-    message: str(input.message),
-    agree: input.agree === true,
-  }
-  if (!tiers.some((t) => t.id === v.tier)) e.tier = 'Choose a membership.'
-  need(e, 'firstName', v.firstName, 'your first name', 60)
-  need(e, 'lastName', v.lastName, 'your last name', 60)
-  email(e, v.email)
-  if (!/^\+?[\d\s().-]{7,20}$/.test(v.phone)) e.phone = 'Enter a phone number with its country code.'
-  if (!(experienceLevels as readonly string[]).includes(v.experience)) e.experience = 'Choose your sailing experience.'
-  if (v.yachtLength) {
-    const n = num(v.yachtLength)
-    if (!Number.isFinite(n) || n < 4 || n > 120) e.yachtLength = 'Enter a length between 4 and 120 metres.'
-  }
-  if (!v.proposer && !v.needsIntroduction) e.proposer = 'Name a proposing member, or ask us to introduce you.'
-  if (v.message.length > 1000) e.message = 'Keep this under 1,000 characters.'
-  if (!v.agree) e.agree = 'Confirm the details are correct to apply.'
-  return done(e, v)
 }
 
 export function validateRaceEntry(input: Input) {
