@@ -34,7 +34,7 @@ export const site = {
 }
 
 export const nav = [
-  { label: 'About club', to: '/about' },
+  { label: 'About', to: '/about' },
   { label: 'Membership', to: '/membership' },
   { label: 'Racing', to: '/racing' },
   { label: 'Events', to: '/events' },
@@ -50,7 +50,6 @@ export const hero = {
     "India's Leading Lime",
     'Manufacturer & Exporter',
   ],
-  cta: { label: 'Enter the race', to: '/racing/enter?race=spring-regatta' },
 }
 
 export const heroSlides = [
