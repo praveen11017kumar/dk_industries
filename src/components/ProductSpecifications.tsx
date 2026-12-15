@@ -2,12 +2,13 @@ import type { ProductSpecificationsData } from '../content'
 
 export function ProductSpecifications({ title, specifications }: { title: string; specifications: ProductSpecificationsData }) {
   const hasMultipleGradeColumns = specifications.columns.length > 2
-  const minTableWidth = hasMultipleGradeColumns ? 'min-w-[1200px]' : 'min-w-[560px]'
+  const minTableWidth = hasMultipleGradeColumns ? 'min-w-[1200px] xl:min-w-full' : 'min-w-[560px]'
   const firstColumnWidth = hasMultipleGradeColumns ? 'w-[15%]' : 'w-1/3'
   const cellPadding = hasMultipleGradeColumns ? 'px-3 py-3.5 text-[13px]' : 'px-5 py-3.5'
+  const tableContainerWidth = hasMultipleGradeColumns ? 'max-w-full' : 'max-w-[680px]'
 
   return (
-    <div className="mt-14 overflow-x-auto rounded-[18px] border border-line bg-shell" tabIndex={0} role="region" aria-label={`${title} specifications`}>
+    <div className={`mx-auto mt-14 overflow-x-auto rounded-[18px] border border-line bg-shell ${tableContainerWidth}`} tabIndex={0} role="region" aria-label={`${title} specifications`}>
       <table className={`w-full ${minTableWidth} text-left text-[15px]`}>
         <caption className="sr-only">{title} specifications</caption>
         <thead className="bg-sand text-[13px] text-muted">

@@ -13,8 +13,8 @@ export function ArticleCard({ article, large }: { article: Article; large?: bool
           {article.title}
         </Link>
       </h3>
-      <p className="mt-5 text-[14px] text-muted">
-        {article.subtitle} 
+      <p className="mt-5 text-[16px] font-medium leading-relaxed text-brass-ink">
+        {article.subtitle}
       </p>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{article.excerpt}</p>
     </article>

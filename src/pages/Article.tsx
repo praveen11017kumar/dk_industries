@@ -17,6 +17,7 @@ export function Article() {
   useTitle(article?.title ?? 'Page not found')
   if (!article || !article.slug) return <NotFound />
   const specifications = productSpecifications[article.slug]
+  const hasWideSpecifications = (specifications?.columns.length ?? 0) > 2
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3)
   return (
     <>
@@ -40,7 +41,7 @@ export function Article() {
             </div>
           </div>
           {specifications && <ProductSpecifications title={article.title} specifications={specifications} />}
-          <div className="mx-auto mt-12 max-w-[680px]">
+          <div className={`mx-auto mt-12 ${hasWideSpecifications ? 'w-full' : 'max-w-[680px]'}`}>
             <ButtonLink to="/products" variant="line" icon={<ArrowLeft aria-hidden className="size-4" />}>
               All products
             </ButtonLink>
