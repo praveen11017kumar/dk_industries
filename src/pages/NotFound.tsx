@@ -9,9 +9,6 @@ export function NotFound() {
       <ButtonLink to="/" variant="solid" size="lg">
         Back to the club
       </ButtonLink>
-      <ButtonLink to="/racing" variant="outline" size="lg">
-        Racing
-      </ButtonLink>
       <ButtonLink to="/contact" variant="outline" size="lg">
         Contact the harbour office
       </ButtonLink>

@@ -7,7 +7,6 @@ export const images = {
   lime_production_process: '/images/lime_production_process.png',
   crushing_plant: '/images/crushing_plant.png',
   excavation: '/images/excavation.png',
-  regatta: '/images/regatta.webp',
   lime_stone: '/images/lime_stone.png',
   lime_stone_powder: '/images/lime_stone_powder.png',
   quick_lime: '/images/quick_lime.png',
@@ -37,7 +36,6 @@ export const images = {
   gala: '/images/gala.webp',
   deck: '/images/deck.webp',
   sailing: '/images/sailing.webp',
-  crew: '/images/crew.webp',
   lounge: '/images/lounge.webp',
 } as const
 export type ImageKey = keyof typeof images
@@ -54,7 +52,6 @@ export const site = {
   hours: [
     ['Harbour office', '7:00 – 20:00 daily'],
     ['Clubhouse', '8:00 – 23:30 daily'],
-    ['Race office', '9:00 – 18:00, Tue – Sat'],
   ] as const,
   vhf: 'VHF channel 9',
 }
@@ -63,7 +60,6 @@ export const nav = [
   { label: 'Home', to: '/' },
   { label: 'Products', to: '/products' },
   { label: 'Application', to: '/application' },
-  { label: 'Racing', to: '/racing' },
   { label: 'Events', to: '/events' },
   { label: 'About us', to: '/about' },
   { label: 'FAQs', to: '/faqs' },
@@ -106,145 +102,13 @@ export const heroSlides = [
 export const intro = {
   eyebrow: 'Since 1924',
   title: ['A century on the', 'same stretch of water'],
-  body: 'Harbourline began as twelve fishermen racing their working boats home on a Sunday. It is now a members’ club of 1,400 sailors, a 320-berth marina and one of the busiest race calendars on the coast, and the Sunday race still runs.',
+  body: 'Harbourline began as twelve fishermen racing their working boats home on a Sunday. It is now a members’ club of 1,400 sailors and a 320-berth marina on the coast.',
   stats: [
     { value: '1,400', label: 'Members across 31 countries' },
     { value: '320', label: 'Berths, up to 60 metres' },
-    { value: '42', label: 'Race days each season' },
     { value: '100', label: 'Years on the bay' },
   ],
 }
-
-export type RaceStatus = 'open' | 'waitlist' | 'closed'
-export type Race = {
-  slug: string
-  name: string
-  dates: string
-  start: string
-  classes: string
-  course: string
-  distance: string
-  status: RaceStatus
-  fee: number
-  entries: number
-  capacity: number
-  summary: string
-  image: ImageKey
-}
-
-export const races: Race[] = [
-  {
-    slug: 'winter-series',
-    name: 'Winter series, race four',
-    dates: '6 December 2026',
-    start: '2026-12-06',
-    classes: 'IRC 1, IRC 2',
-    course: 'Windward–leeward inside the bay',
-    distance: '14 nm',
-    status: 'open',
-    fee: 90,
-    entries: 31,
-    capacity: 48,
-    summary: 'Short, tactical racing in the winter breeze, with soup and a results board in the bar afterwards.',
-    image: 'sailing',
-  },
-  {
-    slug: 'new-year-pursuit',
-    name: 'New Year pursuit',
-    dates: '1 January 2027',
-    start: '2027-01-01',
-    classes: 'All classes',
-    course: 'Round the Île Verte and back',
-    distance: '18 nm',
-    status: 'waitlist',
-    fee: 60,
-    entries: 60,
-    capacity: 60,
-    summary: 'Staggered starts by handicap so everyone finishes together. Fancy dress is encouraged and judged.',
-    image: 'crew',
-  },
-  {
-    slug: 'spring-regatta',
-    name: 'Spring regatta',
-    dates: '14 – 16 May 2027',
-    start: '2027-05-14',
-    classes: 'Maxi, Mini maxi, IRC 1, Classic',
-    course: 'Coastal and offshore, three days',
-    distance: '96 nm',
-    status: 'open',
-    fee: 680,
-    entries: 54,
-    capacity: 80,
-    summary: 'The club’s flagship event: three days of coastal racing, a long offshore leg past the lighthouse and the prize-giving on the quay.',
-    image: 'regatta',
-  },
-  {
-    slug: 'classic-week',
-    name: 'Classic yacht week',
-    dates: '18 – 21 June 2027',
-    start: '2027-06-18',
-    classes: 'Classic, Spirit of tradition',
-    course: 'Coastal, four days',
-    distance: '72 nm',
-    status: 'open',
-    fee: 420,
-    entries: 22,
-    capacity: 40,
-    summary: 'Wooden hulls, gaff rigs and a parade of sail through the old harbour on the final evening.',
-    image: 'deck',
-  },
-  {
-    slug: 'lighthouse-night-race',
-    name: 'Lighthouse night race',
-    dates: '24 July 2027',
-    start: '2027-07-24',
-    classes: 'IRC 1, IRC 2, Double-handed',
-    course: 'Overnight to Cap Lumière and back',
-    distance: '58 nm',
-    status: 'waitlist',
-    fee: 240,
-    entries: 45,
-    capacity: 45,
-    summary: 'Start at sunset, round the lighthouse at midnight, breakfast on the quay at dawn.',
-    image: 'sailing',
-  },
-  {
-    slug: 'autumn-cup',
-    name: 'Autumn cup',
-    dates: '18 September 2027',
-    start: '2027-09-18',
-    classes: 'All classes',
-    course: 'Coastal, one day',
-    distance: '26 nm',
-    status: 'closed',
-    fee: 150,
-    entries: 0,
-    capacity: 70,
-    summary: 'The season closer. Entries open on 1 March 2027.',
-    image: 'regatta',
-  },
-]
-
-export const raceClasses = ['Maxi (24 m and over)', 'Mini maxi (18 – 24 m)', 'IRC 1', 'IRC 2', 'Classic', 'Spirit of tradition', 'Double-handed'] as const
-
-export const results = {
-  title: 'Spring regatta 2026, overall',
-  rows: [
-    { pos: 1, yacht: 'Albatross III', sail: 'FRA 1924', cls: 'Mini maxi', skipper: 'C. Moreau', points: 6 },
-    { pos: 2, yacht: 'Meridian', sail: 'ITA 772', cls: 'Maxi', skipper: 'L. Ferrante', points: 9 },
-    { pos: 3, yacht: 'Sea Lavender', sail: 'GBR 4410', cls: 'IRC 1', skipper: 'H. Ashdown', points: 13 },
-    { pos: 4, yacht: 'Pinewind', sail: 'FRA 318', cls: 'Classic', skipper: 'J. Lacroix', points: 17 },
-    { pos: 5, yacht: 'Halcyon', sail: 'MON 52', cls: 'IRC 1', skipper: 'A. Rinaldi', points: 21 },
-    { pos: 6, yacht: 'North Star', sail: 'NED 9001', cls: 'Mini maxi', skipper: 'P. de Vries', points: 24 },
-  ],
-}
-
-export const racingInfo = [
-  { title: 'Notice of race', body: 'Published eight weeks before each event, with classes, courses and the entry deadline.' },
-  { title: 'Handicaps', body: 'IRC certificates for the current year are required. Classics race under the club’s own rule.' },
-  { title: 'Safety', body: 'Every yacht carries a VHF on channel 72 and checks in with the committee boat before the warning signal.' },
-  { title: 'Crew register', body: 'Members without a boat can join the register and be matched with a skipper looking for hands.' },
-]
 
 export type ClubEvent = {
   slug: string
@@ -252,7 +116,7 @@ export type ClubEvent = {
   date: string
   time: string
   place: string
-  category: 'Social' | 'Racing' | 'Learning' | 'Family'
+  category: 'Social' | 'Learning' | 'Family'
   image: ImageKey
   price: number
   capacity: number
@@ -277,23 +141,6 @@ export const events: ClubEvent[] = [
     body: [
       'The winter dinner is the club’s oldest tradition. Members and their guests sit at long tables in the dining room, the fire is lit, and the commodore looks back over the season.',
       'Dress is black tie or club blazer. The kitchen will cater for any dietary need if you tell us when you book.',
-    ],
-  },
-  {
-    slug: 'season-prize-giving',
-    title: 'Season prize-giving',
-    date: '2026-12-12',
-    time: '18:00',
-    place: 'The quay and terrace',
-    category: 'Racing',
-    image: 'crew',
-    price: 0,
-    capacity: 300,
-    booked: 188,
-    summary: 'Trophies for every class of the 2026 season, then drinks on the terrace.',
-    body: [
-      'Every crew that raced this season is invited. Trophies are presented on the quay in front of the race office, weather permitting, and in the lounge if not.',
-      'The bar opens at 17:30. Bring your whole crew, including the ones who only came for the night race.',
     ],
   },
   {
@@ -558,7 +405,7 @@ export const clubLife = [
 
 export const about = {
   title: { sans: 'A club built', serif: 'around the water' },
-  lead: 'Harbourline is a members’ club, a marina and a race calendar on one small bay. It is run by its members, through an elected committee, as it has been since 1924.',
+  lead: 'Harbourline is a members’ club and marina on one small bay. It is run by its members, through an elected committee, as it has been since 1924.',
   timeline: [
     { year: '1924', text: 'Twelve fishermen race their boats home on a Sunday. The winner buys the wine.' },
     { year: '1931', text: 'The clubhouse is built on the old customs quay from stone cut in the hills.' },
@@ -570,9 +417,7 @@ export const about = {
   committee: [
     { role: 'Commodore', name: 'Hélène Marchetti' },
     { role: 'Vice commodore', name: 'Thomas Aubrey' },
-    { role: 'Rear commodore, racing', name: 'Giulia Santoro' },
     { role: 'Harbour master', name: 'Yannick Roux' },
-    { role: 'Principal race officer', name: 'Sarah Whitlow' },
   ],
   facilities: [
     { title: 'Dining room', body: 'Lunch and dinner every day. Fish from the morning boats.' },
@@ -587,9 +432,8 @@ export const about = {
 export const contact = {
   title: { sans: 'Write to the', serif: 'harbour office' },
   lead: 'We answer every message within one working day. For berthing tonight, please call.',
-  topics: ['Racing', 'Berthing', 'Events and private dining', 'Press', 'Something else'] as const,
+  topics: ['Berthing', 'Events and private dining', 'Press', 'Something else'] as const,
   desks: [
-    { title: 'Race office', email: 'racing@harbourline.club' },
     { title: 'Harbour office', email: 'harbour@harbourline.club' },
   ],
   faq: [
@@ -611,7 +455,7 @@ export const contact = {
     },
     {
       q: 'Can I book the clubhouse for a private dinner?',
-      a: 'The chart room and the terrace can be booked by members for private dinners and receptions outside race days. Choose “Events and private dining” in the form and tell us the date and number of guests.',
+      a: 'The chart room and the terrace can be booked by members for private dinners and receptions. Choose “Events and private dining” in the form and tell us the date and number of guests.',
     },
   ],
 }
@@ -658,7 +502,7 @@ export const footer = {
       ],
     },
   ],
-  newsletter: { title: 'The club letter', body: 'Race notices, results and the events calendar, once a month.' },
+  newsletter: { title: 'The club letter', body: 'Club news and upcoming events, once a month.' },
   legal: '© 2026 KALYANI INDUSTRIES. All rights reserved.',
 }
 

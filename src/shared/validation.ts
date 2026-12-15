@@ -1,6 +1,6 @@
 // Validators shared by the forms (instant feedback) and the Worker (the
 // source of truth). Each returns the cleaned value or a map of field errors.
-import { contact, events, raceClasses, races } from '../content'
+import { contact, events } from '../content'
 
 export type FieldErrors = Record<string, string>
 export type Result<T> = { ok: true; value: T } | { ok: false; fields: FieldErrors }
@@ -21,35 +21,6 @@ function email(errors: FieldErrors, value: string) {
 }
 function done<T>(errors: FieldErrors, value: T): Result<T> {
   return Object.keys(errors).length ? { ok: false, fields: errors } : { ok: true, value }
-}
-
-export function validateRaceEntry(input: Input) {
-  const e: FieldErrors = {}
-  const v = {
-    race: str(input.race),
-    yachtName: str(input.yachtName),
-    sailNumber: str(input.sailNumber).toUpperCase(),
-    raceClass: str(input.raceClass),
-    loa: str(input.loa),
-    skipper: str(input.skipper),
-    email: str(input.email),
-    crew: str(input.crew),
-    agree: input.agree === true,
-  }
-  const race = races.find((r) => r.slug === v.race)
-  if (!race) e.race = 'Choose a race.'
-  else if (race.status === 'closed') e.race = 'Entries for this race are not open yet.'
-  need(e, 'yachtName', v.yachtName, 'the yacht’s name', 60)
-  if (!/^[A-Z]{3} ?\d{1,5}$/.test(v.sailNumber)) e.sailNumber = 'Use a sail number like FRA 1924.'
-  if (!(raceClasses as readonly string[]).includes(v.raceClass)) e.raceClass = 'Choose a class.'
-  const loa = num(v.loa)
-  if (!Number.isFinite(loa) || loa < 6 || loa > 60) e.loa = 'Enter a length between 6 and 60 metres.'
-  need(e, 'skipper', v.skipper, 'the skipper’s name', 80)
-  email(e, v.email)
-  const crew = num(v.crew)
-  if (!Number.isInteger(crew) || crew < 2 || crew > 40) e.crew = 'Crew is between 2 and 40, including the skipper.'
-  if (!v.agree) e.agree = 'Accept the notice of race to enter.'
-  return done(e, { ...v, waitlist: race?.status === 'waitlist' })
 }
 
 export function validateRsvp(input: Input) {

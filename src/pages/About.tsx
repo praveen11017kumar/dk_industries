@@ -52,7 +52,7 @@ export function About() {
               ))}
             </div>
           </div>
-          <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3">
             {intro.stats.map((s) => (
               <Stat key={s.label} {...s} />
             ))}

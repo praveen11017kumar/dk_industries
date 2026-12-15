@@ -12,8 +12,6 @@ import { FAQs } from './pages/FAQs'
 import { Home } from './pages/Home'
 import { News } from './pages/News'
 import { NotFound } from './pages/NotFound'
-import { RaceEntry } from './pages/RaceEntry'
-import { Racing } from './pages/Racing'
 import { Styleguide } from './pages/Styleguide'
 
 function LegacyNewsRedirect() {
@@ -33,8 +31,6 @@ export const routes: { path: string; element: ReactNode }[] = [
   { path: '/about', element: <About /> },
   { path: '/application', element: <Application /> },
   { path: '/business/:slug', element: <BusinessDetail /> },
-  { path: '/racing', element: <Racing /> },
-  { path: '/racing/enter', element: <RaceEntry /> },
   { path: '/events', element: <Events /> },
   { path: '/events/:slug', element: <EventDetail /> },
   { path: '/faqs', element: <FAQs /> },

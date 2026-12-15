@@ -9,11 +9,10 @@ import { Eyebrow } from '../components/Eyebrow'
 import { EventCard } from '../components/EventCard'
 import { Headline } from '../components/Headline'
 import { Photo } from '../components/Photo'
-import { RaceRow } from '../components/RaceRow'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { Stat } from '../components/Stat'
-import { articles, clubLife, events, intro, races } from '../content'
+import { articles, clubLife, events, intro } from '../content'
 import { useStore } from '../lib/store'
 import { useTitle } from '../lib/useTitle'
 import { Hero } from '../sections/Hero'
@@ -30,7 +29,6 @@ const reasonsToChooseUs = [
 
 export function Home() {
   useTitle()
-  const entries = useStore((s) => s.entries)
   const rsvps = useStore((s) => s.rsvps)
   return (
     <>
@@ -52,7 +50,7 @@ export function Home() {
               </ButtonLink>
             </Reveal>
           </div>
-          <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-3">
             {intro.stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.06}>
                 <Stat {...s} />
@@ -112,35 +110,9 @@ export function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="racing-title" className="border-t border-line bg-shell pt-0 pb-24 lg:pb-32">
+      <section aria-labelledby="life-title" className="pt-0 pb-24 lg:pb-32">
         <Container>
-          <SectionHeading
-            id="racing-title"
-            eyebrow="Racing"
-            title={{ sans: 'The season’s', serif: 'race calendar' }}
-            action={
-              <ButtonLink to="/racing" variant="line" iconRight={<ArrowRight aria-hidden className="size-4" />}>
-                All races and results
-              </ButtonLink>
-            }
-          />
-          <div className="mt-14 grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
-            <Reveal className="lg:sticky lg:top-28 lg:self-start">
-              <Photo name="regatta" alt="Racing yachts heeling under full sail during the spring regatta" className="aspect-[4/5] rounded-[22px]" />
-              <p className="mt-4 text-[14px] text-muted">The first beat of the spring regatta, under the cliffs at Pointe Rouge.</p>
-            </Reveal>
-            <div className="border-t border-line">
-              {races.slice(0, 5).map((r) => (
-                <RaceRow key={r.slug} race={r} entered={entries.some((e) => e.race === r.slug)} />
-              ))}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="life-title" className="py-24 lg:py-32">
-        <Container>
-          <SectionHeading id="life-title" eyebrow="Club life" title={{ sans: 'Ashore and', serif: 'afloat' }} body="Everything a member needs between races, on one quay." />
+          <SectionHeading id="life-title" eyebrow="Club life" title={{ sans: 'Ashore and', serif: 'afloat' }} body="Everything a member needs between time on the water and time ashore." />
           <div className="mt-14 grid gap-8 md:grid-cols-3">
             {clubLife.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.08}>

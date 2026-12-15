@@ -9,7 +9,7 @@ import { events } from '../content'
 import { useStore } from '../lib/store'
 import { useTitle } from '../lib/useTitle'
 
-const filters = ['All', 'Social', 'Racing', 'Learning', 'Family'] as const
+const filters = ['All', 'Social', 'Learning', 'Family'] as const
 
 export function Events() {
   useTitle('Events')

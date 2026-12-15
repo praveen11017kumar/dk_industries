@@ -14,13 +14,12 @@ import { Headline } from '../components/Headline'
 import { Monogram } from '../components/Logo'
 import { Modal } from '../components/Modal'
 import { PageHero } from '../components/PageHero'
-import { RaceRow } from '../components/RaceRow'
 import { Seascape } from '../components/Seascape'
 import { Segmented } from '../components/Segmented'
 import { Stat } from '../components/Stat'
 import { Stepper } from '../components/Stepper'
 import { useToast } from '../components/Toast'
-import { articles, contact, events, images, races, styleguide } from '../content'
+import { articles, contact, events, images, styleguide } from '../content'
 import { cx } from '../lib/cx'
 import { useTitle } from '../lib/useTitle'
 
@@ -72,7 +71,7 @@ export function Styleguide() {
   useTitle('Style guide')
   const toast = useToast()
   const [modal, setModal] = useState(false)
-  const [seg, setSeg] = useState<'All' | 'Social' | 'Racing'>('All')
+  const [seg, setSeg] = useState<'All' | 'Social' | 'Learning'>('All')
   const [replay, setReplay] = useState(0)
   const nav = ['Colour', 'Type', 'Spacing', 'Radii', 'Shadows', 'Motion', 'Buttons', 'Fields', 'Feedback', 'Navigation', 'Cards', 'Imagery']
 
@@ -118,7 +117,7 @@ export function Styleguide() {
                   <p className="text-[14px] font-medium text-ink">{t.name}</p>
                   <p className="text-[13px] text-muted">{t.note}</p>
                 </div>
-                <p className={cx('text-ink', t.cls)}>Race the bay</p>
+                <p className={cx('text-ink', t.cls)}>Quality, every day</p>
               </div>
             ))}
             <div className="grid gap-3 py-6 md:grid-cols-[200px_1fr] md:items-baseline">
@@ -126,7 +125,7 @@ export function Styleguide() {
                 <p className="text-[14px] font-medium text-ink">Headline mix</p>
                 <p className="text-[13px] text-muted">Headline component</p>
               </div>
-              <Headline phrase={{ sans: 'Spring', serif: 'regatta.' }} className="text-title" />
+              <Headline phrase={{ sans: 'Pure', serif: 'lime.' }} className="text-title" />
             </div>
             <div className="grid gap-3 py-6 md:grid-cols-[200px_1fr] md:items-center">
               <div>
@@ -228,29 +227,29 @@ export function Styleguide() {
 
         <Block id="fields" title="Fields">
           <div className="grid gap-6 rounded-[18px] border border-line bg-shell p-6 sm:grid-cols-2 lg:grid-cols-3">
-            <Input label="Default" placeholder="Yacht name" />
-            <Input label="Hover" placeholder="Yacht name" data-force="hover" />
-            <Input label="Focus" placeholder="Yacht name" data-force="focus" className="border-sea shadow-[0_0_0_3px_rgb(157_0_19_/_0.16)]" />
-            <Input label="Filled, with hint" defaultValue="Albatross III" hint="As it appears on the IRC certificate." />
-            <Input label="Error" defaultValue="FRA-19" error="Use a sail number like FRA 1924." />
-            <Input label="Disabled" defaultValue="HC-1924" disabled />
-            <Input label="Optional" optional placeholder="18.3" />
-            <Select label="Select" options={['IRC 1', 'IRC 2', 'Classic']} defaultValue="IRC 1" />
-            <Select label="Select, error" options={['IRC 1']} placeholder="Choose a class" defaultValue="" error="Choose a class." />
+            <Input label="Default" placeholder="Company name" />
+            <Input label="Hover" placeholder="Company name" data-force="hover" />
+            <Input label="Focus" placeholder="Company name" data-force="focus" className="border-sea shadow-[0_0_0_3px_rgb(157_0_19_/_0.16)]" />
+            <Input label="Filled, with hint" defaultValue="Kalyani Industries" hint="As it appears on the invoice." />
+            <Input label="Error" defaultValue="Example" error="Enter a valid company name." />
+            <Input label="Disabled" defaultValue="Kalyani Industries" disabled />
+            <Input label="Optional" optional placeholder="Reference number" />
+            <Select label="Select" options={['Quick lime', 'Hydrated lime', 'Limestone']} defaultValue="Quick lime" />
+            <Select label="Select, error" options={['Quick lime']} placeholder="Choose a product" defaultValue="" error="Choose a product." />
             <Textarea label="Textarea" placeholder="Anything else" wrapClassName="sm:col-span-2" />
             <div className="flex flex-col gap-2">
               <Checkbox label="Unchecked" />
               <Checkbox label="Checked" defaultChecked />
               <Checkbox label="Disabled" disabled />
-              <Checkbox label="With error" error="Accept the notice of race to enter." />
+              <Checkbox label="With error" error="Accept the terms to continue." />
             </div>
           </div>
         </Block>
 
         <Block id="feedback" title="Feedback">
           <div className="grid gap-4 lg:grid-cols-3">
-            <Alert tone="success" title="Entry received">
-              Reference ENT-4K2P9Q.
+            <Alert tone="success" title="Submission received">
+              Reference MSG-4K2P9Q.
             </Alert>
             <Alert tone="error" title="We couldn’t reach the club">
               Check your connection and try again.
@@ -276,7 +275,7 @@ export function Styleguide() {
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div>
               <Label>Empty state</Label>
-              <EmptyState icon={Sailboat} title="No race entries" body="Enter a race and it will appear here with its status." action={<Button variant="ink">See the race calendar</Button>} />
+              <EmptyState icon={Sailboat} title="No upcoming events" body="Check back soon for upcoming events." action={<Button variant="ink">Browse events</Button>} />
             </div>
             <div>
               <Label>Loading skeleton</Label>
@@ -291,7 +290,7 @@ export function Styleguide() {
             <Button variant="ink" onClick={() => setModal(true)}>
               Open modal
             </Button>
-            <Button variant="line" onClick={() => toast('Entry sent to the race office')}>
+            <Button variant="line" onClick={() => toast('Booking request received')}>
               Show success toast
             </Button>
             <Button variant="line" onClick={() => toast('Something went wrong', 'error')}>
@@ -321,7 +320,7 @@ export function Styleguide() {
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
               <Label>Segmented filter</Label>
-              <Segmented label="Example filter" options={['All', 'Social', 'Racing'] as const} value={seg} onChange={setSeg} />
+              <Segmented label="Example filter" options={['All', 'Social', 'Learning'] as const} value={seg} onChange={setSeg} />
             </div>
             <div>
               <Label>Stepper</Label>
@@ -335,12 +334,6 @@ export function Styleguide() {
         </Block>
 
         <Block id="cards" title="Cards">
-          <Label>Race row</Label>
-          <div className="border-t border-line">
-            <RaceRow race={races[2]} />
-            <RaceRow race={races[1]} entered />
-            <RaceRow race={races[5]} />
-          </div>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             <div>
               <Label>Event card</Label>
@@ -360,7 +353,7 @@ export function Styleguide() {
             <div className="on-sea relative overflow-hidden rounded-[18px] p-6">
               <Seascape vignette={false} />
               <div className="relative">
-                <Stat value="42" label="Race days each season" tone="sea" />
+                <Stat value="100" label="Years on the bay" tone="sea" />
               </div>
             </div>
           </div>
