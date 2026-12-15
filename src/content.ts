@@ -4,6 +4,7 @@
 
 export const images = {
   quarry: '/images/quarry.png',
+  lime_production_process: '/images/lime_production_process.png',
   regatta: '/images/regatta.webp',
   lime_stone: '/images/lime_stone.png',
   lime_stone_powder: '/images/lime_stone_powder.png',

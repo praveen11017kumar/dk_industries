@@ -25,7 +25,6 @@ export function Home() {
   return (
     <>
       <Hero />
-      <TopCarousel />
 
       <section aria-labelledby="intro-title" className="py-24 lg:py-32">
         <Container>
@@ -52,6 +51,25 @@ export function Home() {
           </div>
         </Container>
       </section>
+
+      <section aria-labelledby="process-title" className="border-t border-line bg-shell pt-24 pb-0 lg:pt-32">
+        <Container wide>
+          <SectionHeading
+            id="process-title"
+            eyebrow="How we work"
+            title={{ sans: 'From limestone', serif: 'to lime' }}
+          />
+        </Container>
+        <Reveal className="mt-12">
+          <Photo
+            name="lime_production_process"
+            alt="Lime production process diagram showing raw material sourcing, crushing and screening, calcination, quicklime production, hydration, classification, packaging, quality control, and dispatch"
+            className="aspect-[810/478]"
+          />
+        </Reveal>
+      </section>
+
+      <TopCarousel />
 
       <section aria-labelledby="racing-title" className="border-t border-line bg-shell py-24 lg:py-32">
         <Container>
