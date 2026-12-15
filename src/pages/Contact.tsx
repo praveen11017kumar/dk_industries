@@ -1,13 +1,11 @@
 import { Mail, Phone } from 'lucide-react'
 import { useState } from 'react'
 
-import { Accordion } from '../components/Accordion'
 import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { Input, Select, Textarea } from '../components/Field'
 import { PageHero } from '../components/PageHero'
-import { SectionHeading } from '../components/SectionHeading'
 import { useToast } from '../components/Toast'
 import { contact, site } from '../content'
 import { useForm } from '../lib/useForm'
@@ -22,18 +20,6 @@ export function Contact() {
   return (
     <>
       <PageHero eyebrow="Contact" title={contact.title} lead={contact.lead} />
-
-      <section aria-labelledby="contact-faq-title" className="border-b border-line bg-shell py-16 lg:py-24">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHeading
-            id="contact-faq-title"
-            eyebrow="Before you write"
-            title={{ sans: 'Frequently asked', serif: 'questions' }}
-            body="The questions the harbour office is asked most. Choose one to read the answer; if yours is not here, send us a message."
-          />
-          <Accordion items={contact.faq} />
-        </Container>
-      </section>
 
       <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-24">
         <div className="flex flex-col gap-10">

@@ -66,6 +66,7 @@ export const nav = [
   { label: 'Racing', to: '/racing' },
   { label: 'Events', to: '/events' },
   { label: 'About us', to: '/about' },
+  { label: 'FAQs', to: '/faqs' },
 ] as const
 
 export const hero = {
