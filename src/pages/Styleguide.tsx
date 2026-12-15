@@ -19,9 +19,8 @@ import { Seascape } from '../components/Seascape'
 import { Segmented } from '../components/Segmented'
 import { Stat } from '../components/Stat'
 import { Stepper } from '../components/Stepper'
-import { TierCard } from '../components/TierCard'
 import { useToast } from '../components/Toast'
-import { articles, events, images, membershipFaq, races, styleguide, tiers } from '../content'
+import { articles, contact, events, images, races, styleguide } from '../content'
 import { cx } from '../lib/cx'
 import { useTitle } from '../lib/useTitle'
 
@@ -326,11 +325,11 @@ export function Styleguide() {
             </div>
             <div>
               <Label>Stepper</Label>
-              <Stepper steps={['Membership', 'About you', 'Your sailing', 'Review']} current={2} />
+              <Stepper steps={['Products', 'Requirements', 'Contact', 'Review']} current={2} />
             </div>
             <div className="lg:col-span-2">
               <Label>Accordion</Label>
-              <Accordion items={membershipFaq.slice(0, 3)} />
+              <Accordion items={contact.faq.slice(0, 3)} />
             </div>
           </div>
         </Block>
@@ -356,16 +355,12 @@ export function Styleguide() {
               <ArticleCard article={articles[0]} />
             </div>
           </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            <TierCard tier={tiers[0]} />
-            <TierCard tier={tiers[1]} />
-            <div className="grid gap-6">
-              <Stat value="320" label="Berths, up to 60 metres" />
-              <div className="on-sea relative overflow-hidden rounded-[18px] p-6">
-                <Seascape vignette={false} />
-                <div className="relative">
-                  <Stat value="42" label="Race days each season" tone="sea" />
-                </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <Stat value="320" label="Berths, up to 60 metres" />
+            <div className="on-sea relative overflow-hidden rounded-[18px] p-6">
+              <Seascape vignette={false} />
+              <div className="relative">
+                <Stat value="42" label="Race days each season" tone="sea" />
               </div>
             </div>
           </div>

@@ -57,7 +57,6 @@ export const site = {
 
 export const nav = [
   { label: 'About', to: '/about' },
-  { label: 'Membership', to: '/membership' },
   { label: 'Racing', to: '/racing' },
   { label: 'Events', to: '/events' },
   { label: 'Products', to: '/products' },
@@ -241,50 +240,6 @@ export const racingInfo = [
   { title: 'Crew register', body: 'Members without a boat can join the register and be matched with a skipper looking for hands.' },
 ]
 
-export type Tier = {
-  id: 'crew' | 'owner' | 'family'
-  name: string
-  price: number
-  entrance: number
-  summary: string
-  perks: string[]
-  featured?: boolean
-}
-
-export const tiers: Tier[] = [
-  {
-    id: 'crew',
-    name: 'Crew',
-    price: 1200,
-    entrance: 800,
-    summary: 'For sailors without a yacht who want to race, learn and use the clubhouse.',
-    perks: ['Clubhouse, terrace and lounge', 'Place on the crew register', 'Member rates at the sailing school', 'Two guest passes a month'],
-  },
-  {
-    id: 'owner',
-    name: 'Owner',
-    price: 4800,
-    entrance: 3500,
-    summary: 'For owners who race or cruise from the bay and want a home berth.',
-    perks: ['Everything in Crew', 'Priority on the berth list', 'Member race entry fees', 'Harbour launch on call, 7:00 – 23:00', 'Six guest passes a month'],
-    featured: true,
-  },
-  {
-    id: 'family',
-    name: 'Family',
-    price: 6200,
-    entrance: 4200,
-    summary: 'For two adults and up to three children under 21, with or without a yacht.',
-    perks: ['Everything in Owner', 'Junior academy for every child', 'Family days and summer camp', 'Ten guest passes a month'],
-  },
-]
-
-export const membershipFaq = [
-  { q: 'Do I need to own a yacht?', a: 'No. About a third of our members race as crew or sail the club’s own fleet. Crew membership is designed for them.' },
-  { q: 'Is there a waiting list for berths?', a: 'For yachts over 24 metres, usually one to two seasons. Owner members move up the list ahead of visitors.' },
-  { q: 'Can I pay in instalments?', a: 'Yes. Annual fees can be paid quarterly by direct debit. The entrance fee is paid once, on election.' },
-]
-
 export type ClubEvent = {
   slug: string
   title: string
@@ -333,23 +288,6 @@ export const events: ClubEvent[] = [
     body: [
       'Every crew that raced this season is invited. Trophies are presented on the quay in front of the race office, weather permitting, and in the lounge if not.',
       'The bar opens at 17:30. Bring your whole crew, including the ones who only came for the night race.',
-    ],
-  },
-  {
-    slug: 'new-members-evening',
-    title: 'New members’ evening',
-    date: '2027-01-22',
-    time: '18:30',
-    place: 'The lounge',
-    category: 'Social',
-    image: 'rock_quarry',
-    price: 0,
-    capacity: 60,
-    booked: 21,
-    summary: 'Meet the committee, the race officers and the members who joined this year.',
-    body: [
-      'For anyone thinking of joining, and anyone who joined in the last twelve months. The membership secretary will introduce you around.',
-      'Prospective members are welcome to bring a guest.',
     ],
   },
   {
@@ -627,7 +565,6 @@ export const about = {
     { role: 'Commodore', name: 'Hélène Marchetti' },
     { role: 'Vice commodore', name: 'Thomas Aubrey' },
     { role: 'Rear commodore, racing', name: 'Giulia Santoro' },
-    { role: 'Membership secretary', name: 'Marc Delorme' },
     { role: 'Harbour master', name: 'Yannick Roux' },
     { role: 'Principal race officer', name: 'Sarah Whitlow' },
   ],
@@ -644,16 +581,15 @@ export const about = {
 export const contact = {
   title: { sans: 'Write to the', serif: 'harbour office' },
   lead: 'We answer every message within one working day. For berthing tonight, please call.',
-  topics: ['Membership', 'Racing', 'Berthing', 'Events and private dining', 'Press', 'Something else'] as const,
+  topics: ['Racing', 'Berthing', 'Events and private dining', 'Press', 'Something else'] as const,
   desks: [
-    { title: 'Membership', email: 'members@harbourline.club' },
     { title: 'Race office', email: 'racing@harbourline.club' },
     { title: 'Harbour office', email: 'harbour@harbourline.club' },
   ],
   faq: [
     {
       q: 'How quickly will I hear back?',
-      a: 'Every message is answered within one working day. Membership enquiries and berth requests that need the committee can take longer, and we will tell you when they do.',
+      a: 'Every message is answered within one working day. Questions that need a committee response can take longer, and we will tell you when they do.',
     },
     {
       q: 'Who should I call about a berth tonight?',
@@ -661,7 +597,7 @@ export const contact = {
     },
     {
       q: 'Can I visit the club?',
-      a: 'Yes. The membership secretary runs a tour most Friday afternoons, and prospective members are welcome at the new members’ evening. Write to members@harbourline.club and we will send the next dates.',
+      a: 'Yes. Contact us to arrange a visit or ask about upcoming clubhouse events.',
     },
     {
       q: 'Where do I park when I visit?',

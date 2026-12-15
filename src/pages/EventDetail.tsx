@@ -80,7 +80,7 @@ function EventView({ slug }: { slug: string }) {
               </div>
             ) : full ? (
               <Alert tone="info" title="This event is full">
-                The membership office keeps a waiting list. Write to us and we’ll let you know if a place opens.
+                The events team keeps a waiting list. Write to us and we’ll let you know if a place opens.
               </Alert>
             ) : (
               <form

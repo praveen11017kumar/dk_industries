@@ -9,7 +9,6 @@ import { BusinessDetail } from './pages/BusinessDetail'
 import { EventDetail } from './pages/EventDetail'
 import { Events } from './pages/Events'
 import { Home } from './pages/Home'
-import { Membership } from './pages/Membership'
 import { News } from './pages/News'
 import { NotFound } from './pages/NotFound'
 import { RaceEntry } from './pages/RaceEntry'
@@ -33,7 +32,6 @@ export const routes: { path: string; element: ReactNode }[] = [
   { path: '/about', element: <About /> },
   { path: '/application', element: <Application /> },
   { path: '/business/:slug', element: <BusinessDetail /> },
-  { path: '/membership', element: <Membership /> },
   { path: '/racing', element: <Racing /> },
   { path: '/racing/enter', element: <RaceEntry /> },
   { path: '/events', element: <Events /> },

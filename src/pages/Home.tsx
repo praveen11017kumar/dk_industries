@@ -12,8 +12,7 @@ import { RaceRow } from '../components/RaceRow'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { Stat } from '../components/Stat'
-import { TierCard } from '../components/TierCard'
-import { articles, clubLife, events, intro, races, tiers } from '../content'
+import { articles, clubLife, events, intro, races } from '../content'
 import { useStore } from '../lib/store'
 import { useTitle } from '../lib/useTitle'
 import { Hero } from '../sections/Hero'
@@ -94,29 +93,6 @@ export function Home() {
                   </h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{c.body}</p>
                 </Link>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="tiers-title" className="border-y border-line bg-sand-2/60 py-24 lg:py-32">
-        <Container>
-          <SectionHeading
-            id="tiers-title"
-            eyebrow="Membership"
-            title={{ sans: 'Join the', serif: 'club' }}
-            body="Three ways to belong, with or without a yacht. Find the membership that suits your time on the water."
-            action={
-              <ButtonLink to="/membership" variant="line" iconRight={<ArrowRight aria-hidden className="size-4" />}>
-                How membership works
-              </ButtonLink>
-            }
-          />
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {tiers.map((t, i) => (
-              <Reveal key={t.id} delay={i * 0.08} className="flex">
-                <TierCard tier={t} />
               </Reveal>
             ))}
           </div>
