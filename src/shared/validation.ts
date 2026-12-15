@@ -1,6 +1,6 @@
 // Validators shared by the forms (instant feedback) and the Worker (the
 // source of truth). Each returns the cleaned value or a map of field errors.
-import { contact, events, marina, raceClasses, races } from '../content'
+import { contact, events, raceClasses, races } from '../content'
 
 export type FieldErrors = Record<string, string>
 export type Result<T> = { ok: true; value: T } | { ok: false; fields: FieldErrors }
@@ -65,32 +65,6 @@ export function validateRsvp(input: Input) {
   return done(e, v)
 }
 
-export function validateBerth(input: Input) {
-  const e: FieldErrors = {}
-  const v = {
-    name: str(input.name),
-    email: str(input.email),
-    yachtName: str(input.yachtName),
-    loa: str(input.loa),
-    beam: str(input.beam),
-    arrival: str(input.arrival),
-    nights: str(input.nights),
-    type: str(input.type),
-  }
-  need(e, 'name', v.name, 'your name', 80)
-  email(e, v.email)
-  need(e, 'yachtName', v.yachtName, 'the yacht’s name', 60)
-  const loa = num(v.loa)
-  if (!Number.isFinite(loa) || loa < 4 || loa > 60) e.loa = 'We berth yachts from 4 to 60 metres.'
-  const beam = num(v.beam)
-  if (!Number.isFinite(beam) || beam < 1 || beam > 14) e.beam = 'Enter a beam between 1 and 14 metres.'
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(v.arrival) || Number.isNaN(Date.parse(v.arrival))) e.arrival = 'Choose an arrival date.'
-  const nights = num(v.nights)
-  if (!Number.isInteger(nights) || nights < 1 || nights > 365) e.nights = 'Stay between 1 and 365 nights.'
-  if (!(marina.berthTypes as readonly string[]).includes(v.type)) e.type = 'Choose a berth type.'
-  return done(e, v)
-}
-
 export function validateContact(input: Input) {
   const e: FieldErrors = {}
   const v = { name: str(input.name), email: str(input.email), topic: str(input.topic), message: str(input.message) }
@@ -106,13 +80,5 @@ export function validateNewsletter(input: Input) {
   const e: FieldErrors = {}
   const v = { email: str(input.email) }
   email(e, v.email)
-  return done(e, v)
-}
-
-export function validateSignIn(input: Input) {
-  const e: FieldErrors = {}
-  const v = { email: str(input.email), memberNumber: str(input.memberNumber).toUpperCase() }
-  email(e, v.email)
-  if (!/^HC-\d{4}$/.test(v.memberNumber)) e.memberNumber = 'Member numbers look like HC-1924.'
   return done(e, v)
 }

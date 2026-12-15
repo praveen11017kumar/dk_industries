@@ -49,7 +49,7 @@ export function Racing() {
               <EmptyState
                 icon={Sailboat}
                 title="No entries yet"
-                body="When you enter a race it appears here, and in your members portal."
+                body="When you enter a race it appears here with its current status."
                 action={
                   <ButtonLink to="/racing/enter" variant="ink">
                     Enter a race

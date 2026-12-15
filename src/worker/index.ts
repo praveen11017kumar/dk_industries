@@ -1,12 +1,10 @@
 import { Hono, type Context } from 'hono'
 
 import {
-  validateBerth,
   validateContact,
   validateNewsletter,
   validateRaceEntry,
   validateRsvp,
-  validateSignIn,
   type Result,
 } from '../shared/validation'
 
@@ -41,13 +39,8 @@ app.get('/api/health', (c) => c.json({ ok: true }))
 
 route('/api/race-entries', validateRaceEntry, 'ENT', (v) => ({ waitlist: v.waitlist }))
 route('/api/rsvps', validateRsvp, 'RSV')
-route('/api/berths', validateBerth, 'BTH')
 route('/api/contact', validateContact, 'MSG')
 route('/api/newsletter', validateNewsletter, 'NL')
-route('/api/portal/sign-in', validateSignIn, 'SES', (v) => ({
-  member: { email: v.email, number: v.memberNumber, name: v.email.split('@')[0].replace(/[._-]+/g, ' ') },
-}))
-
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404))
 app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw))
 

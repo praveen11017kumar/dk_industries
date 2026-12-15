@@ -4,7 +4,6 @@
 
 export const images = {
   quarry: '/images/quarry.png',
-  marina: '/images/marina.webp',
   regatta: '/images/regatta.webp',
   lime_stone: '/images/lime_stone.png',
   lime_stone_powder: '/images/lime_stone_powder.png',
@@ -34,7 +33,6 @@ export const images = {
   gala: '/images/gala.webp',
   deck: '/images/deck.webp',
   sailing: '/images/sailing.webp',
-  berth: '/images/berth.webp',
   crew: '/images/crew.webp',
   lounge: '/images/lounge.webp',
 } as const
@@ -66,10 +64,6 @@ export const nav = [
   { label: 'Application', to: '/application' },
 ] as const
 
-export const navActions = {
-  portal: { label: 'Members portal', to: '/portal' },
-}
-
 export const hero = {
   lines: [
     "India's Leading Lime",
@@ -78,14 +72,6 @@ export const hero = {
 }
 
 export const heroSlides = [
-  {
-    image: 'marina' as ImageKey,
-    eyebrow: 'The marina',
-    title: { sans: '320 berths', serif: 'in shelter' },
-    body: 'Yachts up to sixty metres inside a stone breakwater, with the harbour launch on call from seven until eleven.',
-    cta: 'Marina and berths',
-    to: '/marina',
-  },
   {
     image: 'regatta' as ImageKey,
     eyebrow: 'Racing',
@@ -623,7 +609,6 @@ export const articles: Article[] = [
 
 export const clubLife = [
   { title: 'The clubhouse', body: 'A dining room, a lounge with a fire, the chart room and a terrace over the water.', image: 'rock_quarry' as ImageKey, to: '/about' },
-  { title: 'The marina', body: '320 berths up to 60 metres, a harbour launch on call and a yard for winter work.', image: 'marina' as ImageKey, to: '/marina' },
   { title: 'Sailing school', body: 'Courses from first lessons to offshore skipper, and a junior academy every summer.', image: 'sailing' as ImageKey, to: '/events' },
 ]
 
@@ -654,21 +639,6 @@ export const about = {
     { title: 'Boatyard', body: 'A 75-tonne travel lift, hard standing and trusted local trades.' },
     { title: 'Dinghy park', body: 'Twenty club dinghies and a slipway for members’ own.' },
   ],
-}
-
-export const marina = {
-  title: { sans: 'Berths for yachts', serif: 'up to sixty metres' },
-  lead: 'A sheltered harbour inside a stone breakwater, two minutes from open water. Visitors are welcome year round.',
-  rates: [
-    { size: 'Up to 12 m', night: 64, month: 1150 },
-    { size: '12 – 18 m', night: 118, month: 2100 },
-    { size: '18 – 24 m', night: 210, month: 3900 },
-    { size: '24 – 40 m', night: 480, month: 9200 },
-    { size: '40 – 60 m', night: 1150, month: 22000 },
-  ],
-  amenities: ['Shore power to 400 A', 'Fuel dock, 7:00 – 19:00', 'Fibre and Wi-Fi on every pontoon', 'Harbour launch on call', 'Provisioning and laundry', '24-hour security'],
-  approach: 'Enter between the green and red lights at the breakwater. Call the harbour office on VHF channel 9 before you arrive; the launch will meet you at the fuel dock.',
-  berthTypes: ['Visitor (nightly)', 'Seasonal (monthly)', 'Annual'] as const,
 }
 
 export const contact = {
@@ -702,12 +672,6 @@ export const contact = {
       a: 'The chart room and the terrace can be booked by members for private dinners and receptions outside race days. Choose “Events and private dining” in the form and tell us the date and number of guests.',
     },
   ],
-}
-
-export const portal = {
-  title: { sans: 'Members', serif: 'portal' },
-  lead: 'Your race entries, bookings and berth requests in one place.',
-  demoHint: 'This demo signs in any email with a member number like HC-1924.',
 }
 
 export const footer = {
@@ -850,10 +814,10 @@ export const applications = [
 ]
 
 export const cta = {
-  title: { sans: 'Your berth', serif: 'is waiting' },
-  body: 'Talk with the club about membership, racing and life on the bay.',
-  primary: { label: 'Contact the club', to: '/contact' },
-  secondary: { label: 'Visit the marina', to: '/marina' },
+  title: { sans: 'Find the right', serif: 'lime solution' },
+  body: 'Talk with our team about products, specifications, and applications.',
+  primary: { label: 'Contact us', to: '/contact' },
+  secondary: { label: 'Explore applications', to: '/application' },
 }
 
 // Documentation for /styleguide. Keep in step with the @theme block in styles.css.

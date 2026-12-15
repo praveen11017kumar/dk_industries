@@ -1,12 +1,11 @@
-import { Menu, X } from 'lucide-react'
+import { Menu, Phone, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 
-import { nav, navActions } from '../content'
+import { footer, nav } from '../content'
 import { cx } from '../lib/cx'
-import { useStore } from '../lib/store'
-import { ButtonLink } from './Button'
+import { buttonClass } from './Button'
 import { Container } from './Container'
 import { Logo } from './Logo'
 import { useFocusTrap } from './useFocusTrap'
@@ -35,7 +34,6 @@ export function Nav() {
   const close = useCallback(() => setOpen(false), [])
   const drawer = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
-  const member = useStore((s) => s.member)
   useFocusTrap(drawer, open, close)
   useEffect(() => close(), [pathname, close])
 
@@ -46,11 +44,10 @@ export function Nav() {
           <Logo />
         </div>
         <div className="absolute inset-y-0 right-5 flex items-center gap-3 sm:right-8 lg:right-12">
-          <div className="hidden lg:block">
-            <ButtonLink to={navActions.portal.to} variant="outline" size="sm">
-              {member ? 'My portal' : navActions.portal.label}
-            </ButtonLink>
-          </div>
+          <a href={footer.phoneHref} aria-label={`Call +91 ${footer.phone}`} className={buttonClass('outline', 'sm', 'hidden lg:inline-flex')}>
+            <Phone aria-hidden className="size-4" />
+            <span className="hidden xl:inline">+91 {footer.phone}</span>
+          </a>
           <button
             type="button"
             aria-label="Open menu"
@@ -95,7 +92,7 @@ export function Nav() {
             </Container>
             <Container className="flex flex-1 flex-col pt-6 pb-10">
               <nav aria-label="Mobile" className="flex flex-col">
-                {[...nav, { label: 'Marina', to: '/marina' }, { label: 'Contact', to: '/contact' }].map((n, i) => (
+                {[...nav, { label: 'Contact', to: '/contact' }].map((n, i) => (
                   <motion.div key={n.to} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i + 0.05 }}>
                     <NavLink to={n.to} className={({ isActive }) => cx('flex h-14 items-center border-b border-white/10 text-[26px] tracking-[-0.03em]', isActive ? 'text-foam' : 'text-mist')}>
                       {n.label}
@@ -103,11 +100,10 @@ export function Nav() {
                   </motion.div>
                 ))}
               </nav>
-              <div className="mt-auto flex flex-col gap-3 pt-10">
-                <ButtonLink to={navActions.portal.to} variant="outline" size="lg">
-                  {member ? 'My portal' : navActions.portal.label}
-                </ButtonLink>
-              </div>
+              <a href={footer.phoneHref} className={buttonClass('outline', 'lg', 'mt-auto w-full')}>
+                <Phone aria-hidden className="size-4" />
+                Call: +91 {footer.phone}
+              </a>
             </Container>
           </motion.div>
         )}

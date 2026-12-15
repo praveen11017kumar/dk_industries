@@ -4,7 +4,7 @@ import { useParams } from 'react-router'
 
 import { Alert } from '../components/Alert'
 import { Badge } from '../components/Badge'
-import { Button, ButtonLink } from '../components/Button'
+import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { EventCard } from '../components/EventCard'
 import { Input, Select } from '../components/Field'
@@ -30,11 +30,10 @@ function EventView({ slug }: { slug: string }) {
   const event = events.find((e) => e.slug === slug)!
   useTitle(event.title)
   const toast = useToast()
-  const member = useStore((s) => s.member)
   const rsvps = useStore((s) => s.rsvps)
   const mine = rsvps.find((r) => r.event === slug)
   const full = event.booked >= event.capacity
-  const form = useForm({ event: slug, name: member?.name ?? '', email: member?.email ?? '', guests: '2' }, validateRsvp, '/api/rsvps')
+  const form = useForm({ event: slug, name: '', email: '', guests: '2' }, validateRsvp, '/api/rsvps')
   const [ref, setRef] = useState('')
   const left = event.capacity - event.booked - (mine ? mine.guests : 0)
 
@@ -76,11 +75,8 @@ function EventView({ slug }: { slug: string }) {
             {mine ? (
               <div aria-live="polite">
                 <Alert tone="success" title={`Booked for ${mine.guests} ${mine.guests === 1 ? 'person' : 'people'}`}>
-                  Reference {ref || mine.reference}. Manage or cancel it in the members portal.
+                  Reference {ref || mine.reference}. Your booking is confirmed.
                 </Alert>
-                <ButtonLink to="/portal" variant="line" className="mt-5 w-full">
-                  Open the portal
-                </ButtonLink>
               </div>
             ) : full ? (
               <Alert tone="info" title="This event is full">

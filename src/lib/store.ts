@@ -1,30 +1,28 @@
 import { useSyncExternalStore } from 'react'
 
 // Everything the visitor does is kept in this browser's localStorage under
-// one key, so a reload keeps their entries, bookings and portal session.
+// one key, so a reload keeps their entries and bookings.
 export type Entry = { reference: string; race: string; yachtName: string; sailNumber: string; raceClass: string; waitlist: boolean; createdAt: string }
 export type Rsvp = { reference: string; event: string; guests: number; createdAt: string }
-export type BerthRequest = { reference: string; yachtName: string; loa: number; arrival: string; nights: number; type: string; createdAt: string }
-export type Member = { email: string; number: string; name: string }
 
 export type State = {
-  member: Member | null
   entries: Entry[]
   rsvps: Rsvp[]
-  berths: BerthRequest[]
   newsletter: boolean
 }
 
 const KEY = 'harbourline:v1'
-const empty: State = { member: null, entries: [], rsvps: [], berths: [], newsletter: false }
+const empty: State = { entries: [], rsvps: [], newsletter: false }
 
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return empty
-    const saved = JSON.parse(raw) as Partial<State> & { applications?: unknown; draft?: unknown }
+    const saved = JSON.parse(raw) as Partial<State> & { applications?: unknown; draft?: unknown; member?: unknown; berths?: unknown }
     delete saved.applications
     delete saved.draft
+    delete saved.member
+    delete saved.berths
     return { ...empty, ...saved }
   } catch {
     return empty

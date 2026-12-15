@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router'
 
 import { Alert } from '../components/Alert'
 import { Badge } from '../components/Badge'
-import { Button, ButtonLink } from '../components/Button'
+import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { Checkbox, Input, Select } from '../components/Field'
 import { PageHero } from '../components/PageHero'
@@ -24,10 +24,9 @@ export function RaceEntry() {
   useTitle('Enter a race')
   const [params] = useSearchParams()
   const toast = useToast()
-  const member = useStore((s) => s.member)
   const entries = useStore((s) => s.entries)
   const initialRace = enterable.find((r) => r.slug === params.get('race'))?.slug ?? 'spring-regatta'
-  const initial = { race: initialRace, yachtName: '', sailNumber: '', raceClass: '', loa: '', skipper: member?.name ?? '', email: member?.email ?? '', crew: '', agree: false }
+  const initial = { race: initialRace, yachtName: '', sailNumber: '', raceClass: '', loa: '', skipper: '', email: '', crew: '', agree: false }
   const form = useForm<typeof initial, { ok: true; reference: string; waitlist: boolean }>(initial, validateRaceEntry, '/api/race-entries')
   const [done, setDone] = useState<{ reference: string; waitlist: boolean; race: string } | null>(null)
   const race = races.find((r) => r.slug === form.values.race)
@@ -54,9 +53,6 @@ export function RaceEntry() {
                 : `${races.find((r) => r.slug === done.race)?.name}: the race office will confirm by email. Reference ${done.reference}.`}
             </Alert>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink to="/portal" variant="ink">
-                See my entries
-              </ButtonLink>
               <Button
                 variant="line"
                 onClick={() => {

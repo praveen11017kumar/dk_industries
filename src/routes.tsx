@@ -9,11 +9,9 @@ import { BusinessDetail } from './pages/BusinessDetail'
 import { EventDetail } from './pages/EventDetail'
 import { Events } from './pages/Events'
 import { Home } from './pages/Home'
-import { Marina } from './pages/Marina'
 import { Membership } from './pages/Membership'
 import { News } from './pages/News'
 import { NotFound } from './pages/NotFound'
-import { Portal } from './pages/Portal'
 import { RaceEntry } from './pages/RaceEntry'
 import { Racing } from './pages/Racing'
 import { Styleguide } from './pages/Styleguide'
@@ -44,8 +42,6 @@ export const routes: { path: string; element: ReactNode }[] = [
   { path: '/products/:slug', element: <Article /> },
   { path: '/news', element: <LegacyNewsRedirect /> },
   { path: '/news/:slug', element: <LegacyNewsRedirect /> },
-  { path: '/marina', element: <Marina /> },
-  { path: '/portal', element: <Portal /> },
   { path: '/contact', element: <Contact /> },
   { path: '/styleguide', element: <Styleguide /> },
   { path: '*', element: <NotFound /> },
