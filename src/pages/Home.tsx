@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Ban, CircleDollarSign, Clock3, ShieldCheck, UsersRound } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { ArticleCard } from '../components/ArticleCard'
@@ -18,6 +18,15 @@ import { useStore } from '../lib/store'
 import { useTitle } from '../lib/useTitle'
 import { Hero } from '../sections/Hero'
 import { TopCarousel } from '../sections/TopCarousel'
+
+const reasonsToChooseUs = [
+  { icon: BadgeCheck, title: 'Best Quality Product', body: 'We believe in delivering high-quality products.' },
+  { icon: Ban, title: 'No Child Labor', body: 'We do not condone child labour.' },
+  { icon: CircleDollarSign, title: 'Competitive Price', body: 'We offer very competitive pricing.' },
+  { icon: UsersRound, title: 'Customer Satisfaction', body: 'Our top priority is customer satisfaction.' },
+  { icon: Clock3, title: 'On-time Delivery', body: 'We believe in efficient and on-time delivery.' },
+  { icon: ShieldCheck, title: 'Health & Safety', body: 'We prioritize the health and safety of our employees.' },
+]
 
 export function Home() {
   useTitle()
@@ -73,7 +82,37 @@ export function Home() {
 
       <TopCarousel />
 
-      <section aria-labelledby="racing-title" className="border-t border-line bg-shell py-24 lg:py-32">
+      <section aria-labelledby="why-choose-us-title" className="border-t border-line bg-sand">
+        <div className="grid lg:grid-cols-2">
+          <div className="flex items-center px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-20">
+            <div className="mx-auto w-full max-w-[620px]">
+              <h2 id="why-choose-us-title" className="text-title font-medium tracking-[-0.035em] text-ink">
+                Why choose us?
+              </h2>
+              <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-x-8">
+                {reasonsToChooseUs.map(({ icon: Icon, title, body }, i) => (
+                  <Reveal key={title} delay={i * 0.05} className="text-center">
+                    <Icon aria-hidden className="mx-auto size-9 text-brass" strokeWidth={1.6} />
+                    <h3 className="mt-3 text-[15px] font-medium text-ink">{title}</h3>
+                    <p className="mt-1 text-[14px] leading-relaxed text-muted">{body}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+          <Reveal className="relative min-h-[320px] sm:min-h-[420px] lg:min-h-[600px]">
+            <div className="absolute inset-0">
+              <Photo
+                name="logistics"
+                alt="Lime products being loaded onto transport trucks at the manufacturing facility"
+                className="size-full"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="racing-title" className="border-t border-line bg-shell pt-0 pb-24 lg:pb-32">
         <Container>
           <SectionHeading
             id="racing-title"
