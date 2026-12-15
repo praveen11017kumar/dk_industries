@@ -4,6 +4,7 @@ import { Navigate, useLocation, useParams } from 'react-router'
 import { About } from './pages/About'
 import { Article } from './pages/Article'
 import { Contact } from './pages/Contact'
+import { BusinessDetail } from './pages/BusinessDetail'
 import { EventDetail } from './pages/EventDetail'
 import { Events } from './pages/Events'
 import { Home } from './pages/Home'
@@ -31,6 +32,7 @@ function LegacyNewsRedirect() {
 export const routes: { path: string; element: ReactNode }[] = [
   { path: '/', element: <Home /> },
   { path: '/about', element: <About /> },
+  { path: '/business/:slug', element: <BusinessDetail /> },
   { path: '/membership', element: <Membership /> },
   { path: '/racing', element: <Racing /> },
   { path: '/racing/enter', element: <RaceEntry /> },

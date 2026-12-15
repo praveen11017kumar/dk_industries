@@ -13,6 +13,8 @@ export const images = {
   quick_lime_lumps: '/images/quick_lime_lumps.png',
   hydrated_lime: '/images/hydrated_lime.png',
   pcc_lime: '/images/pcc_lime.png',
+  logistics: '/images/logistics.png',
+  quality_assurance: '/images/quality_assurence.png',
   rock_quarry: '/images/rock_quarry.png',
   gala: '/images/gala.webp',
   deck: '/images/deck.webp',
@@ -693,36 +695,49 @@ export const portal = {
 }
 
 export const footer = {
-  blurb: 'A members’ club, marina and race calendar on the Baie des Pins since 1924.',
+  name: 'KALYANI INDUSTRIES',
+  proprietor: 'D. Jaya Prakash',
+  blurb: 'Mfrs : Quality Burnt Lime & Hydrated Lime',
+  address: [
+    '# 12-128, Devi Nilayam',
+    'Opp : SVKP Temple, J.P. Road',
+    'Piduguralla - 522 413, Guntur Dt. A.P.',
+  ],
+  phone: '9441500123',
+  phoneHref: 'tel:+919441500123',
+  email: 'kalyaniinds@gmail.com',
+  business: [
+    { title: "Director's Desk", slug: 'directors-desk', subtitle: 'D. Jaya Prakash — Director', image: 'rock_quarry' as ImageKey, imageAlt: 'Limestone quarry landscape', body: ['Kalyani Industries established in 2012 by Mr. Amandeep Singh. Kalyani Industries has grown from a modest beginning into a leading manufacturer of limestone, Quick Lime, and Hydrated Lime. Based in Jodhpur, Rajasthan, our dedicated team across field, office, and factory operations ensures the consistent shipment of multiple loads of these minerals each month.', 'We are committed to delivering high-quality lime products at competitive prices. Our company culture fosters a professional and collaborative work environment, where employees are valued as integral members of the team. We believe in recognizing and rewarding exceptional performance through competitive compensation, incentives, and opportunities for growth.', 'Over the past decade, Kalyani Industries has encountered various challenges. However, through perseverance and innovation, we have transformed these obstacles into opportunities for improvement. Our ability to adapt and learn from these experiences has been instrumental in our continued success.'] },
+    { title: 'Logistics', slug: 'logistics', subtitle: 'Reliable Handling and Dispatch', image: 'logistics' as ImageKey, imageAlt: 'Lime products being loaded onto trucks for delivery', body: ["Kalyani Industries offers comprehensive logistic services. We utilize our in-house fleet of trucks to ensure swift, timely, and efficient deliveries. To meet diverse customer needs, we've established partnerships with leading logistics providers. This combined approach guarantees seamless, reliable service and delivery solutions tailored to your specific requirements.", 'Experience the benefits of our in-house logistics expertise and extensive network. Enjoy increased control, faster delivery times, and enhanced supply chain visibility.', 'Let us handle your logistics, so you can focus on your core business.'] },
+    { title: 'Quality Assurance', slug: 'quality-assurance', subtitle: 'Consistency at every stage', image: 'quality_assurance' as ImageKey, imageAlt: 'A laboratory technician testing a liquid sample', body: 'We are more than just a manufacturer; we are the architects of purity. At Kalyani Industries, our commitment to unparalleled quality is unwavering. Our mission is to not merely meet, but to exceed the expectations of our customers, transforming their vision into reality. With every product, we aim to set a new benchmark for hydrated and quick lime, not just in India, but across the globe. Our lime is not just a material; it is a testament to our dedication to perfection.' },
+  ],
   columns: [
     {
-      title: 'Club',
+      title: 'Imp. Links',
       links: [
-        { label: 'About club', to: '/about' },
-        { label: 'Membership', to: '/membership' },
-        { label: 'Members portal', to: '/portal' },
+        { label: 'Home', to: '/' },
+        { label: 'About Us', to: '/about' },
+        { label: 'Application', to: '/about' },
+        { label: 'Connect with us', to: '/contact' },
+        { label: 'Gallery', to: '/gallery' },
       ],
     },
     {
-      title: 'On the water',
+      title: 'Our Product Range',
       links: [
-        { label: 'Racing', to: '/racing' },
-        { label: 'Enter a race', to: '/racing/enter' },
-        { label: 'Marina and berths', to: '/marina' },
-      ],
-    },
-    {
-      title: 'Ashore',
-      links: [
-        { label: 'Events', to: '/events' },
-        { label: 'Products', to: '/products' },
-        { label: 'Contact', to: '/contact' },
-        { label: 'Style guide', to: '/styleguide' },
+        { label: 'Our Products', to: '/products' },
+        { label: 'Lime Stone', to: '/products/lime-stone' },
+        { label: 'Lime Stone Powder', to: '/products/lime-stone-powder' },
+        { label: 'Quick Lime', to: '/products/quick-lime' },
+        { label: 'Quick Lime Lumps', to: '/products/quick-lime-lumps' },
+        { label: 'Quick Lime Powder', to: '/products/quick-lime-powder' },
+        { label: 'Hydrated Lime', to: '/products/hydrated-lime' },
+        { label: 'Precipitated calcium carbonate (PCC)', to: '/products/precipitated-calcium-carbonate-pcc' },
       ],
     },
   ],
   newsletter: { title: 'The club letter', body: 'Race notices, results and the events calendar, once a month.' },
-  legal: '© 2026 Harbourline Club. A demonstration site.',
+  legal: '© 2026 KALYANI INDUSTRIES. All rights reserved.',
 }
 
 export const cta = {
