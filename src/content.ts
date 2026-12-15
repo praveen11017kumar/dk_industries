@@ -16,6 +16,21 @@ export const images = {
   logistics: '/images/logistics.png',
   quality_assurance: '/images/quality_assurence.png',
   rock_quarry: '/images/rock_quarry.png',
+  agricultural_uses: '/images/agricultural_uses.png',
+  steel_industries: '/images/steel_industries.png',
+  chemical_industries: '/images/chemical_industries.png',
+  paper_industries: '/images/paper_industries.png',
+  fuel_gas_industries: '/images/fuel_gas_industries.png',
+  road_building_industries: '/images/road_building_industries.png',
+  leather_industries: '/images/leather_industries.png',
+  lubricant_industries: '/images/lubrecant_industries.png',
+  glass_industries: '/images/glass_industries.png',
+  paint_industries: '/images/paint_industries.png',
+  pharma_industries: '/images/pharma_industries.png',
+  construction_industries: '/images/construction_industries.png',
+  dairy_industries: '/images/dairy_industries.png',
+  water_treatment_industries: '/images/water_treatment.png',
+  sugar_industries: '/images/sugar_industries.png',
   gala: '/images/gala.webp',
   deck: '/images/deck.webp',
   sailing: '/images/sailing.webp',
@@ -48,6 +63,7 @@ export const nav = [
   { label: 'Racing', to: '/racing' },
   { label: 'Events', to: '/events' },
   { label: 'Products', to: '/products' },
+  { label: 'Application', to: '/application' },
 ] as const
 
 export const navActions = {
@@ -717,7 +733,7 @@ export const footer = {
       links: [
         { label: 'Home', to: '/' },
         { label: 'About Us', to: '/about' },
-        { label: 'Application', to: '/about' },
+        { label: 'Application', to: '/application' },
         { label: 'Connect with us', to: '/contact' },
         { label: 'Gallery', to: '/gallery' },
       ],
@@ -739,6 +755,99 @@ export const footer = {
   newsletter: { title: 'The club letter', body: 'Race notices, results and the events calendar, once a month.' },
   legal: '© 2026 KALYANI INDUSTRIES. All rights reserved.',
 }
+
+export const applications = [
+  {
+    title: 'Steel Industry',
+    image: 'steel_industries' as ImageKey,
+    imageAlt: 'Steel manufacturing equipment',
+    body: 'Quicklime is essential to steelmaking, supporting automotive, construction, and other industries. As a flux, it helps remove impurities and supports downstream metallurgy and refractory applications.',
+  },
+  {
+    title: 'Chemical Industry',
+    image: 'chemical_industries' as ImageKey,
+    imageAlt: 'Chemical industry production equipment',
+    body: 'Lime is a foundation of many chemical processes. Its compounds serve as inputs across a wide range of products, including fine chemicals.',
+  },
+  {
+    title: 'Paper Industry',
+    image: 'paper_industries' as ImageKey,
+    imageAlt: 'Paper production machinery',
+    body: 'Quicklime and hydrated lime support pulp and paper production. Used in the process, lime helps optimize paper quality and opacity.',
+  },
+  {
+    title: 'Flue Gas Industry',
+    image: 'fuel_gas_industries' as ImageKey,
+    imageAlt: 'Industrial equipment processing flue gas emissions',
+    body: 'Hydrated lime is crucial for cleaning up fuel-gas emissions from coal-fired power plants, incinerators, and industries. It purifies flue gases before release, helping safeguard air quality and public health.',
+  },
+  {
+    title: 'Agricultural Uses',
+    image: 'agricultural_uses' as ImageKey,
+    imageAlt: 'A sample of hydrated lime powder',
+    body: 'Hydrated lime is a versatile soil amendment. It raises soil pH to improve crop growth and helps enhance soil structure by preventing crusting. Lime is also used in agricultural practices such as composting and fertilizer management.',
+  },
+  {
+    title: 'Water Treatment Plants',
+    image: 'water_treatment_industries' as ImageKey,
+    imageAlt: 'A laboratory technician testing a liquid sample',
+    body: 'In urban and industrial wastewater treatment plants, hydrated lime and quicklime are widely used to correct pH balance. They neutralize acids, remove metals and phosphates, and aid sludge treatment. Lime can also help clean up hydrocarbon-contaminated soils.',
+  },
+  {
+    title: 'Road Building Industry',
+    image: 'road_building_industries' as ImageKey,
+    imageAlt: 'Road construction in progress',
+    body: 'Lime helps improve the stability of in-situ soils and aggregates used in road construction. Incorporating hydrated lime can create a more impermeable base and reduce rainwater infiltration.',
+  },
+  {
+    title: 'Leather Industry',
+    image: 'leather_industries' as ImageKey,
+    imageAlt: 'Rolled leather hides',
+    body: 'Lime has been used in leather making for centuries. It helps remove hair and plump hides in preparation for tanning, supporting the cleaning process.',
+  },
+  {
+    title: 'Lubricant Industry',
+    image: 'lubricant_industries' as ImageKey,
+    imageAlt: 'Lubricant manufacturing equipment',
+    body: 'Hydrated lime is used in plastic extrusion, petroleum refining, and lubricating grease manufacturing. It supports lubrication, process efficiency, and product quality in these applications.',
+  },
+  {
+    title: 'Glass Industry',
+    image: 'glass_industries' as ImageKey,
+    imageAlt: 'Glass manufacturing line',
+    body: 'Limestone and quicklime are important fluxing agents in glassmaking. They lower melting points and improve glass workability, while helping deliver color consistency where accuracy matters.',
+  },
+  {
+    title: 'Sugar Industry',
+    image: 'sugar_industries' as ImageKey,
+    imageAlt: 'A sample of hydrated lime powder',
+    body: 'Hydrated lime and quicklime are used in sugar production from sugarcane and sugar beets. They help purify the sugar solution by removing impurities and regulating pH.',
+  },
+  {
+    title: 'Paint & Pigment Industry',
+    image: 'paint_industries' as ImageKey,
+    imageAlt: 'Paint and pigment production equipment',
+    body: 'Precipitated calcium carbonate, a common paint pigment, is produced from lime. This versatile compound also serves as a filler in cement paints and other applications.',
+  },
+  {
+    title: 'Pharmaceuticals Industry',
+    image: 'pharma_industries' as ImageKey,
+    imageAlt: 'Pharmaceutical manufacturing line',
+    body: 'Lime is used in producing many calcium-based pharmaceuticals. Its properties support the creation of a wide range of medicines that rely on calcium for their therapeutic effects.',
+  },
+  {
+    title: 'Construction Industry',
+    image: 'construction_industries' as ImageKey,
+    imageAlt: 'Construction site with cranes and workers',
+    body: "Lime is one of the oldest building materials, alongside stone and mud. It's used in mortar and plaster, where it binds materials together. Lime reacts with air to form calcium carbonate and release water. Hydraulic lime hardens underwater, and quicklime powder is used to produce AAC blocks.",
+  },
+  {
+    title: 'Dairy Industry',
+    image: 'dairy_industries' as ImageKey,
+    imageAlt: 'Dairy product manufacturing line',
+    body: 'Lime is used to neutralize cream acidity before pasteurization. In fermented skimmed milk, it forms calcium lactate, a compound with medicinal uses and a precursor to lactic acid.',
+  },
+]
 
 export const cta = {
   title: { sans: 'Your berth', serif: 'is waiting' },

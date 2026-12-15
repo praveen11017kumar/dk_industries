@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Navigate, useLocation, useParams } from 'react-router'
 
 import { About } from './pages/About'
+import { Application } from './pages/Application'
 import { Article } from './pages/Article'
 import { Contact } from './pages/Contact'
 import { BusinessDetail } from './pages/BusinessDetail'
@@ -32,6 +33,7 @@ function LegacyNewsRedirect() {
 export const routes: { path: string; element: ReactNode }[] = [
   { path: '/', element: <Home /> },
   { path: '/about', element: <About /> },
+  { path: '/application', element: <Application /> },
   { path: '/business/:slug', element: <BusinessDetail /> },
   { path: '/membership', element: <Membership /> },
   { path: '/racing', element: <Racing /> },
