@@ -6,7 +6,8 @@ import { ButtonLink } from '../components/Button'
 import { Container } from '../components/Container'
 import { PageHero } from '../components/PageHero'
 import { Photo } from '../components/Photo'
-import { articles } from '../content'
+import { ProductSpecifications } from '../components/ProductSpecifications'
+import { articles, productSpecifications } from '../content'
 import { useTitle } from '../lib/useTitle'
 import { NotFound } from './NotFound'
 
@@ -14,7 +15,8 @@ export function Article() {
   const { slug } = useParams()
   const article = articles.find((a) => a.slug === slug)
   useTitle(article?.title ?? 'Page not found')
-  if (!article) return <NotFound />
+  if (!article || !article.slug) return <NotFound />
+  const specifications = productSpecifications[article.slug]
   const related = articles.filter((a) => a.slug !== article.slug).slice(0, 3)
   return (
     <>
@@ -36,7 +38,10 @@ export function Article() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <ButtonLink to="/products" variant="line" className="mt-12" icon={<ArrowLeft aria-hidden className="size-4" />}>
+          </div>
+          {specifications && <ProductSpecifications title={article.title} specifications={specifications} />}
+          <div className="mx-auto mt-12 max-w-[680px]">
+            <ButtonLink to="/products" variant="line" icon={<ArrowLeft aria-hidden className="size-4" />}>
               All products
             </ButtonLink>
           </div>

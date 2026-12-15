@@ -401,8 +401,121 @@ export const events: ClubEvent[] = [
   },
 ]
 
+export type ProductSpecification = {
+  label: string
+  cells: { value: string; colSpan?: number }[]
+}
+
+export type ProductSpecificationsData = {
+  columns: string[]
+  rows: ProductSpecification[]
+}
+
+export type ArticleSlug =
+  | 'lime-stone'
+  | 'lime-stone-powder'
+  | 'quick-lime'
+  | 'quick-lime-lumps'
+  | 'quick-lime-powder'
+  | 'hydrated-lime'
+  | 'precipitated-calcium-carbonate-pcc'
+
+export const productSpecifications: Partial<Record<ArticleSlug, ProductSpecificationsData>> = {
+  'lime-stone': {
+    columns: ['Specifications', 'JLI LS 92'],
+    rows: [
+      { label: 'CaCO3 %', cells: [{ value: '92 – 95%' }] },
+      { label: 'MgCO3 %', cells: [{ value: '2.50% (max.)' }] },
+      { label: 'SiO2 %', cells: [{ value: '1.50% (max.)' }] },
+      { label: 'Fe2O3 %', cells: [{ value: '0.20% (max.)' }] },
+      { label: 'Others', cells: [{ value: '0.6' }] },
+      { label: 'Size', cells: [{ value: '0–6 mm / 6–25 mm / 25–50 mm' }] },
+      { label: 'Packing', cells: [{ value: 'PP Bags with Liner' }] },
+    ]
+  },
+  'lime-stone-powder': {
+    columns: ['Parameter', 'Specification'],
+    rows: [
+      { label: 'Calcium Carbonate (CaCO3)', cells: [{ value: '≥ 95%' }] },
+      { label: 'Magnesium Oxide Mg O', cells: [{ value: '≤ 1.0%' }] },
+      { label: 'Silica (SiO2)', cells: [{ value: '≤ 2.0%' }] },
+      { label: 'Iron Oxide (Fe2O3)', cells: [{ value: '≤ 0.5%' }] },
+      { label: 'Alumina (Al2O3)', cells: [{ value: '≤ 0.2%' }] },
+      { label: 'Moisture Content', cells: [{ value: '≤ 0.5%' }] },
+      { label: 'Bulk Density', cells: [{ value: '0.9 - 1.2 g/cm3' }] },
+      { label: 'Mesh Size', cells: [{ value: '100-500 Mesh' }] },
+      { label: 'pH (10% Soluion)', cells: [{ value: '8.0-9.5' }] },
+      { label: 'Brightness', cells: [{ value: '≥ 90%' }] },
+    ],
+  },
+  'quick-lime-lumps': {
+    columns: ['Specifications', 'JLI QL Lumps 90'],
+    rows: [
+      { label: 'CaO %', cells: [{ value: '90% Min' }] },
+      { label: 'MgO %', cells: [{ value: '1.0% (max)' }] },
+      { label: 'Metal Oxides as Fe2O3 & Al2O3%', cells: [{ value: '0.15% (max.)' }] },
+      { label: 'Acid Insoluble %', cells: [{ value: '1.0% (max.)' }] },
+      { label: 'L.O.I (Loss on Ignition)%', cells: [{ value: '3.0% (max.)' }] },
+      { label: 'Reactivity (4N HCl)', cells: [{ value: '400 ml' }] },
+      { label: 'Brightness %', cells: [{ value: '>80' }] },
+      { label: 'Moisture %', cells: [{ value: '0.50% Max' }] },
+      { label: 'Sizes', cells: [{ value: '0 – 3 mm / 0 – 10mm / 10 – 50mm' }] },
+      { label: 'Packing', cells: [{ value: '-40/50 Kg HDPE Bags | -1 mt used Jumbo Bags' }] },
+    ],
+  },
+  'quick-lime-powder': {
+    columns: ['Time (Minutes)', 'Temperature'],
+    rows: [
+      { label: '0 to 2 Minutes', cells: [{ value: '20° C Initial' }] },
+      { label: '3 to 5 Minutes', cells: [{ value: '36° C Minimum' }] },
+      { label: '5 to 10 Minutes', cells: [{ value: '44° C Minimum' }] },
+      { label: '10 to 15 Minutes', cells: [{ value: '51° C Minimum' }] },
+      { label: '15 to 20 Minutes', cells: [{ value: '55° C Minimum' }] },
+      { label: '20 to 25 Minutes', cells: [{ value: '58° C Minimum' }] },
+      { label: '25 to 30 Minutes', cells: [{ value: '60° C Minimum' }] },
+      { label: 'Packing', cells: [{ value: 'HDPE Jumbo Bags' }] },
+    ],
+  },
+  'hydrated-lime': {
+    columns: ['Specifications', 'JLI 94', 'JLI 92', 'JLI 90', 'JLI 85', 'JLI 80', 'JLI 75', 'JLI 70', 'JLI 65'],
+    rows: [
+      { label: 'Ca(OH)2 %', cells: ['94% ± 1%', '92% ± 1%', '90% ± 1%', '85% ± 1%', '80% ± 1%', '75% ± 1%', '70% ± 1%', '65% ± 1%'].map((value) => ({ value })) },
+      { label: 'CaO %', cells: ['71% ± 0.7%', '69.5% ± 0.7%', '68% ± 0.7%', '64% ± 0.7%', '60% ± 0.7%', '56% ± 0.7%', '52% ± 0.7%', '49% ± 0.7%'].map((value) => ({ value })) },
+      { label: 'Fe %', cells: ['0.025% Max', '0.030% Max', '0.035% Max', '0.040% Max', '0.050% Max', '0.055% Max', '0.060% Max', '0.060% Max'].map((value) => ({ value })) },
+      { label: 'MgO %', cells: ['0.6% Max', '0.8% Max', '1% Max', '1% Max', '1.25% Max', '1.5% Max', '2% Max', '2% Max'].map((value) => ({ value })) },
+      { label: 'Acid Insolubles %', cells: ['0.2% max', '0.6% max', '1% max', '1.5% max', '3% max', '4% max', '4.5% max', '6% max'].map((value) => ({ value })) },
+      { label: 'Moisture %', cells: ['0.5% Max', '0.5% Max', '0.5% Max', '0.80% Max', '1% Max', '1.5% Max', '1.5% Max', '2.5% Max'].map((value) => ({ value })) },
+      { label: 'Mesh (BSS)', cells: ['300', '250', '200', '150', '150', '150', '150', '150'].map((value) => ({ value })) },
+      {
+        label: 'PACKING',
+        cells: [
+          { value: 'Laminated PP/HDPE Bag & Jumbo Bag', colSpan: 4 },
+          { value: 'PP/HDPE & Jumbo Bag', colSpan: 4 },
+        ],
+      },
+    ],
+  },
+  'precipitated-calcium-carbonate-pcc': {
+    columns: ['Specifications', 'JLI LS 92'],
+    rows: [
+      { label: 'Color', cells: [{ value: 'White' }] },
+      { label: 'Brightness (%)', cells: [{ value: '95.0' }] },
+      { label: 'Bulk Density (g/mL)', cells: [{ value: '0.50-0.55' }] },
+      { label: 'Moisture (%)', cells: [{ value: '0.50-0.60' }] },
+      { label: 'pH', cells: [{ value: '9.50-10.0' }] },
+      { label: 'Fineness on 300 mesh', cells: [{ value: '99.99% Passing' }] },
+      { label: 'Specific Gravity', cells: [{ value: '2.72' }] },
+      { label: 'Assay as CaCO3 (%)', cells: [{ value: '97.0 Min' }] },
+      { label: 'MgO(%)', cells: [{ value: '1.50 Max' }] },
+      { label: 'Particle Size Distribution', cells: [{ value: '3.0-4.0 μ, 10.0-12.0 μ' }] },
+      { label: 'D50', cells: [{ value: '3.0-4.0 μ, 10.0-12.0 μ' }] },
+      { label: 'D97', cells: [{ value: '3.0-4.0 μ, 10.0-12.0 μ' }] },
+    ],
+  },
+}
+
 export type Article = {
-  slug: string
+  slug?: ArticleSlug
   title: string
   subtitle?: string
   category: 'Lime Stone' | 'Quick Lime' | 'Hydrated Lime' | 'Precipitated calcium Carbonate(PCC)'
