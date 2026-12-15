@@ -56,11 +56,12 @@ export const site = {
 }
 
 export const nav = [
-  { label: 'About', to: '/about' },
-  { label: 'Racing', to: '/racing' },
-  { label: 'Events', to: '/events' },
+  { label: 'Home', to: '/' },
   { label: 'Products', to: '/products' },
   { label: 'Application', to: '/application' },
+  { label: 'Racing', to: '/racing' },
+  { label: 'Events', to: '/events' },
+  { label: 'About us', to: '/about' },
 ] as const
 
 export const hero = {
