@@ -15,6 +15,7 @@ export const images = {
   logistics: '/images/logistics.png',
   quality_assurance: '/images/quality_assurence.png',
   rock_quarry: '/images/rock_quarry.png',
+  stone_crsl1: '/images/stone-crsl1.png',
   agricultural_uses: '/images/agricultural_uses.png',
   steel_industries: '/images/steel_industries.png',
   chemical_industries: '/images/chemical_industries.png',
@@ -73,12 +74,12 @@ export const hero = {
 
 export const heroSlides = [
   {
-    image: 'regatta' as ImageKey,
-    eyebrow: 'Racing',
-    title: { sans: 'Forty-two race', serif: 'days a season' },
-    body: 'Windward–leeward, coastal and offshore, from the winter series through to the autumn cup.',
-    cta: 'The race calendar',
-    to: '/racing',
+    image: 'stone_crsl1' as ImageKey,
+    eyebrow: 'Limestone operations',
+    title: { sans: 'Crushed Limestone Stockpiles', serif: '& Quarry Operations' },
+    body: 'Large stockpiles of graded and crushed limestone aggregates at an active processing yard, supported by conveyor systems, industrial buildings, and transport trucks.',
+    cta: 'Limestone products',
+    to: '/products/lime-stone',
   },
   {
     image: 'rock_quarry' as ImageKey,
