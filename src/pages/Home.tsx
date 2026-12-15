@@ -7,6 +7,7 @@ import { Container } from '../components/Container'
 import { CtaBand } from '../components/CtaBand'
 import { Eyebrow } from '../components/Eyebrow'
 import { EventCard } from '../components/EventCard'
+import { Headline } from '../components/Headline'
 import { Photo } from '../components/Photo'
 import { RaceRow } from '../components/RaceRow'
 import { Reveal } from '../components/Reveal'
@@ -52,20 +53,21 @@ export function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="process-title" className="border-t border-line bg-shell pt-24 pb-0 lg:pt-32">
-        <Container wide>
-          <SectionHeading
-            id="process-title"
-            eyebrow="How we work"
-            title={{ sans: 'From limestone', serif: 'to lime' }}
-          />
-        </Container>
-        <Reveal className="mt-12">
+      <section aria-labelledby="process-title" className="border-t border-line bg-shell pt-0 pb-0">
+        <Reveal className="relative">
           <Photo
             name="lime_production_process"
             alt="Lime production process diagram showing raw material sourcing, crushing and screening, calcination, quicklime production, hydration, classification, packaging, quality control, and dispatch"
             className="aspect-[810/478]"
           />
+          <div className="absolute left-5 top-5 z-10 max-w-[420px] md:left-12 md:top-10">
+            <Eyebrow>How we work</Eyebrow>
+            <Headline
+              id="process-title"
+              phrase={{ sans: 'From limestone', serif: 'to lime' }}
+              className="mt-2 text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.05]"
+            />
+          </div>
         </Reveal>
       </section>
 
