@@ -8,6 +8,7 @@ import { Contact } from './pages/Contact'
 import { BusinessDetail } from './pages/BusinessDetail'
 import { EventDetail } from './pages/EventDetail'
 import { Events } from './pages/Events'
+import { Gallery } from './pages/Gallery'
 import { Home } from './pages/Home'
 import { News } from './pages/News'
 import { NotFound } from './pages/NotFound'
@@ -32,6 +33,7 @@ export const routes: { path: string; element: ReactNode }[] = [
   { path: '/business/:slug', element: <BusinessDetail /> },
   { path: '/events', element: <Events /> },
   { path: '/events/:slug', element: <EventDetail /> },
+  { path: '/gallery', element: <Gallery /> },
   { path: '/products', element: <News /> },
   { path: '/products/:slug', element: <Article /> },
   { path: '/news', element: <LegacyNewsRedirect /> },

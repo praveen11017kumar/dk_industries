@@ -14,6 +14,10 @@ export const images = {
   quick_lime_lumps: '/images/quick_lime_lumps.png',
   hydrated_lime: '/images/hydrated_lime.png',
   pcc_lime: '/images/pcc_lime.png',
+  bagged_lime_inventory: '/images/bagged_lime_inventory.png',
+  dispatch_bay: '/images/dispatch_bay.png',
+  logistics_access_yard: '/images/logistics_access_Yard.png',
+  storage_warehouse: '/images/storage_warehouse.png',
   logistics: '/images/logistics.png',
   quality_assurance: '/images/quality_assurence.png',
   rock_quarry: '/images/rock_quarry.png',
@@ -60,6 +64,7 @@ export const nav = [
   { label: 'Home', to: '/' },
   { label: 'Products', to: '/products' },
   { label: 'Application', to: '/application' },
+  { label: 'Gallery', to: '/gallery' },
   { label: 'Events', to: '/events' },
   { label: 'About us', to: '/about' },
 ] as const

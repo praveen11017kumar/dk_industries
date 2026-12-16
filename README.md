@@ -28,7 +28,7 @@ bun run build
 ## Pages
 
 `/` home, `/about`, `/membership` (tiers, fees and membership information),
-`/events`, `/events/:slug` (booking), `/news`, `/news/:slug`,
+`/events`, `/events/:slug` (booking), `/gallery`, `/news`, `/news/:slug`,
 `/marina` (rates, live estimate, berth request), `/portal` (demo sign-in, your
 entries, bookings and requests, with cancel), `/contact`, `/styleguide` and a 404.
 
