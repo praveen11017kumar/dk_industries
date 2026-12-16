@@ -81,7 +81,7 @@ export function About() {
             id="faq-title"
             eyebrow="FAQs"
             title={{ sans: 'Frequently asked', serif: 'questions' }}
-            body="The questions the harbour office is asked most. Choose one to read the answer; if yours is not here, send us a message."
+            body="Answers to common questions about lime products, their applications, quality, packaging, and safe handling."
           />
           <div className="mt-10">
             <Accordion items={contact.faq} />

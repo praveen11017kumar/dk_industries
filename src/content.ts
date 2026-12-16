@@ -96,13 +96,13 @@ export const heroSlides = [
 ]
 
 export const intro = {
-  eyebrow: 'Since 1924',
-  title: ['A century on the', 'same stretch of water'],
-  body: 'Harbourline began as twelve fishermen racing their working boats home on a Sunday. It is now a members’ club of 1,400 sailors and a 320-berth marina on the coast.',
+  eyebrow: 'Kalyani Industries · Piduguralla, Andhra Pradesh',
+  title: ['Lime products for', 'industry and infrastructure'],
+  body: 'Kalyani Industries manufactures quality burnt lime and hydrated lime in Piduguralla, Andhra Pradesh. From steel and water treatment to construction and agriculture, our products support essential industrial processes.',
   stats: [
-    { value: '1,400', label: 'Members across 31 countries' },
-    { value: '320', label: 'Berths, up to 60 metres' },
-    { value: '100', label: 'Years on the bay' },
+    { value: 'Quicklime', label: 'Burnt lime for steel, construction, and manufacturing' },
+    { value: 'Hydrated', label: 'Hydrated lime for water treatment, agriculture, and industry' },
+    { value: 'Limestone', label: 'Limestone and PCC products for varied applications' },
   ],
 }
 
@@ -450,24 +450,48 @@ export const contact = {
   lead: 'Reach us for product information, orders, or any other inquiries.',
   faq: [
     {
-      q: 'How quickly will I hear back?',
-      a: 'Every message is answered within one working day. Questions that need a committee response can take longer, and we will tell you when they do.',
+      q: 'What is the difference between Quicklime and Hydrated Lime?',
+      a: 'Quicklime (CaO) is produced by heating limestone (CaCO₃) in a kiln. It is highly reactive and releases significant heat when it reacts with water, and is supplied as lumps, pebbles, or powder. Hydrated Lime (Ca(OH)₂) is made by reacting Quicklime with a controlled amount of water. It is a fine, ready-to-use powder and does not require the slaking reaction at the point of use. It remains alkaline and must still be handled with care.',
     },
     {
-      q: 'Who should I call about a berth tonight?',
-      a: 'The harbour office, on +33 4 93 00 19 24 or VHF channel 9. It is staffed from 7:00 to 20:00 daily; outside those hours the night watch answers on the same channel.',
+      q: 'What is Precipitated Calcium Carbonate (PCC), and how is it made?',
+      a: 'PCC is a purified, fine synthetic calcium carbonate made by reacting hydrated lime milk (Ca(OH)₂) with carbon dioxide (CO₂). The controlled process allows its particle size, shape, and brightness to be tailored for industrial applications.',
     },
     {
-      q: 'Can I visit the club?',
-      a: 'Yes. Contact us to arrange a visit or ask about upcoming clubhouse events.',
+      q: 'What physical forms and mesh sizes do you supply?',
+      a: 'Crushed Limestone is available as graded aggregates and lumps to customer sizing requirements. Quicklime is supplied as unslaked lumps, graded pebbles, and fine powder. Hydrated Lime and PCC are supplied as classified fine powders, typically 200 to 325+ mesh.',
     },
     {
-      q: 'Where do I park when I visit?',
-      a: 'Members and guests park on the quay in front of the clubhouse, using the barrier code on your card or the visitor code from the office. There is overflow parking by the boatyard in summer.',
+      q: 'Which lime product is best suited for my industry?',
+      a: 'Steel and metallurgy commonly use high-calcium Quicklime for slag formation, desulfurization, and impurity removal. Hydrated Lime is used in water and wastewater treatment for pH adjustment, water softening, heavy-metal precipitation, and sludge stabilization. In pulp and paper, Quicklime supports chemical recovery while PCC is used as a filler and coating pigment. In construction, Hydrated Lime improves mortar, plaster, and AAC block performance; Quicklime and Hydrated Lime are also used for soil stabilization. High-purity Hydrated Lime is used in sugar refining and chemical processes. Contact us to discuss your application and specifications.',
     },
     {
-      q: 'Can I book the clubhouse for a private dinner?',
-      a: 'The chart room and the terrace can be booked by members for private dinners and receptions. Choose “Events and private dining” in the form and tell us the date and number of guests.',
+      q: 'How do you ensure product purity and consistency?',
+      a: 'Each batch undergoes quality checks that may include raw limestone screening, kiln temperature monitoring, air classification, and laboratory testing for available CaO or Ca(OH)₂, reactivity, and moisture. Technical Data Sheets (TDS) and Certificates of Analysis (COA) are provided with shipments.',
+    },
+    {
+      q: 'What packaging options are available?',
+      a: 'Standard options include moisture-resistant 25 kg and 50 kg HDPE laminated bags, 500 kg to 1,250 kg FIBC jumbo bags with inner liners, and pneumatic bulk-tanker loading for large industrial silos.',
+    },
+    {
+      q: 'How should Quicklime and Hydrated Lime be stored?',
+      a: 'Store both products in a cool, dry, covered warehouse away from moisture and humidity. Quicklime reacts exothermically with water. Both products can absorb atmospheric carbon dioxide over time, reducing their active chemical strength.',
+    },
+    {
+      q: 'What safety precautions are required when handling lime?',
+      a: 'Lime products are alkaline and can irritate skin, eyes, and the respiratory system. Wear safety goggles, a suitable dust mask or respirator, chemical-resistant gloves, and protective clothing. When slaking Quicklime on-site, add it slowly to water—never water to Quicklime—in properly vented equipment to manage the heat released during the reaction.',
+    },
+    {
+      q: 'What is your minimum order quantity?',
+      a: [
+        'Please contact ',
+        { label: 'our sales team', to: '/contact' },
+        ' or call +91 9441500123 for bulk pricing, minimum order quantities, delivery schedules, and sample requests.',
+      ],
+    },
+    {
+      q: 'Where is Kalyani Industries located, and do you export?',
+      a: 'Kalyani Industries is located in Piduguralla, Guntur District, Andhra Pradesh, India. We serve customers across India. Contact us for delivery coverage and export enquiries.',
     },
   ],
 }

@@ -1,9 +1,15 @@
 import { Plus } from 'lucide-react'
+import { Link } from 'react-router'
 import { useId, useState } from 'react'
 
 import { cx } from '../lib/cx'
 
-export function Accordion({ items, defaultOpen = 0 }: { items: { q: string; a: string }[]; defaultOpen?: number | null }) {
+type AccordionItem = {
+  q: string
+  a: string | (string | { label: string; to: string })[]
+}
+
+export function Accordion({ items, defaultOpen = 0 }: { items: AccordionItem[]; defaultOpen?: number | null }) {
   const [open, setOpen] = useState<number | null>(defaultOpen)
   const base = useId()
   return (
@@ -26,7 +32,15 @@ export function Accordion({ items, defaultOpen = 0 }: { items: { q: string; a: s
               </button>
             </h3>
             <div id={`${base}-p${i}`} role="region" aria-labelledby={`${base}-b${i}`} hidden={!isOpen} className="pb-6 pr-10 text-[16px] leading-relaxed text-muted">
-              {item.a}
+              {typeof item.a === 'string'
+                ? item.a
+                : item.a.map((part, partIndex) =>
+                    typeof part === 'string' ? part : (
+                      <Link key={partIndex} to={part.to} className="text-sea underline underline-offset-4 hov:text-ink">
+                        {part.label}
+                      </Link>
+                    ),
+                  )}
             </div>
           </div>
         )

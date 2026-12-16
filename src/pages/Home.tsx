@@ -41,8 +41,8 @@ export function Home() {
             </Reveal>
             <Reveal delay={0.1} className="lg:pt-12">
               <p className="text-[19px] leading-relaxed text-ink-2">{intro.body}</p>
-              <ButtonLink to="/about" variant="ghost" className="mt-6 text-sea" iconRight={<ArrowRight aria-hidden className="size-4" />}>
-                The club’s story
+              <ButtonLink to="/products" variant="ghost" className="mt-6 text-sea" iconRight={<ArrowRight aria-hidden className="size-4" />}>
+                Explore our products
               </ButtonLink>
             </Reveal>
           </div>
@@ -58,12 +58,7 @@ export function Home() {
 
       <section aria-labelledby="process-title" className="border-t border-line bg-shell pt-0 pb-0">
         <Reveal className="relative">
-          <Photo
-            name="lime_production_process"
-            alt="Lime production process diagram showing raw material sourcing, crushing and screening, calcination, quicklime production, hydration, classification, packaging, quality control, and dispatch"
-            className="aspect-[810/478]"
-          />
-          <div className="absolute left-5 top-5 z-10 max-w-[420px] md:left-12 md:top-10">
+          <div className="px-5 py-8 sm:px-8 lg:absolute lg:left-12 lg:top-10 lg:z-10 lg:max-w-[420px] lg:px-0 lg:py-0">
             <Eyebrow>How we work</Eyebrow>
             <Headline
               id="process-title"
@@ -71,6 +66,11 @@ export function Home() {
               className="mt-2 text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.05]"
             />
           </div>
+          <Photo
+            name="lime_production_process"
+            alt="Lime production process diagram showing raw material sourcing, crushing and screening, calcination, quicklime production, hydration, classification, packaging, quality control, and dispatch"
+            className="aspect-[810/478]"
+          />
         </Reveal>
       </section>
 
