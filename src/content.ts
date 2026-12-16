@@ -49,14 +49,6 @@ export const site = {
   monogram: 'Hc',
   founded: 1924,
   place: 'Baie des Pins, Riviera',
-  address: ['Quai de la Capitainerie 4', '06230 Baie des Pins', 'France'],
-  phone: '+33 4 93 00 19 24',
-  phoneHref: 'tel:+33493001924',
-  email: 'harbour@harbourline.club',
-  hours: [
-    ['Harbour office', '7:00 – 20:00 daily'],
-    ['Clubhouse', '8:00 – 23:30 daily'],
-  ] as const,
   vhf: 'VHF channel 9',
 }
 
@@ -416,6 +408,11 @@ export const additionalProducts: { title: string; image: ImageKey }[] = [
   { title: 'Agricultural Lime Powder', image: 'agricultural_uses' },
 ]
 
+export const productOptions = [
+  ...articles.map((article) => article.title.trim()),
+  ...additionalProducts.map((product) => product.title),
+]
+
 export const clubLife = [
   { title: 'The clubhouse', body: 'A dining room, a lounge with a fire, the chart room and a terrace over the water.', image: 'rock_quarry' as ImageKey, to: '/about' },
   { title: 'Sailing school', body: 'Courses from first lessons to offshore skipper, and a junior academy every summer.', image: 'sailing' as ImageKey, to: '/events' },
@@ -448,12 +445,9 @@ export const about = {
 }
 
 export const contact = {
-  title: { sans: 'Write to the', serif: 'harbour office' },
-  lead: 'We answer every message within one working day. For berthing tonight, please call.',
-  topics: ['Berthing', 'Events and private dining', 'Press', 'Something else'] as const,
-  desks: [
-    { title: 'Harbour office', email: 'harbour@harbourline.club' },
-  ],
+  recipient: 'kalyaniinds@gmail.com',
+  title: { sans: 'Connect with', serif: 'Kalyani Industries' },
+  lead: 'Reach us for product information, orders, or any other inquiries.',
   faq: [
     {
       q: 'How quickly will I hear back?',

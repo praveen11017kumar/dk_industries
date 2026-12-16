@@ -1,6 +1,6 @@
 // Validators shared by the forms (instant feedback) and the Worker (the
 // source of truth). Each returns the cleaned value or a map of field errors.
-import { contact, events } from '../content'
+import { events, productOptions } from '../content'
 
 export type FieldErrors = Record<string, string>
 export type Result<T> = { ok: true; value: T } | { ok: false; fields: FieldErrors }
@@ -36,20 +36,20 @@ export function validateRsvp(input: Input) {
   return done(e, v)
 }
 
+export function validateNewsletter(input: Input) {
+  const e: FieldErrors = {}
+  const v = { email: str(input.email) }
+  email(e, v.email)
+  return done(e, v)
+}
+
 export function validateContact(input: Input) {
   const e: FieldErrors = {}
   const v = { name: str(input.name), email: str(input.email), topic: str(input.topic), message: str(input.message) }
   need(e, 'name', v.name, 'your name', 80)
   email(e, v.email)
-  if (!(contact.topics as readonly string[]).includes(v.topic)) e.topic = 'Choose a topic.'
+  if (!(productOptions as readonly string[]).includes(v.topic)) e.topic = 'Choose a product.'
   if (v.message.length < 10) e.message = 'Write at least a sentence so we can help.'
   else if (v.message.length > 2000) e.message = 'Keep this under 2,000 characters.'
-  return done(e, v)
-}
-
-export function validateNewsletter(input: Input) {
-  const e: FieldErrors = {}
-  const v = { email: str(input.email) }
-  email(e, v.email)
   return done(e, v)
 }

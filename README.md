@@ -34,8 +34,25 @@ entries, bookings and requests, with cancel), `/contact`, `/styleguide` and a 40
 
 ## Data
 
-There is no database. Forms post JSON to the Worker (`/api/rsvps`,
-`/api/berths`, `/api/contact`,
+There is no database. The contact form sends messages through Gmail SMTP to
+the configured contact inbox. For the Google account configured in
+`wrangler.jsonc`, enable 2-Step Verification and create an App Password.
+Set that password as a Worker secret with
+`npx wrangler secret put SMTP_PASSWORD` and enter it at the prompt; never put
+it in source control. For local development, create the gitignored
+`.dev.vars` file with the password (use the 16 characters without spaces),
+then restart the dev server:
+
+```dotenv
+SMTP_PASSWORD=your-google-app-password
+```
+
+For deployment, run the `wrangler secret put` command from the project
+directory for the same Cloudflare account/environment you deploy to. If you
+use another SMTP account, update the SMTP username and sender in
+`wrangler.jsonc`.
+Other forms post JSON to the Worker (`/api/rsvps`,
+`/api/berths`,
 `/api/newsletter`, `/api/portal/sign-in`), which validates them with the same
 rules as the page and returns `201` with a reference, `422` with field errors
 or `400` for a body that isn't JSON. The visitor's bookings, berth
