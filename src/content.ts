@@ -402,6 +402,20 @@ export const articles: Article[] = [
   },
 ]
 
+export const additionalProducts: { title: string; image: ImageKey }[] = [
+  { title: 'Burnt Lime', image: 'quick_lime' },
+  { title: 'Dolomite Powder', image: 'lime_stone_powder' },
+  { title: 'Limestone Lump', image: 'lime_stone' },
+  { title: 'Stone Powder', image: 'lime_stone_powder' },
+  { title: 'Limestone Grit', image: 'lime_stone' },
+  { title: 'Limestone Powder and Lumps', image: 'lime_stone' },
+  { title: 'Hydrated Lime Powder', image: 'hydrated_lime' },
+  { title: 'Cement Wall Putty', image: 'construction_industries' },
+  { title: 'Bleaching Powder', image: 'quick_lime_powder' },
+  { title: 'Limestone Powder', image: 'lime_stone_powder' },
+  { title: 'Agricultural Lime Powder', image: 'agricultural_uses' },
+]
+
 export const clubLife = [
   { title: 'The clubhouse', body: 'A dining room, a lounge with a fire, the chart room and a terrace over the water.', image: 'rock_quarry' as ImageKey, to: '/about' },
   { title: 'Sailing school', body: 'Courses from first lessons to offshore skipper, and a junior academy every summer.', image: 'sailing' as ImageKey, to: '/events' },
