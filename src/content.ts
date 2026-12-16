@@ -514,7 +514,6 @@ export const footer = {
       ],
     },
   ],
-  newsletter: { title: 'The club letter', body: 'Club news and upcoming events, once a month.' },
   legal: '© 2026 KALYANI INDUSTRIES. All rights reserved.',
 }
 

@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 
 import { footer } from '../content'
 import { Container } from './Container'
-import { NewsletterForm } from './NewsletterForm'
 
 export function Footer() {
   return (
@@ -15,11 +14,6 @@ export function Footer() {
           <p className="mt-4 text-[22px] font-medium tracking-[-0.02em] text-foam">{footer.name}</p>
           <p className="mt-1 text-[15px] font-medium text-haze">{footer.proprietor}</p>
           <p className="mt-3 text-[15px] leading-relaxed">{footer.blurb}</p>
-          <div className="mt-10">
-            <h2 className="text-[15px] font-medium text-foam">{footer.newsletter.title}</h2>
-            <p className="mt-1 mb-4 text-[14px]">{footer.newsletter.body}</p>
-            <NewsletterForm />
-          </div>
         </div>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
