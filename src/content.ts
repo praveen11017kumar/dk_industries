@@ -62,7 +62,6 @@ export const nav = [
   { label: 'Application', to: '/application' },
   { label: 'Events', to: '/events' },
   { label: 'About us', to: '/about' },
-  { label: 'FAQs', to: '/faqs' },
 ] as const
 
 export const hero = {

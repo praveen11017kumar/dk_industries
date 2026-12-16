@@ -1,3 +1,4 @@
+import { Accordion } from '../components/Accordion'
 import { Container } from '../components/Container'
 import { CtaBand } from '../components/CtaBand'
 import { Eyebrow } from '../components/Eyebrow'
@@ -6,7 +7,7 @@ import { Photo } from '../components/Photo'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { Stat } from '../components/Stat'
-import { about, intro } from '../content'
+import { about, contact, intro } from '../content'
 import { useTitle } from '../lib/useTitle'
 
 export function About() {
@@ -71,6 +72,20 @@ export function About() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section className="border-y border-line bg-shell py-20 lg:py-28" aria-labelledby="faq-title">
+        <Container>
+          <SectionHeading
+            id="faq-title"
+            eyebrow="FAQs"
+            title={{ sans: 'Frequently asked', serif: 'questions' }}
+            body="The questions the harbour office is asked most. Choose one to read the answer; if yours is not here, send us a message."
+          />
+          <div className="mt-10">
+            <Accordion items={contact.faq} />
+          </div>
         </Container>
       </section>
 

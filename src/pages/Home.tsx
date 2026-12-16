@@ -1,19 +1,16 @@
 import { ArrowRight, BadgeCheck, Ban, CircleDollarSign, Clock3, ShieldCheck, UsersRound } from 'lucide-react'
-import { Link } from 'react-router'
 
 import { ArticleCard } from '../components/ArticleCard'
 import { ButtonLink } from '../components/Button'
 import { Container } from '../components/Container'
 import { CtaBand } from '../components/CtaBand'
 import { Eyebrow } from '../components/Eyebrow'
-import { EventCard } from '../components/EventCard'
 import { Headline } from '../components/Headline'
 import { Photo } from '../components/Photo'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { Stat } from '../components/Stat'
-import { articles, clubLife, events, intro } from '../content'
-import { useStore } from '../lib/store'
+import { articles, intro } from '../content'
 import { useTitle } from '../lib/useTitle'
 import { Hero } from '../sections/Hero'
 import { TopCarousel } from '../sections/TopCarousel'
@@ -29,7 +26,6 @@ const reasonsToChooseUs = [
 
 export function Home() {
   useTitle()
-  const rsvps = useStore((s) => s.rsvps)
   return (
     <>
       <Hero />
@@ -108,48 +104,6 @@ export function Home() {
             </div>
           </Reveal>
         </div>
-      </section>
-
-      <section aria-labelledby="life-title" className="pt-0 pb-24 lg:pb-32">
-        <Container>
-          <SectionHeading id="life-title" eyebrow="Club life" title={{ sans: 'Ashore and', serif: 'afloat' }} body="Everything a member needs between time on the water and time ashore." />
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {clubLife.map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.08}>
-                <Link to={c.to} className="group block rounded-[22px]">
-                  <Photo name={c.image} alt="" zoom className="aspect-[3/4] rounded-[22px]" />
-                  <h3 className="mt-6 flex items-center justify-between text-[24px] font-medium tracking-[-0.025em] text-ink">
-                    {c.title}
-                    <ArrowRight aria-hidden className="size-5 transition-transform duration-(--duration-base) group-hover:translate-x-1" />
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{c.body}</p>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="events-title" className="py-24 lg:py-32">
-        <Container>
-          <SectionHeading
-            id="events-title"
-            eyebrow="Events"
-            title={{ sans: 'At the', serif: 'clubhouse' }}
-            action={
-              <ButtonLink to="/events" variant="line" iconRight={<ArrowRight aria-hidden className="size-4" />}>
-                Full calendar
-              </ButtonLink>
-            }
-          />
-          <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-            {events.slice(0, 3).map((e, i) => (
-              <Reveal key={e.slug} delay={i * 0.08}>
-                <EventCard event={e} booked={rsvps.some((r) => r.event === e.slug)} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
       </section>
 
       <section aria-labelledby="products-title" className="border-t border-line bg-shell py-24 lg:py-32">
