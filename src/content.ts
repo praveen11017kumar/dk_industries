@@ -324,28 +324,21 @@ export const productOptions = [
 ]
 
 export const about = {
-  title: { sans: 'A club built', serif: 'around the water' },
-  lead: 'Harbourline is a members’ club and marina on one small bay. It is run by its members, through an elected committee, as it has been since 1924.',
+  title: { sans: 'About', serif: 'Kalyani Industries' },
+  lead: 'Established in 2000, Kalyani Industries manufactures quality burnt lime and hydrated lime in Piduguralla, Andhra Pradesh. Our operations continue today across limestone processing, product manufacturing, quality checks, packing, and dispatch.',
   timeline: [
-    { year: '1924', text: 'Twelve fishermen race their boats home on a Sunday. The winner buys the wine.' },
-    { year: '1931', text: 'The clubhouse is built on the old customs quay from stone cut in the hills.' },
-    { year: '1968', text: 'The first spring regatta. Nine yachts start; four finish.' },
-    { year: '1994', text: 'The marina opens with 180 berths and a harbour launch.' },
-    { year: '2019', text: 'The junior academy opens, with twelve dinghies and a summer camp.' },
-    { year: '2026', text: 'Pontoon D adds forty berths ahead of the centenary season.' },
+    { year: '2000', text: 'Kalyani Industries was founded by D. Koteswar Rao, beginning its work in lime manufacturing.' },
+    { year: 'Today', text: 'The business continues to serve industrial needs with burnt lime, hydrated lime, limestone, and related products.' },
   ],
-  committee: [
-    { role: 'Commodore', name: 'Hélène Marchetti' },
-    { role: 'Vice commodore', name: 'Thomas Aubrey' },
-    { role: 'Harbour master', name: 'Yannick Roux' },
+  leadership: [
+    { role: 'Founder', name: 'D. Koteswar Rao', detail: 'Founder of Kalyani Industries.' },
+    { role: 'Proprietor', name: 'D. Jaya Prakash', detail: 'Son of founder D. Koteswar Rao.' },
   ],
-  facilities: [
-    { title: 'Dining room', body: 'Lunch and dinner every day. Fish from the morning boats.' },
-    { title: 'The lounge', body: 'Armchairs, newspapers, a fire in winter and the club’s half-hull models.' },
-    { title: 'Chart room', body: 'Charts of the whole coast, a weather desk and space for briefings.' },
-    { title: 'Changing rooms', body: 'Showers, lockers and a drying room for wet kit.' },
-    { title: 'Boatyard', body: 'A 75-tonne travel lift, hard standing and trusted local trades.' },
-    { title: 'Dinghy park', body: 'Twenty club dinghies and a slipway for members’ own.' },
+  operations: [
+    { title: 'Limestone preparation', body: 'Limestone is crushed, screened, and graded to prepare material for different product sizes.' },
+    { title: 'Burnt lime production', body: 'Kiln processing produces quicklime, also known as burnt lime, supplied in lump and powder forms.' },
+    { title: 'Hydrated lime and PCC', body: 'Quicklime is hydrated to produce Hydrated Lime; controlled carbonation is used to produce precipitated calcium carbonate (PCC).' },
+    { title: 'Quality and dispatch', body: 'Product checks, packaging, and dispatch help prepare orders for customer requirements.' },
   ],
 }
 
