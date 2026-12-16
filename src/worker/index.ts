@@ -3,7 +3,6 @@ import { Hono, type Context } from 'hono'
 import {
   validateContact,
   validateNewsletter,
-  validateRsvp,
   type Result,
 } from '../shared/validation'
 import { contact } from '../content'
@@ -45,7 +44,6 @@ function route<T>(path: string, validate: (input: Record<string, unknown>) => Re
 
 app.get('/api/health', (c) => c.json({ ok: true }))
 
-route('/api/rsvps', validateRsvp, 'RSV')
 route('/api/newsletter', validateNewsletter, 'NL')
 app.post('/api/contact', async (c) => {
   const body = await readJson(c)

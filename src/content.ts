@@ -37,9 +37,6 @@ export const images = {
   dairy_industries: '/images/dairy_industries.png',
   water_treatment_industries: '/images/water_treatment.png',
   sugar_industries: '/images/sugar_industries.png',
-  gala: '/images/gala.webp',
-  deck: '/images/deck.webp',
-  sailing: '/images/sailing.webp',
   lounge: '/images/lounge.webp',
 } as const
 export type ImageKey = keyof typeof images
@@ -57,7 +54,6 @@ export const nav = [
   { label: 'Products', to: '/products' },
   { label: 'Application', to: '/application' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'Events', to: '/events' },
   { label: 'About us', to: '/about' },
 ] as const
 
@@ -105,92 +101,6 @@ export const intro = {
     { value: 'Limestone', label: 'Limestone and PCC products for varied applications' },
   ],
 }
-
-export type ClubEvent = {
-  slug: string
-  title: string
-  date: string
-  time: string
-  place: string
-  category: 'Social' | 'Learning' | 'Family'
-  image: ImageKey
-  price: number
-  capacity: number
-  booked: number
-  summary: string
-  body: string[]
-}
-
-export const events: ClubEvent[] = [
-  {
-    slug: 'winter-members-dinner',
-    title: 'Winter members’ dinner',
-    date: '2026-11-28',
-    time: '19:30',
-    place: 'Clubhouse dining room',
-    category: 'Social',
-    image: 'lounge',
-    price: 85,
-    capacity: 120,
-    booked: 96,
-    summary: 'Four courses by the club kitchen and the commodore’s review of the year.',
-    body: [
-      'The winter dinner is the club’s oldest tradition. Members and their guests sit at long tables in the dining room, the fire is lit, and the commodore looks back over the season.',
-      'Dress is black tie or club blazer. The kitchen will cater for any dietary need if you tell us when you book.',
-    ],
-  },
-  {
-    slug: 'celestial-navigation',
-    title: 'Celestial navigation masterclass',
-    date: '2027-02-06',
-    time: '10:00',
-    place: 'Chart room',
-    category: 'Learning',
-    image: 'deck',
-    price: 140,
-    capacity: 16,
-    booked: 16,
-    summary: 'A day with a sextant, the almanac and a pot of coffee. Ends with a sun sight on the breakwater.',
-    body: [
-      'A practical introduction to finding your position without electronics, taught by the club’s senior navigator.',
-      'Sextants are provided. Lunch is included. Suitable for anyone with a coastal skipper qualification or equivalent.',
-    ],
-  },
-  {
-    slug: 'junior-academy-open-day',
-    title: 'Junior academy open day',
-    date: '2027-03-13',
-    time: '09:30',
-    place: 'Dinghy park',
-    category: 'Family',
-    image: 'sailing',
-    price: 0,
-    capacity: 80,
-    booked: 34,
-    summary: 'Free taster sessions in the club’s dinghies for children aged 7 to 16.',
-    body: [
-      'Instructors take children out in pairs for forty-minute sessions. Buoyancy aids and wetsuits are provided.',
-      'Parents can watch from the terrace, where breakfast is served until 11:00.',
-    ],
-  },
-  {
-    slug: 'summer-gala',
-    title: 'Summer gala',
-    date: '2027-07-03',
-    time: '20:00',
-    place: 'Terrace and lawn',
-    category: 'Social',
-    image: 'gala',
-    price: 220,
-    capacity: 240,
-    booked: 102,
-    summary: 'Dinner under the lights, a band on the lawn and fireworks over the bay at midnight.',
-    body: [
-      'The biggest night of the club’s summer. Dinner is served at long tables on the terrace, followed by dancing on the lawn until late.',
-      'Tickets include dinner, wine and the launch service back to your yacht.',
-    ],
-  },
-]
 
 export type ProductSpecification = {
   label: string
@@ -411,11 +321,6 @@ export const additionalProducts: { title: string; image: ImageKey }[] = [
 export const productOptions = [
   ...articles.map((article) => article.title.trim()),
   ...additionalProducts.map((product) => product.title),
-]
-
-export const clubLife = [
-  { title: 'The clubhouse', body: 'A dining room, a lounge with a fire, the chart room and a terrace over the water.', image: 'rock_quarry' as ImageKey, to: '/about' },
-  { title: 'Sailing school', body: 'Courses from first lessons to offshore skipper, and a junior academy every summer.', image: 'sailing' as ImageKey, to: '/events' },
 ]
 
 export const about = {

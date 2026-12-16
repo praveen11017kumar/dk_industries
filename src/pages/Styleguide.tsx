@@ -1,4 +1,4 @@
-import { ArrowRight, Sailboat } from 'lucide-react'
+import { ArrowRight, PackageSearch, Sailboat } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 
 import { Accordion } from '../components/Accordion'
@@ -8,7 +8,6 @@ import { Badge, type BadgeTone } from '../components/Badge'
 import { Button, type ButtonVariant } from '../components/Button'
 import { Container } from '../components/Container'
 import { EmptyState } from '../components/EmptyState'
-import { EventCard } from '../components/EventCard'
 import { Checkbox, Input, Select, Textarea } from '../components/Field'
 import { Headline } from '../components/Headline'
 import { Monogram } from '../components/Logo'
@@ -19,7 +18,7 @@ import { Segmented } from '../components/Segmented'
 import { Stat } from '../components/Stat'
 import { Stepper } from '../components/Stepper'
 import { useToast } from '../components/Toast'
-import { articles, contact, events, images, styleguide } from '../content'
+import { articles, contact, images, styleguide } from '../content'
 import { cx } from '../lib/cx'
 import { useTitle } from '../lib/useTitle'
 
@@ -71,7 +70,7 @@ export function Styleguide() {
   useTitle('Style guide')
   const toast = useToast()
   const [modal, setModal] = useState(false)
-  const [seg, setSeg] = useState<'All' | 'Social' | 'Learning'>('All')
+  const [seg, setSeg] = useState<'All' | 'Quicklime' | 'Hydrated lime'>('All')
   const [replay, setReplay] = useState(0)
   const nav = ['Colour', 'Type', 'Spacing', 'Radii', 'Shadows', 'Motion', 'Buttons', 'Fields', 'Feedback', 'Navigation', 'Cards', 'Imagery']
 
@@ -254,7 +253,7 @@ export function Styleguide() {
             <Alert tone="error" title="We couldn’t reach the club">
               Check your connection and try again.
             </Alert>
-            <Alert tone="info" title="This event is full" />
+            <Alert tone="info" title="Product information" />
           </div>
           <div className="mt-6">
             <Label>Badges</Label>
@@ -275,7 +274,7 @@ export function Styleguide() {
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div>
               <Label>Empty state</Label>
-              <EmptyState icon={Sailboat} title="No upcoming events" body="Check back soon for upcoming events." action={<Button variant="ink">Browse events</Button>} />
+              <EmptyState icon={PackageSearch} title="No products found" body="Try changing your filters to see available lime products." action={<Button variant="ink">Browse products</Button>} />
             </div>
             <div>
               <Label>Loading skeleton</Label>
@@ -290,7 +289,7 @@ export function Styleguide() {
             <Button variant="ink" onClick={() => setModal(true)}>
               Open modal
             </Button>
-            <Button variant="line" onClick={() => toast('Booking request received')}>
+            <Button variant="line" onClick={() => toast('Enquiry received')}>
               Show success toast
             </Button>
             <Button variant="line" onClick={() => toast('Something went wrong', 'error')}>
@@ -300,14 +299,14 @@ export function Styleguide() {
           <Modal
             open={modal}
             onClose={() => setModal(false)}
-            title="Cancel this booking?"
+            title="Discard these changes?"
             footer={
               <>
                 <Button variant="line" onClick={() => setModal(false)} data-autofocus>
-                  Keep it
+                  Keep editing
                 </Button>
                 <Button variant="ink" onClick={() => setModal(false)}>
-                  Yes, cancel
+                  Discard changes
                 </Button>
               </>
             }
@@ -320,7 +319,7 @@ export function Styleguide() {
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
               <Label>Segmented filter</Label>
-              <Segmented label="Example filter" options={['All', 'Social', 'Learning'] as const} value={seg} onChange={setSeg} />
+              <Segmented label="Example filter" options={['All', 'Quicklime', 'Hydrated lime'] as const} value={seg} onChange={setSeg} />
             </div>
             <div>
               <Label>Stepper</Label>
@@ -334,26 +333,26 @@ export function Styleguide() {
         </Block>
 
         <Block id="cards" title="Cards">
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <div>
-              <Label>Event card</Label>
-              <EventCard event={events[0]} />
-            </div>
-            <div>
-              <Label>Event card, booked</Label>
-              <EventCard event={events[1]} booked />
-            </div>
-            <div>
-              <Label>Article card</Label>
+              <Label>Product card</Label>
               <ArticleCard article={articles[0]} />
+            </div>
+            <div>
+              <Label>Product card, alternate</Label>
+              <ArticleCard article={articles[1]} />
+            </div>
+            <div>
+              <Label>Product card, compact</Label>
+              <ArticleCard article={articles[2]} />
             </div>
           </div>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <Stat value="320" label="Berths, up to 60 metres" />
+            <Stat value="Quicklime" label="Burnt lime products for industrial use" />
             <div className="on-sea relative overflow-hidden rounded-[18px] p-6">
               <Seascape vignette={false} />
               <div className="relative">
-                <Stat value="100" label="Years on the bay" tone="sea" />
+                <Stat value="Hydrated" label="Hydrated lime for industrial applications" tone="sea" />
               </div>
             </div>
           </div>
