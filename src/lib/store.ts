@@ -1,30 +1,35 @@
 import { useSyncExternalStore } from 'react'
 
-// Everything the visitor does is kept in this browser's localStorage under
-// one key, so a reload keeps their entries, bookings and portal session.
-export type Entry = { reference: string; race: string; yachtName: string; sailNumber: string; raceClass: string; waitlist: boolean; createdAt: string }
-export type Rsvp = { reference: string; event: string; guests: number; createdAt: string }
-export type BerthRequest = { reference: string; yachtName: string; loa: number; arrival: string; nights: number; type: string; createdAt: string }
-export type Application = { reference: string; tier: string; name: string; createdAt: string }
-export type Member = { email: string; number: string; name: string }
-
+// Newsletter preferences persist in this browser's localStorage.
 export type State = {
-  member: Member | null
-  entries: Entry[]
-  rsvps: Rsvp[]
-  berths: BerthRequest[]
-  applications: Application[]
   newsletter: boolean
-  draft: Record<string, unknown> | null
 }
 
-const KEY = 'harbourline:v1'
-const empty: State = { member: null, entries: [], rsvps: [], berths: [], applications: [], newsletter: false, draft: null }
+const KEY = 'kalyani-industries:v1'
+const LEGACY_KEY = 'harbourline:v1'
+const empty: State = { newsletter: false }
 
 function load(): State {
   try {
-    const raw = localStorage.getItem(KEY)
-    return raw ? { ...empty, ...JSON.parse(raw) } : empty
+    const currentRaw = localStorage.getItem(KEY)
+    const raw = currentRaw ?? localStorage.getItem(LEGACY_KEY)
+    if (!raw) return empty
+    const saved = JSON.parse(raw) as Partial<State> & { rsvps?: unknown; applications?: unknown; draft?: unknown; member?: unknown; berths?: unknown; entries?: unknown }
+    delete saved.rsvps
+    delete saved.entries
+    delete saved.applications
+    delete saved.draft
+    delete saved.member
+    delete saved.berths
+    const loaded = { ...empty, ...saved }
+    if (!currentRaw) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(loaded))
+      } catch {
+        // Keep the loaded preferences usable if the storage key cannot be migrated.
+      }
+    }
+    return loaded
   } catch {
     return empty
   }
@@ -35,10 +40,13 @@ const listeners = new Set<() => void>()
 
 export function update(fn: (s: State) => State) {
   state = fn(state)
-  try {
-    localStorage.setItem(KEY, JSON.stringify(state))
-  } catch {
-    /* storage full or blocked: keep the in-memory copy */
+  const serialized = JSON.stringify(state)
+  for (const key of [KEY, LEGACY_KEY]) {
+    try {
+      localStorage.setItem(key, serialized)
+    } catch {
+      /* Keep the in-memory copy if storage is full or blocked. */
+    }
   }
   listeners.forEach((l) => l())
 }

@@ -1,3 +1,4 @@
+import { Accordion } from '../components/Accordion'
 import { Container } from '../components/Container'
 import { CtaBand } from '../components/CtaBand'
 import { Eyebrow } from '../components/Eyebrow'
@@ -5,25 +6,24 @@ import { PageHero } from '../components/PageHero'
 import { Photo } from '../components/Photo'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { Stat } from '../components/Stat'
-import { about, intro } from '../content'
+import { about, contact } from '../content'
 import { useTitle } from '../lib/useTitle'
 
 export function About() {
-  useTitle('About club')
+  useTitle('About Kalyani Industries')
   return (
     <>
-      <PageHero eyebrow="About club" title={about.title} lead={about.lead} />
+      <PageHero eyebrow="About us" title={about.title} lead={about.lead} />
 
       <section className="py-24 lg:py-32" aria-labelledby="story-title">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <Reveal>
-            <Photo name="lounge" alt="The club lounge with navy armchairs, half-hull models and harbour views" className="aspect-[5/4] rounded-[22px]" eager />
+            <Photo name="quarry" alt="Limestone quarry operations supplying material for lime products" className="aspect-[5/4] rounded-[22px]" eager />
           </Reveal>
           <div>
-            <Eyebrow>Our story</Eyebrow>
+            <Eyebrow>Our journey</Eyebrow>
             <h2 id="story-title" className="mt-5 text-title font-medium tracking-[-0.035em] text-ink">
-              From a Sunday race <span className="font-serif font-normal text-sea italic">to a centenary</span>
+              Building a legacy <span className="font-serif font-normal text-sea italic">in lime</span>
             </h2>
             <ol className="mt-10 border-l border-line-strong">
               {about.timeline.map((t) => (
@@ -38,39 +38,59 @@ export function About() {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-shell py-24 lg:py-32" aria-labelledby="facilities-title">
+      <section className="border-y border-line bg-shell py-24 lg:py-32" aria-labelledby="operations-title">
         <Container>
-          <SectionHeading id="facilities-title" eyebrow="The clubhouse" title={{ sans: 'Rooms for', serif: 'every hour' }} body="Built in 1931 on the old customs quay, and still the centre of club life." />
+          <SectionHeading
+            id="operations-title"
+            eyebrow="Our operations"
+            title={{ sans: 'From limestone', serif: 'to lime products' }}
+            body="Our work spans raw material preparation, lime manufacturing, product checks, packing, and dispatch from Piduguralla, Andhra Pradesh."
+          />
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-            <Photo name="clubhouse" alt="The clubhouse terrace at dusk, set for dinner above the harbour" className="aspect-[16/11] rounded-[22px]" />
+            <Photo name="lime_production_process" alt="Lime production stages from limestone preparation through manufacturing, quality checks, packaging, and dispatch" className="aspect-[810/478] rounded-[22px]" />
             <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-              {about.facilities.map((f) => (
-                <div key={f.title} className="border-t border-line-strong pt-5">
-                  <h3 className="text-[19px] font-medium tracking-[-0.02em] text-ink">{f.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.body}</p>
+              {about.operations.map((operation) => (
+                <div key={operation.title} className="border-t border-line-strong pt-5">
+                  <h3 className="text-[19px] font-medium tracking-[-0.02em] text-ink">{operation.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{operation.body}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-            {intro.stats.map((s) => (
-              <Stat key={s.label} {...s} />
-            ))}
-          </div>
         </Container>
       </section>
 
-      <section className="py-24 lg:py-32" aria-labelledby="committee-title">
+      <section className="py-24 lg:py-32" aria-labelledby="leadership-title">
         <Container>
-          <SectionHeading id="committee-title" eyebrow="The committee" title={{ sans: 'Run by', serif: 'its members' }} body="Elected every March at the annual general meeting. Any member may stand." />
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {about.committee.map((m) => (
+          <SectionHeading
+            id="leadership-title"
+            eyebrow="Our leadership"
+            title={{ sans: 'A family-led', serif: 'lime business' }}
+            body="Founded by Devarapalli Koteswar Rao, Kalyani Industries is led by his son, proprietor D. Jaya Prakash. Based in Piduguralla, Guntur District, Andhra Pradesh, the company manufactures quality burnt lime and hydrated lime."
+          />
+          <ul className="mt-14 grid max-w-4xl gap-px overflow-hidden rounded-[22px] border border-line bg-line sm:grid-cols-2">
+            {about.leadership.map((m) => (
               <li key={m.role} className="bg-sand p-8">
                 <p className="text-[14px] text-muted">{m.role}</p>
                 <p className="mt-2 text-[22px] font-medium tracking-[-0.02em] text-ink">{m.name}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{m.detail}</p>
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section className="border-y border-line bg-shell py-20 lg:py-28" aria-labelledby="faq-title">
+        <Container>
+          <SectionHeading
+            id="faq-title"
+            eyebrow="FAQs"
+            title={{ sans: 'Frequently asked', serif: 'questions' }}
+            body="Answers to common questions about lime products, their applications, quality, packaging, and safe handling."
+          />
+          <div className="mt-10">
+            <Accordion items={contact.faq} />
+          </div>
         </Container>
       </section>
 

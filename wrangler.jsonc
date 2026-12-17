@@ -1,8 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "yacht-club",
+  "name": "kalyani-industries",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-09-29",
+  "vars": {
+    "SMTP_HOST": "smtp.gmail.com",
+    "SMTP_PORT": "465",
+    "SMTP_USERNAME": "kalyaniinds@gmail.com",
+    "SMTP_FROM_EMAIL": "kalyaniinds@gmail.com"
+  },
   "assets": {
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",

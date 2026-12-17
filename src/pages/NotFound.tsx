@@ -5,15 +5,12 @@ import { useTitle } from '../lib/useTitle'
 export function NotFound() {
   useTitle('Page not found')
   return (
-    <PageHero eyebrow="Error 404" title={{ sans: 'Off the', serif: 'chart' }} lead="This page has drifted out of the harbour. Try one of these instead.">
+    <PageHero eyebrow="Error 404" title={{ sans: 'Page not', serif: 'found' }} lead="We couldn’t find the page you’re looking for. Explore our products or contact us for help.">
       <ButtonLink to="/" variant="solid" size="lg">
-        Back to the club
+        Back to home
       </ButtonLink>
-      <ButtonLink to="/racing" variant="outline" size="lg">
-        Racing
-      </ButtonLink>
-      <ButtonLink to="/contact" variant="outline" size="lg">
-        Contact the harbour office
+      <ButtonLink to="/products" variant="outline" size="lg">
+        Explore products
       </ButtonLink>
     </PageHero>
   )

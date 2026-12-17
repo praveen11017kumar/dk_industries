@@ -1,15 +1,13 @@
-import { Mail, Phone } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { useState } from 'react'
 
-import { Accordion } from '../components/Accordion'
 import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { Input, Select, Textarea } from '../components/Field'
 import { PageHero } from '../components/PageHero'
-import { SectionHeading } from '../components/SectionHeading'
 import { useToast } from '../components/Toast'
-import { contact, site } from '../content'
+import { contact, footer, productOptions } from '../content'
 import { useForm } from '../lib/useForm'
 import { useTitle } from '../lib/useTitle'
 import { validateContact } from '../shared/validation'
@@ -18,80 +16,71 @@ export function Contact() {
   useTitle('Contact')
   const toast = useToast()
   const form = useForm({ name: '', email: '', topic: '', message: '' }, validateContact, '/api/contact')
-  const [ref, setRef] = useState('')
+  const [reference, setReference] = useState('')
+
   return (
     <>
       <PageHero eyebrow="Contact" title={contact.title} lead={contact.lead} />
 
-      <section aria-labelledby="contact-faq-title" className="border-b border-line bg-shell py-16 lg:py-24">
-        <Container className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHeading
-            id="contact-faq-title"
-            eyebrow="Before you write"
-            title={{ sans: 'Frequently asked', serif: 'questions' }}
-            body="The questions the harbour office is asked most. Choose one to read the answer; if yours is not here, send us a message."
-          />
-          <Accordion items={contact.faq} />
-        </Container>
-      </section>
-
-      <Container className="grid gap-14 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-24">
-        <div className="flex flex-col gap-10">
-          <div>
-            <h2 className="text-[20px] font-medium tracking-[-0.02em] text-ink">Harbour office</h2>
-            <address className="mt-4 text-[16px] leading-relaxed not-italic text-ink-2">
-              {site.address.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-            </address>
-            <div className="mt-5 flex flex-col gap-1">
-              <a href={site.phoneHref} className="inline-flex min-h-10 items-center gap-3 rounded-[6px] text-[16px] text-sea hov:underline underline-offset-4">
-                <Phone aria-hidden strokeWidth={1.5} className="size-5" />
-                {site.phone}
-              </a>
-              <a href={`mailto:${site.email}`} className="inline-flex min-h-10 items-center gap-3 rounded-[6px] text-[16px] text-sea hov:underline underline-offset-4">
-                <Mail aria-hidden strokeWidth={1.5} className="size-5" />
-                {site.email}
-              </a>
-            </div>
+      <Container className="py-16 lg:py-24">
+        <section aria-labelledby="contact-details-title">
+          <div className="max-w-4xl">
+            <h2 id="contact-details-title" className="text-[32px] font-medium tracking-[-0.03em] text-ink sm:text-[38px]">
+              Drop us a line
+            </h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-muted">
+              Connect with us about product enquiries, orders, delivery schedules, or samples. Our team is ready to help by phone, email, or message.
+            </p>
           </div>
-          <dl className="divide-y divide-line border-y border-line">
-            {site.hours.map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-4 py-4 text-[15px]">
-                <dt className="text-muted">{k}</dt>
-                <dd className="text-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="grid gap-4">
-            {contact.desks.map((d) => (
-              <li key={d.title} className="rounded-[16px] border border-line bg-shell px-5 py-4">
-                <p className="text-[14px] text-muted">{d.title}</p>
-                <a href={`mailto:${d.email}`} className="mt-1 inline-flex min-h-10 items-center rounded-[4px] text-[16px] text-ink hov:text-sea hov:underline underline-offset-4">
-                  {d.email}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
 
-        <div className="rounded-[22px] border border-line bg-shell p-7 sm:p-10">
-          {ref ? (
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <article className="rounded-[18px] border border-line bg-shell p-6 shadow-card">
+              <span className="round grid size-14 place-items-center rounded-full bg-navy text-foam">
+                <MapPin aria-hidden strokeWidth={1.6} className="size-6" />
+              </span>
+              <h3 className="mt-6 text-[19px] font-medium tracking-[-0.02em] text-ink">Our location</h3>
+              <address className="mt-2 text-[15px] leading-relaxed not-italic text-muted">
+                {footer.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+            </article>
+
+            <article className="rounded-[18px] border border-line bg-shell p-6 shadow-card">
+              <span className="round grid size-14 place-items-center rounded-full bg-navy text-foam">
+                <Phone aria-hidden strokeWidth={1.6} className="size-6" />
+              </span>
+              <h3 className="mt-6 text-[19px] font-medium tracking-[-0.02em] text-ink">Call us</h3>
+              <a href={footer.phoneHref} className="mt-2 inline-flex min-h-8 rounded-[4px] text-[15px] text-sea hov:underline underline-offset-4">
+                +91 {footer.phone}
+              </a>
+            </article>
+
+            <article className="rounded-[18px] border border-line bg-shell p-6 shadow-card">
+              <span className="round grid size-14 place-items-center rounded-full bg-navy text-foam">
+                <Mail aria-hidden strokeWidth={1.6} className="size-6" />
+              </span>
+              <h3 className="mt-6 text-[19px] font-medium tracking-[-0.02em] text-ink">Mail us</h3>
+              <a href={`mailto:${footer.email}`} className="mt-2 inline-flex min-h-8 break-all rounded-[4px] text-[15px] text-sea hov:underline underline-offset-4">
+                {footer.email}
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <div className="mx-auto mt-14 max-w-4xl rounded-[22px] border border-line bg-shell p-6 shadow-card sm:p-8">
+          {reference ? (
             <div aria-live="polite">
               <Alert tone="success" title="Message sent">
-                Reference {ref}. We’ll reply to {form.values.email} within one working day.
+                Reference {reference}. We’ll reply to {form.values.email}.
               </Alert>
-              <Button
-                variant="line"
-                className="mt-6"
-                onClick={() => {
-                  form.reset()
-                  setRef('')
-                }}
-              >
-                Write another message
+              <Button variant="line" className="mt-6" onClick={() => {
+                form.reset()
+                setReference('')
+              }}>
+                Send another message
               </Button>
             </div>
           ) : (
@@ -100,18 +89,21 @@ export function Contact() {
               noValidate
               onSubmit={(e) =>
                 form.submit(e, (data) => {
-                  setRef(data.reference)
-                  toast('Message sent to the harbour office')
+                  setReference(data.reference)
+                  toast('Message sent')
                 })
               }
-              className="grid h-fit content-start gap-6 sm:grid-cols-2"
+              className="grid h-fit content-start gap-4 sm:grid-cols-2"
             >
               <h2 className="text-[24px] font-medium tracking-[-0.025em] text-ink sm:col-span-2">Send a message</h2>
               {form.formError && <Alert tone="error" title={form.formError} className="sm:col-span-2" />}
               <Input label="Name" autoComplete="name" {...form.bind('name')} />
               <Input label="Email" type="email" autoComplete="email" {...form.bind('email')} />
-              <Select label="Topic" options={contact.topics} placeholder="Choose a topic" wrapClassName="sm:col-span-2" {...form.bind('topic')} />
-              <Textarea label="Message" wrapClassName="sm:col-span-2" {...form.bind('message')} />
+              <Select label="Products" options={productOptions} placeholder="Choose a product" wrapClassName="sm:col-span-2" {...form.bind('topic')} />
+              <Textarea label="Message" rows={3} wrapClassName="sm:col-span-2" {...form.bind('message')} />
+              <p className="text-[14px] leading-relaxed text-muted sm:col-span-2">
+                Your message will be sent directly to {contact.recipient}.
+              </p>
               <div className="sm:col-span-2">
                 <Button type="submit" variant="ink" size="lg" loading={form.status === 'submitting'}>
                   Send message

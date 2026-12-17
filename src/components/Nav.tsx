@@ -1,12 +1,11 @@
-import { Menu, X } from 'lucide-react'
+import { Menu, Phone, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
 
-import { nav, navActions } from '../content'
+import { footer, nav } from '../content'
 import { cx } from '../lib/cx'
-import { useStore } from '../lib/store'
-import { ButtonLink } from './Button'
+import { buttonClass } from './Button'
 import { Container } from './Container'
 import { Logo } from './Logo'
 import { useFocusTrap } from './useFocusTrap'
@@ -35,46 +34,39 @@ export function Nav() {
   const close = useCallback(() => setOpen(false), [])
   const drawer = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
-  const member = useStore((s) => s.member)
   useFocusTrap(drawer, open, close)
   useEffect(() => close(), [pathname, close])
 
   return (
     <header className="on-sea fixed inset-x-0 top-0 z-50">
-      <div className={cx('transition-[background-color,box-shadow,backdrop-filter] duration-(--duration-base)', scrolled ? 'bg-abyss/82 shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl' : 'bg-transparent')}>
-        <Container wide className={cx('flex items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] transition-[height] duration-(--duration-base)', scrolled ? 'h-[76px]' : 'h-[96px] lg:h-[112px]')}>
-          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+      <div className={cx('relative bg-sea transition-[background-color,box-shadow,backdrop-filter] duration-(--duration-base)', scrolled && 'shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-xl')}>
+        <div className="absolute inset-y-0 left-2 flex items-center sm:left-5 lg:left-9">
+          <Logo />
+        </div>
+        <div className="absolute inset-y-0 right-5 flex items-center gap-3 sm:right-8 lg:right-12">
+          <a href={footer.phoneHref} aria-label={`Call +91 ${footer.phone}`} className={buttonClass('outline', 'sm', 'hidden lg:inline-flex')}>
+            <Phone aria-hidden className="size-4" />
+            <span className="hidden xl:inline">+91 {footer.phone}</span>
+          </a>
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(true)}
+            className="grid size-11 place-items-center rounded-[10px] border border-white/30 text-foam hov:bg-white/10 lg:hidden"
+          >
+            <Menu aria-hidden className="size-5" />
+          </button>
+        </div>
+        <Container wide className="grid h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-4">
+          <nav aria-label="Main" className="col-start-2 hidden items-center justify-center gap-8 lg:flex">
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} className={linkClass}>
                 {n.label}
               </NavLink>
             ))}
           </nav>
-          <div className="justify-self-start lg:justify-self-center">
-            <Logo />
-          </div>
-          <div className="flex items-center justify-end gap-3">
-            <div className="hidden lg:block">
-              <ButtonLink to={navActions.portal.to} variant="outline" size="sm">
-                {member ? 'My portal' : navActions.portal.label}
-              </ButtonLink>
-            </div>
-            <div className="hidden sm:block">
-              <ButtonLink to={navActions.join.to} variant="glass" size="sm">
-                {navActions.join.label}
-              </ButtonLink>
-            </div>
-            <button
-              type="button"
-              aria-label="Open menu"
-              aria-expanded={open}
-              aria-controls="site-menu"
-              onClick={() => setOpen(true)}
-              className="grid size-11 place-items-center rounded-[10px] border border-white/30 text-foam hov:bg-white/10 lg:hidden"
-            >
-              <Menu aria-hidden className="size-5" />
-            </button>
-          </div>
         </Container>
       </div>
 
@@ -93,14 +85,14 @@ export function Nav() {
             transition={{ duration: 0.25 }}
           >
             <Container className="flex h-[96px] shrink-0 items-center justify-between">
-              <Logo onClick={close} />
+              <Logo className="-ml-3" onClick={close} />
               <button type="button" aria-label="Close menu" onClick={close} className="grid size-11 place-items-center rounded-[10px] border border-white/30 hov:bg-white/10">
                 <X aria-hidden className="size-5" />
               </button>
             </Container>
             <Container className="flex flex-1 flex-col pt-6 pb-10">
               <nav aria-label="Mobile" className="flex flex-col">
-                {[...nav, { label: 'Marina', to: '/marina' }, { label: 'Contact', to: '/contact' }].map((n, i) => (
+                {[...nav, { label: 'Contact', to: '/contact' }].map((n, i) => (
                   <motion.div key={n.to} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i + 0.05 }}>
                     <NavLink to={n.to} className={({ isActive }) => cx('flex h-14 items-center border-b border-white/10 text-[26px] tracking-[-0.03em]', isActive ? 'text-foam' : 'text-mist')}>
                       {n.label}
@@ -108,14 +100,10 @@ export function Nav() {
                   </motion.div>
                 ))}
               </nav>
-              <div className="mt-auto flex flex-col gap-3 pt-10">
-                <ButtonLink to={navActions.join.to} variant="solid" size="lg">
-                  {navActions.join.label}
-                </ButtonLink>
-                <ButtonLink to={navActions.portal.to} variant="outline" size="lg">
-                  {member ? 'My portal' : navActions.portal.label}
-                </ButtonLink>
-              </div>
+              <a href={footer.phoneHref} className={buttonClass('outline', 'lg', 'mt-auto w-full')}>
+                <Phone aria-hidden className="size-4" />
+                Call: +91 {footer.phone}
+              </a>
             </Container>
           </motion.div>
         )}

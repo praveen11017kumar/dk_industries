@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, MapPin, Sailboat } from 'lucide-react'
+import { ArrowRight, PackageSearch, Sailboat } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 
 import { Accordion } from '../components/Accordion'
@@ -8,21 +8,17 @@ import { Badge, type BadgeTone } from '../components/Badge'
 import { Button, type ButtonVariant } from '../components/Button'
 import { Container } from '../components/Container'
 import { EmptyState } from '../components/EmptyState'
-import { EventCard } from '../components/EventCard'
 import { Checkbox, Input, Select, Textarea } from '../components/Field'
 import { Headline } from '../components/Headline'
-import { InfoChip } from '../components/InfoChip'
 import { Monogram } from '../components/Logo'
 import { Modal } from '../components/Modal'
 import { PageHero } from '../components/PageHero'
-import { RaceRow } from '../components/RaceRow'
 import { Seascape } from '../components/Seascape'
 import { Segmented } from '../components/Segmented'
 import { Stat } from '../components/Stat'
 import { Stepper } from '../components/Stepper'
-import { TierCard } from '../components/TierCard'
 import { useToast } from '../components/Toast'
-import { articles, events, images, membershipFaq, races, styleguide, tiers } from '../content'
+import { articles, contact, images, styleguide } from '../content'
 import { cx } from '../lib/cx'
 import { useTitle } from '../lib/useTitle'
 
@@ -74,13 +70,13 @@ export function Styleguide() {
   useTitle('Style guide')
   const toast = useToast()
   const [modal, setModal] = useState(false)
-  const [seg, setSeg] = useState<'All' | 'Social' | 'Racing'>('All')
+  const [seg, setSeg] = useState<'All' | 'Quicklime' | 'Hydrated lime'>('All')
   const [replay, setReplay] = useState(0)
   const nav = ['Colour', 'Type', 'Spacing', 'Radii', 'Shadows', 'Motion', 'Buttons', 'Fields', 'Feedback', 'Navigation', 'Cards', 'Imagery']
 
   return (
     <>
-      <PageHero eyebrow="Design system" title={{ sans: 'Harbourline', serif: 'style guide' }} lead="Every token and component on the site, rendered by the real components. Tokens live in src/styles.css; copy and data in src/content.ts." />
+      <PageHero eyebrow="Design system" title={{ sans: 'Kalyani Industries', serif: 'style guide' }} lead="Every token and component on the site, rendered by the real components. Tokens live in src/styles.css; copy and data in src/content.ts." />
       <Container className="py-12 lg:py-16">
         <nav aria-label="Style guide sections" className="flex flex-wrap gap-2">
           {nav.map((n) => (
@@ -120,7 +116,7 @@ export function Styleguide() {
                   <p className="text-[14px] font-medium text-ink">{t.name}</p>
                   <p className="text-[13px] text-muted">{t.note}</p>
                 </div>
-                <p className={cx('text-ink', t.cls)}>Race the bay</p>
+                <p className={cx('text-ink', t.cls)}>Quality, every day</p>
               </div>
             ))}
             <div className="grid gap-3 py-6 md:grid-cols-[200px_1fr] md:items-baseline">
@@ -128,7 +124,7 @@ export function Styleguide() {
                 <p className="text-[14px] font-medium text-ink">Headline mix</p>
                 <p className="text-[13px] text-muted">Headline component</p>
               </div>
-              <Headline phrase={{ sans: 'Spring', serif: 'regatta.' }} className="text-title" />
+              <Headline phrase={{ sans: 'Pure', serif: 'lime.' }} className="text-title" />
             </div>
             <div className="grid gap-3 py-6 md:grid-cols-[200px_1fr] md:items-center">
               <div>
@@ -187,13 +183,7 @@ export function Styleguide() {
               <li key={m.name} className="on-sea relative overflow-hidden rounded-[18px] p-5 text-foam">
                 <Seascape vignette={false} />
                 <div className="relative grid h-28 place-items-center">
-                  {m.name === 'course' ? (
-                    <svg key={replay} viewBox="0 0 200 60" className={cx('w-full text-foam/70', m.cls)} aria-hidden>
-                      <path d="M4 4 C 30 56, 170 56, 196 4" fill="none" stroke="currentColor" strokeDasharray="6 5" />
-                    </svg>
-                  ) : (
-                    <img key={replay} src={images.yacht} alt="" className={cx('w-40', m.cls)} />
-                  )}
+                  <Sailboat key={replay} aria-hidden className={cx('size-16', m.cls)} />
                 </div>
                 <p className="relative mt-3 text-[14px] font-medium">{m.name}</p>
                 <p className="relative text-[13px] text-mist">
@@ -236,34 +226,34 @@ export function Styleguide() {
 
         <Block id="fields" title="Fields">
           <div className="grid gap-6 rounded-[18px] border border-line bg-shell p-6 sm:grid-cols-2 lg:grid-cols-3">
-            <Input label="Default" placeholder="Yacht name" />
-            <Input label="Hover" placeholder="Yacht name" data-force="hover" />
-            <Input label="Focus" placeholder="Yacht name" data-force="focus" className="border-sea shadow-[0_0_0_3px_rgb(23_73_124_/_0.16)]" />
-            <Input label="Filled, with hint" defaultValue="Albatross III" hint="As it appears on the IRC certificate." />
-            <Input label="Error" defaultValue="FRA-19" error="Use a sail number like FRA 1924." />
-            <Input label="Disabled" defaultValue="HC-1924" disabled />
-            <Input label="Optional" optional placeholder="18.3" />
-            <Select label="Select" options={['IRC 1', 'IRC 2', 'Classic']} defaultValue="IRC 1" />
-            <Select label="Select, error" options={['IRC 1']} placeholder="Choose a class" defaultValue="" error="Choose a class." />
+            <Input label="Default" placeholder="Company name" />
+            <Input label="Hover" placeholder="Company name" data-force="hover" />
+            <Input label="Focus" placeholder="Company name" data-force="focus" className="border-sea shadow-[0_0_0_3px_rgb(157_0_19_/_0.16)]" />
+            <Input label="Filled, with hint" defaultValue="Kalyani Industries" hint="As it appears on the invoice." />
+            <Input label="Error" defaultValue="Example" error="Enter a valid company name." />
+            <Input label="Disabled" defaultValue="Kalyani Industries" disabled />
+            <Input label="Optional" optional placeholder="Reference number" />
+            <Select label="Select" options={['Quick lime', 'Hydrated lime', 'Limestone']} defaultValue="Quick lime" />
+            <Select label="Select, error" options={['Quick lime']} placeholder="Choose a product" defaultValue="" error="Choose a product." />
             <Textarea label="Textarea" placeholder="Anything else" wrapClassName="sm:col-span-2" />
             <div className="flex flex-col gap-2">
               <Checkbox label="Unchecked" />
               <Checkbox label="Checked" defaultChecked />
               <Checkbox label="Disabled" disabled />
-              <Checkbox label="With error" error="Accept the notice of race to enter." />
+              <Checkbox label="With error" error="Accept the terms to continue." />
             </div>
           </div>
         </Block>
 
         <Block id="feedback" title="Feedback">
           <div className="grid gap-4 lg:grid-cols-3">
-            <Alert tone="success" title="Entry received">
-              Reference ENT-4K2P9Q.
+            <Alert tone="success" title="Submission received">
+              Reference MSG-4K2P9Q.
             </Alert>
             <Alert tone="error" title="We couldn’t reach the club">
               Check your connection and try again.
             </Alert>
-            <Alert tone="info" title="This event is full" />
+            <Alert tone="info" title="Product information" />
           </div>
           <div className="mt-6">
             <Label>Badges</Label>
@@ -284,7 +274,7 @@ export function Styleguide() {
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div>
               <Label>Empty state</Label>
-              <EmptyState icon={Sailboat} title="No race entries" body="Enter a race and it will appear here with its status." action={<Button variant="ink">See the race calendar</Button>} />
+              <EmptyState icon={PackageSearch} title="No products found" body="Try changing your filters to see available lime products." action={<Button variant="ink">Browse products</Button>} />
             </div>
             <div>
               <Label>Loading skeleton</Label>
@@ -299,7 +289,7 @@ export function Styleguide() {
             <Button variant="ink" onClick={() => setModal(true)}>
               Open modal
             </Button>
-            <Button variant="line" onClick={() => toast('Entry sent to the race office')}>
+            <Button variant="line" onClick={() => toast('Enquiry received')}>
               Show success toast
             </Button>
             <Button variant="line" onClick={() => toast('Something went wrong', 'error')}>
@@ -309,14 +299,14 @@ export function Styleguide() {
           <Modal
             open={modal}
             onClose={() => setModal(false)}
-            title="Cancel this booking?"
+            title="Discard these changes?"
             footer={
               <>
                 <Button variant="line" onClick={() => setModal(false)} data-autofocus>
-                  Keep it
+                  Keep editing
                 </Button>
                 <Button variant="ink" onClick={() => setModal(false)}>
-                  Yes, cancel
+                  Discard changes
                 </Button>
               </>
             }
@@ -329,57 +319,40 @@ export function Styleguide() {
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
               <Label>Segmented filter</Label>
-              <Segmented label="Example filter" options={['All', 'Social', 'Racing'] as const} value={seg} onChange={setSeg} />
+              <Segmented label="Example filter" options={['All', 'Quicklime', 'Hydrated lime'] as const} value={seg} onChange={setSeg} />
             </div>
             <div>
               <Label>Stepper</Label>
-              <Stepper steps={['Membership', 'About you', 'Your sailing', 'Review']} current={2} />
+              <Stepper steps={['Products', 'Requirements', 'Contact', 'Review']} current={2} />
             </div>
             <div className="lg:col-span-2">
               <Label>Accordion</Label>
-              <Accordion items={membershipFaq.slice(0, 3)} />
-            </div>
-            <div className="on-sea relative overflow-hidden rounded-[18px] p-6 lg:col-span-2">
-              <Seascape vignette={false} />
-              <div className="relative flex flex-wrap justify-between gap-4">
-                <InfoChip icon={MapPin}>Baie des Pins, Riviera</InfoChip>
-                <InfoChip icon={CalendarDays}>14 – 16, May</InfoChip>
-              </div>
+              <Accordion items={contact.faq.slice(0, 3)} />
             </div>
           </div>
         </Block>
 
         <Block id="cards" title="Cards">
-          <Label>Race row</Label>
-          <div className="border-t border-line">
-            <RaceRow race={races[2]} />
-            <RaceRow race={races[1]} entered />
-            <RaceRow race={races[5]} />
-          </div>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <div>
-              <Label>Event card</Label>
-              <EventCard event={events[0]} />
-            </div>
-            <div>
-              <Label>Event card, booked</Label>
-              <EventCard event={events[1]} booked />
-            </div>
-            <div>
-              <Label>Article card</Label>
+              <Label>Product card</Label>
               <ArticleCard article={articles[0]} />
             </div>
+            <div>
+              <Label>Product card, alternate</Label>
+              <ArticleCard article={articles[1]} />
+            </div>
+            <div>
+              <Label>Product card, compact</Label>
+              <ArticleCard article={articles[2]} />
+            </div>
           </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            <TierCard tier={tiers[0]} />
-            <TierCard tier={tiers[1]} />
-            <div className="grid gap-6">
-              <Stat value="320" label="Berths, up to 60 metres" />
-              <div className="on-sea relative overflow-hidden rounded-[18px] p-6">
-                <Seascape vignette={false} />
-                <div className="relative">
-                  <Stat value="42" label="Race days each season" tone="sea" />
-                </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <Stat value="Quicklime" label="Burnt lime products for industrial use" />
+            <div className="on-sea relative overflow-hidden rounded-[18px] p-6">
+              <Seascape vignette={false} />
+              <div className="relative">
+                <Stat value="Hydrated" label="Hydrated lime for industrial applications" tone="sea" />
               </div>
             </div>
           </div>
@@ -390,9 +363,8 @@ export function Styleguide() {
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {Object.entries(images).map(([k, src]) => (
               <li key={k}>
-                <div className={cx('aspect-[4/3] overflow-hidden rounded-[14px]', k === 'yacht' ? 'on-sea relative' : 'bg-sand-2')}>
-                  {k === 'yacht' && <Seascape vignette={false} />}
-                  <img src={src} alt="" loading="lazy" className={cx('relative size-full', k === 'yacht' ? 'object-contain p-4' : 'object-cover')} />
+                <div className="aspect-[4/3] overflow-hidden rounded-[14px] bg-sand-2">
+                  <img src={src} alt="" loading="lazy" className="size-full object-cover" />
                 </div>
                 <p className="mt-2 text-[13px] text-muted">{k}</p>
               </li>
