@@ -51,3 +51,10 @@ use another SMTP account, update the SMTP username and sender in
 Newsletter submissions post JSON to `/api/newsletter`; the Worker validates
 them and returns a reference. Contact messages are sent to the configured
 inbox through SMTP.
+
+## Vercel
+
+The root `vercel.json` configures Vercel to publish the built client from
+`dist/client` and route the app's client-side pages to `index.html`. The
+`/api/*` endpoints are served by the Cloudflare Worker and are not deployed
+by this Vercel static-site configuration.

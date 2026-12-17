@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/application", "destination": "/index.html" },
+    { "source": "/business/:slug", "destination": "/index.html" },
+    { "source": "/gallery", "destination": "/index.html" },
+    { "source": "/products", "destination": "/index.html" },
+    { "source": "/products/:slug", "destination": "/index.html" },
+    { "source": "/news", "destination": "/index.html" },
+    { "source": "/news/:slug", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/styleguide", "destination": "/index.html" }
+  ]
+}
