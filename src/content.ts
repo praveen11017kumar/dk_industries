@@ -8,6 +8,11 @@ export const images = {
   excavation: '/images/excavation.png',
   lime_stone: '/images/lime_stone.png',
   lime_stone_powder: '/images/lime_stone_powder.png',
+  dolomite_powder: '/images/dolomite_powder.png',
+  lime_stone_grit: '/images/lime_stone_grit.png',
+  wall_putty: 'images/wall_putty.png',
+  bleeching_powder: '/images/bleeching_powder.png',
+  agricultural_lime_powder: '/images/agricultural_lime_powder.png',
   quick_lime: '/images/quick_lime.png',
   quick_lime_powder: '/images/quick_lime_powder.png',
   quick_lime_lumps: '/images/quick_lime_lumps.png',
@@ -304,16 +309,16 @@ export const articles: Article[] = [
 
 export const additionalProducts: { title: string; image: ImageKey }[] = [
   { title: 'Burnt Lime', image: 'quick_lime' },
-  { title: 'Dolomite Powder', image: 'lime_stone_powder' },
+  { title: 'Dolomite Powder', image: 'dolomite_powder' },
   { title: 'Limestone Lump', image: 'lime_stone' },
-  { title: 'Stone Powder', image: 'lime_stone_powder' },
-  { title: 'Limestone Grit', image: 'lime_stone' },
+  { title: 'Stone Powder', image: 'dolomite_powder' },
+  { title: 'Limestone Grit', image: 'lime_stone_grit' },
   { title: 'Limestone Powder and Lumps', image: 'lime_stone' },
   { title: 'Hydrated Lime Powder', image: 'hydrated_lime' },
-  { title: 'Cement Wall Putty', image: 'construction_industries' },
-  { title: 'Bleaching Powder', image: 'quick_lime_powder' },
+  { title: 'Cement Wall Putty', image: 'wall_putty' },
+  { title: 'Bleaching Powder', image: 'bleeching_powder' },
   { title: 'Limestone Powder', image: 'lime_stone_powder' },
-  { title: 'Agricultural Lime Powder', image: 'agricultural_uses' },
+  { title: 'Agricultural Lime Powder', image: 'agricultural_lime_powder' },
 ]
 
 export const productOptions = [
