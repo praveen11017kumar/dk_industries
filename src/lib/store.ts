@@ -5,12 +5,14 @@ export type State = {
   newsletter: boolean
 }
 
-const KEY = 'harbourline:v1'
+const KEY = 'kalyani-industries:v1'
+const LEGACY_KEY = 'harbourline:v1'
 const empty: State = { newsletter: false }
 
 function load(): State {
   try {
-    const raw = localStorage.getItem(KEY)
+    const currentRaw = localStorage.getItem(KEY)
+    const raw = currentRaw ?? localStorage.getItem(LEGACY_KEY)
     if (!raw) return empty
     const saved = JSON.parse(raw) as Partial<State> & { rsvps?: unknown; applications?: unknown; draft?: unknown; member?: unknown; berths?: unknown; entries?: unknown }
     delete saved.rsvps
@@ -19,7 +21,15 @@ function load(): State {
     delete saved.draft
     delete saved.member
     delete saved.berths
-    return { ...empty, ...saved }
+    const loaded = { ...empty, ...saved }
+    if (!currentRaw) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(loaded))
+      } catch {
+        // Keep the loaded preferences usable if the storage key cannot be migrated.
+      }
+    }
+    return loaded
   } catch {
     return empty
   }
@@ -30,10 +40,13 @@ const listeners = new Set<() => void>()
 
 export function update(fn: (s: State) => State) {
   state = fn(state)
-  try {
-    localStorage.setItem(KEY, JSON.stringify(state))
-  } catch {
-    /* storage full or blocked: keep the in-memory copy */
+  const serialized = JSON.stringify(state)
+  for (const key of [KEY, LEGACY_KEY]) {
+    try {
+      localStorage.setItem(key, serialized)
+    } catch {
+      /* Keep the in-memory copy if storage is full or blocked. */
+    }
   }
   listeners.forEach((l) => l())
 }

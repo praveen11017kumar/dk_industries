@@ -1,6 +1,5 @@
 // Every string, image path and piece of seed data on the site lives here.
-// Swap the copy for your club's, and replace the files in /public/images with
-// your own photography: every page reads images through `images` below.
+// Company copy, image paths, and product data live here.
 
 export const images = {
   quarry: '/images/quarry.png',
@@ -42,11 +41,10 @@ export const images = {
 export type ImageKey = keyof typeof images
 
 export const site = {
-  name: 'Harbourline Club',
-  monogram: 'Hc',
-  founded: 1924,
-  place: 'Baie des Pins, Riviera',
-  vhf: 'VHF channel 9',
+  name: 'Kalyani Industries',
+  monogram: 'Ki',
+  founded: 2000,
+  place: 'Piduguralla, Andhra Pradesh',
 }
 
 export const nav = [
@@ -331,7 +329,7 @@ export const about = {
     { year: 'Today', text: 'The business continues to serve industrial needs with burnt lime, hydrated lime, limestone, and related products.' },
   ],
   leadership: [
-    { role: 'Founder', name: 'D. Koteswar Rao', detail: 'Founder of Kalyani Industries.' },
+    { role: 'Founder', name: 'Devarapalli Koteswar Rao', detail: 'Founder of Kalyani Industries.' },
     { role: 'Proprietor', name: 'D. Jaya Prakash', detail: 'Son of founder D. Koteswar Rao.' },
   ],
   operations: [
@@ -396,7 +394,9 @@ export const contact = {
 
 export const footer = {
   name: 'KALYANI INDUSTRIES',
+  founder: 'Devarapalli Koteswar Rao',
   proprietor: 'D. Jaya Prakash',
+  foundedIn: 'Founded in 2000',
   blurb: 'Mfrs : Quality Burnt Lime & Hydrated Lime',
   address: [
     '# 12-128, Devi Nilayam',

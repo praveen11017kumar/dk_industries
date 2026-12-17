@@ -76,7 +76,7 @@ export function Styleguide() {
 
   return (
     <>
-      <PageHero eyebrow="Design system" title={{ sans: 'Harbourline', serif: 'style guide' }} lead="Every token and component on the site, rendered by the real components. Tokens live in src/styles.css; copy and data in src/content.ts." />
+      <PageHero eyebrow="Design system" title={{ sans: 'Kalyani Industries', serif: 'style guide' }} lead="Every token and component on the site, rendered by the real components. Tokens live in src/styles.css; copy and data in src/content.ts." />
       <Container className="py-12 lg:py-16">
         <nav aria-label="Style guide sections" className="flex flex-wrap gap-2">
           {nav.map((n) => (

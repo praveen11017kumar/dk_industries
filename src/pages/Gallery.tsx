@@ -21,6 +21,7 @@ const galleryItems: GalleryItem[] = [
   { name: 'Dispatch Bay', image: 'dispatch_bay' },
   { name: 'Logistics Access Yard', image: 'logistics_access_yard' },
   { name: 'Storage Warehouse', image: 'storage_warehouse' },
+  { name: 'Logistic', image: 'logistics' },
 ]
 
 export function Gallery() {
