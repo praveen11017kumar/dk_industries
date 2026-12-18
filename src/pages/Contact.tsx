@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { useState } from 'react'
 
 import { Alert } from '../components/Alert'
@@ -67,6 +67,38 @@ export function Contact() {
                 {footer.email}
               </a>
             </article>
+          </div>
+
+          <div className="mt-8 grid overflow-hidden rounded-[22px] border border-line bg-shell shadow-card lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+            <div className="flex flex-col items-start justify-center p-6 sm:p-8 lg:p-10">
+              <span className="round grid size-12 place-items-center rounded-full bg-navy text-foam">
+                <MapPin aria-hidden strokeWidth={1.6} className="size-5" />
+              </span>
+              <p className="mt-5 text-[13px] font-semibold uppercase tracking-[0.12em] text-sea">Visit us</p>
+              <h3 className="mt-2 text-[26px] font-medium tracking-[-0.03em] text-ink">Find us in Piduguralla</h3>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
+                View our location in Andhra Pradesh and get directions to Kalyani Industries.
+              </p>
+              <a
+                href={contact.mapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-navy px-5 text-[14px] font-medium text-foam shadow-button transition-colors hov:bg-sea"
+              >
+                Open in Google Maps
+                <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+            </div>
+            <div className="relative min-h-[280px] bg-sand-2 sm:min-h-[360px] lg:min-h-[400px]">
+              <iframe
+                title="Kalyani Industries location on Google Maps"
+                src={`${contact.mapUrl}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="absolute inset-0 size-full border-0"
+              />
+            </div>
           </div>
         </section>
 

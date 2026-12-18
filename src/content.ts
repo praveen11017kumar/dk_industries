@@ -347,6 +347,7 @@ export const about = {
 
 export const contact = {
   recipient: 'kalyaniinds@gmail.com',
+  mapUrl: 'https://www.google.com/maps?q=16.49813461303711,79.89868927001953&z=17&hl=en',
   title: { sans: 'Connect with', serif: 'Kalyani Industries' },
   lead: 'Reach us for product information, orders, or any other inquiries.',
   faq: [
