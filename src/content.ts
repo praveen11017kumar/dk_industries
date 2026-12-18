@@ -387,7 +387,7 @@ export const contact = {
       a: [
         'Please contact ',
         { label: 'our sales team', to: '/contact' },
-        ' or call +91 9441500123 for bulk pricing, minimum order quantities, delivery schedules, and sample requests.',
+        ' or call +91 9849500123 for bulk pricing, minimum order quantities, delivery schedules, and sample requests.',
       ],
     },
     {
@@ -400,16 +400,18 @@ export const contact = {
 export const footer = {
   name: 'KALYANI INDUSTRIES',
   founder: 'Devarapalli Koteswar Rao',
-  proprietor: 'D. Jaya Prakash',
+  proprietor: 'Devarapalli Jaya Prakash',
   foundedIn: 'Founded in 2000',
   blurb: 'Mfrs : Quality Burnt Lime & Hydrated Lime',
+  primary_mobile: 'Mobile no:  +91 9849500123',
+  alternate_mobile: 'Mobile no:  +91 9441500123',
   address: [
     '# 12-128, Devi Nilayam',
     'Opp : SVKP Temple, J.P. Road',
     'Piduguralla - 522 413, Guntur Dt. A.P.',
   ],
-  phone: '9441500123',
-  phoneHref: 'tel:+919441500123',
+  phone: '9849500123',
+  phoneHref: 'tel:+919849500123',
   email: 'kalyaniinds@gmail.com',
   business: [
     { title: "Director's Desk", slug: 'directors-desk', subtitle: 'D. Jaya Prakash — Director', image: 'rock_quarry' as ImageKey, imageAlt: 'Limestone quarry landscape', body: ['Kalyani Industries established in 2012 by Mr. Amandeep Singh. Kalyani Industries has grown from a modest beginning into a leading manufacturer of limestone, Quick Lime, and Hydrated Lime. Based in Jodhpur, Rajasthan, our dedicated team across field, office, and factory operations ensures the consistent shipment of multiple loads of these minerals each month.', 'We are committed to delivering high-quality lime products at competitive prices. Our company culture fosters a professional and collaborative work environment, where employees are valued as integral members of the team. We believe in recognizing and rewarding exceptional performance through competitive compensation, incentives, and opportunities for growth.', 'Over the past decade, Kalyani Industries has encountered various challenges. However, through perseverance and innovation, we have transformed these obstacles into opportunities for improvement. Our ability to adapt and learn from these experiences has been instrumental in our continued success.'] },

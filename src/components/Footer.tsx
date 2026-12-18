@@ -12,9 +12,11 @@ export function Footer() {
             <img src="/images/ki_logo.webp" alt="" className="h-16 w-auto max-w-full object-contain brightness-0 invert" />
           </Link>
           <p className="mt-4 text-[22px] font-medium tracking-[-0.02em] text-foam">{footer.name}</p>
-          <p className="mt-1 text-[18px] font-medium text-haze">{footer.founder}</p>
-          <p className="mt-1 text-[18px] font-medium text-haze">{footer.proprietor}</p>
           <p className="mt-1 text-[15px] font-medium text-haze">{footer.foundedIn}</p>
+          <p className="mt-1 text-[18px] font-medium text-haze">{footer.founder}</p>
+          <p className="text-[15px] leading-relaxed">{footer.primary_mobile}</p>
+          <p className="mt-1 text-[18px] font-medium text-haze">{footer.proprietor}</p>
+          <p className="text-[15px] leading-relaxed">{footer.alternate_mobile}</p>
           <p className="mt-3 text-[15px] leading-relaxed">{footer.blurb}</p>
         </div>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
