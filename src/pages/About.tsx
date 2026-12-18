@@ -66,7 +66,7 @@ export function About() {
             id="leadership-title"
             eyebrow="Our leadership"
             title={{ sans: 'A family-led', serif: 'lime business' }}
-            body="Founded by Devarapalli Koteswar Rao, Kalyani Industries is led by his son, proprietor D. Jaya Prakash. Based in Piduguralla, Guntur District, Andhra Pradesh, the company manufactures quality burnt lime and hydrated lime."
+            body="Founded by Devarapalli Koteswara Rao, Kalyani Industries is led by his son, proprietor Devarapalli Jaya Prakash. Based in Piduguralla, Guntur District, Andhra Pradesh, the company manufactures quality burnt lime and hydrated lime."
           />
           <ul className="mt-14 grid max-w-4xl gap-px overflow-hidden rounded-[22px] border border-line bg-line sm:grid-cols-2">
             {about.leadership.map((m) => (

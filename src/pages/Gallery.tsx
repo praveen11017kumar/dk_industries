@@ -17,11 +17,11 @@ const galleryItems: GalleryItem[] = [
   { name: 'Quick Lime Powder', image: 'quick_lime_powder' },
   { name: 'Hydrated Lime', image: 'hydrated_lime' },
   { name: 'PCC', image: 'pcc_lime' },
+  { name: 'Lime Stone Grit', image: 'lime_stone_grit' },
   { name: 'Bagged Lime Inventory', image: 'bagged_lime_inventory' },
   { name: 'Dispatch Bay', image: 'dispatch_bay' },
   { name: 'Logistics Access Yard', image: 'logistics_access_yard' },
   { name: 'Storage Warehouse', image: 'storage_warehouse' },
-  { name: 'Logistic', image: 'logistics' },
 ]
 
 export function Gallery() {

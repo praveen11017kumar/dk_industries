@@ -330,12 +330,12 @@ export const about = {
   title: { sans: 'About', serif: 'Kalyani Industries' },
   lead: 'Established in 2000, Kalyani Industries manufactures quality burnt lime and hydrated lime in Piduguralla, Andhra Pradesh. Our operations continue today across limestone processing, product manufacturing, quality checks, packing, and dispatch.',
   timeline: [
-    { year: '2000', text: 'Kalyani Industries was founded by D. Koteswar Rao, beginning its work in lime manufacturing.' },
+    { year: '2000', text: 'Kalyani Industries was founded by D. Koteswara Rao, beginning its work in lime manufacturing.' },
     { year: 'Today', text: 'The business continues to serve industrial needs with burnt lime, hydrated lime, limestone, and related products.' },
   ],
   leadership: [
-    { role: 'Founder', name: 'Devarapalli Koteswar Rao', detail: 'Founder of Kalyani Industries.' },
-    { role: 'Proprietor', name: 'D. Jaya Prakash', detail: 'Son of founder D. Koteswar Rao.' },
+    { role: 'Founder', name: 'Devarapalli Koteswara Rao', detail: 'Founder of Kalyani Industries.' },
+    { role: 'Proprietor', name: 'Devarapalli Jaya Prakash', detail: 'Son of Founder Devarapalli Koteswara Rao.' },
   ],
   operations: [
     { title: 'Limestone preparation', body: 'Limestone is crushed, screened, and graded to prepare material for different product sizes.' },
@@ -399,7 +399,7 @@ export const contact = {
 
 export const footer = {
   name: 'KALYANI INDUSTRIES',
-  founder: 'Devarapalli Koteswar Rao',
+  founder: 'Devarapalli Koteswara Rao',
   proprietor: 'Devarapalli Jaya Prakash',
   foundedIn: 'Founded in 2000',
   blurb: 'Mfrs : Quality Burnt Lime & Hydrated Lime',
@@ -414,7 +414,7 @@ export const footer = {
   phoneHref: 'tel:+919849500123',
   email: 'kalyaniinds@gmail.com',
   business: [
-    { title: "Director's Desk", slug: 'directors-desk', subtitle: 'D. Jaya Prakash — Director', image: 'rock_quarry' as ImageKey, imageAlt: 'Limestone quarry landscape', body: ['Kalyani Industries established in 2012 by Mr. Amandeep Singh. Kalyani Industries has grown from a modest beginning into a leading manufacturer of limestone, Quick Lime, and Hydrated Lime. Based in Jodhpur, Rajasthan, our dedicated team across field, office, and factory operations ensures the consistent shipment of multiple loads of these minerals each month.', 'We are committed to delivering high-quality lime products at competitive prices. Our company culture fosters a professional and collaborative work environment, where employees are valued as integral members of the team. We believe in recognizing and rewarding exceptional performance through competitive compensation, incentives, and opportunities for growth.', 'Over the past decade, Kalyani Industries has encountered various challenges. However, through perseverance and innovation, we have transformed these obstacles into opportunities for improvement. Our ability to adapt and learn from these experiences has been instrumental in our continued success.'] },
+    { title: "Director's Desk", slug: 'directors-desk', subtitle: 'Devarapalli Koteswara Rao — Director', image: 'rock_quarry' as ImageKey, imageAlt: 'Limestone quarry landscape', body: ['Kalyani Industries established in 2000 by Mr. Devarapalli Koteswara Rao. Kalyani Industries has grown from a modest beginning into a leading manufacturer of limestone, Quick Lime, and Hydrated Lime. Based in Piduguralla, Guntur Dt. A.P., our dedicated team across field, office, and factory operations ensures the consistent shipment of multiple loads of these minerals each month.', 'We are committed to delivering high-quality lime products at competitive prices. Our company culture fosters a professional and collaborative work environment, where employees are valued as integral members of the team. We believe in recognizing and rewarding exceptional performance through competitive compensation, incentives, and opportunities for growth.', 'Over the past decade, Kalyani Industries has encountered various challenges. However, through perseverance and innovation, we have transformed these obstacles into opportunities for improvement. Our ability to adapt and learn from these experiences has been instrumental in our continued success.'] },
     { title: 'Logistics', slug: 'logistics', subtitle: 'Reliable Handling and Dispatch', image: 'logistics' as ImageKey, imageAlt: 'Lime products being loaded onto trucks for delivery', body: ["Kalyani Industries offers comprehensive logistic services. We utilize our in-house fleet of trucks to ensure swift, timely, and efficient deliveries. To meet diverse customer needs, we've established partnerships with leading logistics providers. This combined approach guarantees seamless, reliable service and delivery solutions tailored to your specific requirements.", 'Experience the benefits of our in-house logistics expertise and extensive network. Enjoy increased control, faster delivery times, and enhanced supply chain visibility.', 'Let us handle your logistics, so you can focus on your core business.'] },
     { title: 'Quality Assurance', slug: 'quality-assurance', subtitle: 'Consistency at every stage', image: 'quality_assurance' as ImageKey, imageAlt: 'A laboratory technician testing a liquid sample', body: 'We are more than just a manufacturer; we are the architects of purity. At Kalyani Industries, our commitment to unparalleled quality is unwavering. Our mission is to not merely meet, but to exceed the expectations of our customers, transforming their vision into reality. With every product, we aim to set a new benchmark for hydrated and quick lime, not just in India, but across the globe. Our lime is not just a material; it is a testament to our dedication to perfection.' },
   ],
